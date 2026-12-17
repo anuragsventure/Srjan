@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Srjan | Art, spaces and design</title>
+<meta name="description" content="Srjan is a place to walk through creation. Begin with art: famous paintings, the artists behind them and the story of each, plus exhibitions from our curators and from artists around the world.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Srjan">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="Srjan | The act of creation">
+<meta property="og:description" content="A place to walk through art, spaces and design.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css?v=202611210855">
+</head>
+<body class="locked">
+
+<!-- Entrance -->
+<div id="intro" role="dialog" aria-label="Welcome to Srjan">
+  <div class="door l"></div><div class="door r"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="intro-inner">
+    <div class="intro-frame">
+      <h1 class="sr">Srjan</h1>
+      <img class="intro-logo" src="img/logo-full-light-ink.png" alt="Srjan">
+      <span class="intro-rule"></span>
+      <p class="intro-sub">The act of creation</p>
+      <button id="enter" class="btn btn-light">Enter</button>
+      <p class="enter-note">By clicking Enter, you accept the <a href="legal.html" target="_blank" rel="noopener">Terms, Disclaimers and Privacy Policy</a> of Srjan.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<header id="nav">
+  <a href="#home" class="logo" aria-label="Srjan home"><img class="logo-img" src="img/mark-dark-ink.png" alt=""><span class="logo-text">SRJAN</span></a>
+  <nav id="navlinks" aria-label="Primary">
+    <a href="#home" data-route="home">Home</a>
+    <a href="#art" data-route="art">Art</a>
+    <a href="#spaces" data-route="spaces">Spaces</a>
+    <a href="#design" data-route="design">Design</a>
+    <a href="#" id="navSearchM" class="only-m">Search</a>
+    <a href="legal.html" class="only-m">Privacy and disclaimers</a>
+  </nav>
+  <div class="nav-tools">
+    <button id="searchBtn" class="text-btn" aria-label="Search the collection">Search</button>
+    <button id="favBtn" class="text-btn" aria-label="My collection">Saved <span id="favCount" class="count-pill">0</span></button>
+    <button id="navHub" class="nav-cta">For Creators</button>
+    <button id="menuBtn" class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+<div id="page-home" class="page-view">
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-reel" id="heroReel" aria-hidden="true">
+    <div class="reel-glow"></div>
+    <div class="reel-row r1" id="reelA"></div>
+    <div class="reel-row r2" id="reelB"></div>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">The act of creation</p>
+      <h2 class="hero-title">A place to walk through <em>creation.</em></h2>
+      <p class="hero-lede">Wander through <b id="statWorks">84</b> works by <b id="statArtists">58</b> creators across art, spaces and design, with the story behind each one.</p>
+    </div>
+    <figure class="hero-feature" id="featured">
+      <div class="hero-art">
+        <div class="plight" aria-hidden="true"></div>
+        <div class="frame f-gilt frame-lg" id="featuredFrame"><div class="mat"><div class="art" id="featuredImg"></div></div></div>
+      </div>
+      <figcaption>
+        <span class="eyebrow">Painting of the day</span>
+        <strong id="featuredTitle">&nbsp;</strong>
+        <span id="featuredMeta">&nbsp;</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Exhibitions -->
+<section id="exhibitions" class="section alt">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Now showing</p>
+      <h2>Exhibitions</h2>
+      <span class="ornament"></span>
+      <p class="section-lede">There are two kinds of exhibitions. Some are put together by our curators, including a monthly Thread that crosses art, spaces and design. Others are hosted by the creators themselves.</p>
+    </header>
+    <div class="seg" id="exTabs" role="tablist" aria-label="Exhibition type">
+      <button class="on" data-k="aurum" role="tab" aria-selected="true">Curated by Srjan <i id="nAurum">0</i></button>
+      <button data-k="artist" role="tab" aria-selected="false">Hosted by creators <i id="nArtist">0</i></button>
+    </div>
+    <div class="grid ex-grid" id="exGrid"></div>
+  </div>
+</section>
+
+</div>
+
+<!-- Wing page: Art, Spaces or Design -->
+<div id="page-wing" class="page-view" hidden>
+<section class="section wingpage">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">The permanent collection</p>
+      <h2 id="wpTitle">Art</h2>
+      <span class="ornament"></span>
+      <p class="section-lede" id="wpLede"></p>
+    </header>
+    <div class="grid rooms-grid" id="roomsGrid"></div>
+    <div class="center"><button class="btn btn-ghost" id="allWorksBtn">Browse all works</button></div>
+  </div>
+</section>
+</div>
+
+</main>
+
+<footer id="footer">
+  <div class="foot-brand"><img class="foot-mark" src="img/mark-light-ink.png" alt="सृजन"><span class="foot-slash" aria-hidden="true">/</span><span class="foot-name">SRJAN</span></div>
+  <p class="foot-tag">The act of creation</p>
+  <nav class="foot-links" aria-label="Footer">
+    <button id="footArtists">All creators</button>
+    <a href="legal.html">Privacy and disclaimers</a>
+    <button id="footHost">For creators</button>
+    <a href="https://www.instagram.com/srjan.co" target="_blank" rel="noopener">Instagram</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+  <p class="foot-small">Copyright <span id="yr"></span> Srjan</p>
+</footer>
+
+<!-- Mobile tab bar -->
+<nav id="tabbar" aria-label="Quick navigation">
+  <button data-go="home">Home</button>
+  <button data-go="art">Art</button>
+  <button data-go="spaces">Spaces</button>
+  <button data-go="design">Design</button>
+</nav>
+
+<!-- Room page (rooms, all works, search, saved) -->
+<div id="room" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Gallery room">
+  <button class="close" data-close>Close</button>
+  <div class="page">
+    <header class="room-head">
+      <p class="eyebrow" id="rmEyebrow"></p>
+      <h2 id="rmTitle"></h2>
+      <p class="room-years" id="rmYears"></p>
+      <p class="room-blurb" id="rmBlurb"></p>
+      <div class="room-note" id="rmNote" hidden></div>
+      <button class="btn btn-ghost small" id="rmTour">3D tour</button>
+    </header>
+    <div class="toolbar">
+      <label class="field search"><span class="sr">Search</span>
+        <input id="rq" type="search" placeholder="Search by work, creator or story" autocomplete="off" enterkeyhint="search"></label>
+      <label class="field"><span class="sr">Artist</span><select id="rartist"><option value="">All creators</option></select></label>
+      <label class="field"><span class="sr">Sort</span>
+        <select id="rsort">
+          <option value="curated">Curated order</option>
+          <option value="old">Oldest first</option>
+          <option value="new">Newest first</option>
+          <option value="artist">Artist A to Z</option>
+          <option value="title">Title A to Z</option>
+        </select></label>
+    </div>
+    <p class="result-line" id="rmCount" aria-live="polite"></p>
+    <div class="grid works-grid" id="rmGrid"></div>
+    <div class="empty" id="rmEmpty" hidden><p id="rmEmptyText">No paintings match your search.</p><button class="btn btn-ghost" id="rmReset">Clear filters</button><button class="btn btn-gold" id="rmApply" hidden>Apply to feature your work</button></div>
+  </div>
+</div>
+
+<!-- Artists index -->
+<div id="artistsIdx" class="overlay" hidden role="dialog" aria-modal="true" aria-label="The masters">
+  <button class="close" data-close>Close</button>
+  <div class="page">
+    <header class="room-head">
+      <p class="eyebrow">The masters</p>
+      <h2>The Masters</h2>
+      <p class="room-blurb">Who they were, where they came from and what to look for. Select a name to read their story and see their works.</p>
+    </header>
+    <div class="grid artists-grid" id="artistsGrid"></div>
+  </div>
+</div>
+
+<!-- Painting viewer -->
+<div id="viewer" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Painting viewer">
+  <button class="close" data-close>Close</button>
+  <div class="viewer-body">
+    <div class="viewer-stage" id="vStage">
+      <div class="frame frame-view f-gilt" id="vFrame">
+        <div class="mat">
+          <div class="art-view" id="vWrap">
+            <img id="vImg" alt="" draggable="false">
+            <div class="fallback-art in-view" id="vFallback" hidden></div>
+            <div class="spinner" id="vSpin"></div>
+          </div>
+        </div>
+      </div>
+      <div class="zoom-bar">
+        <button id="vPrev">Previous</button>
+        <button id="zOut" aria-label="Zoom out"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button>
+        <button id="zReset">Fit</button>
+        <button id="zIn" aria-label="Zoom in"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button>
+        <a id="vOrig" target="_blank" rel="noopener">Original</a>
+        <button id="vNext">Next</button>
+      </div>
+    </div>
+    <aside class="viewer-info" id="vInfo">
+      <p class="eyebrow" id="vRoom"></p>
+      <h3 id="vTitle"></h3>
+      <button class="artist-link" id="vArtist"></button>
+      <p class="v-years" id="vYears"></p>
+      <dl class="specs">
+        <div id="vDateRow"><dt>Date</dt><dd id="vDate"></dd></div>
+        <div id="vMedRow"><dt>Medium</dt><dd id="vMed"></dd></div>
+        <div id="vDimRow" hidden><dt>Size</dt><dd id="vDim"></dd></div>
+        <div><dt>Location</dt><dd id="vLoc"></dd></div>
+      </dl>
+      <h4 id="vStoryHead">The story</h4>
+      <p id="vStory" class="story"></p>
+      <div id="vLookBox" class="look" hidden><h4>Look closer</h4><p id="vLook"></p></div>
+      <div id="vLinks" class="links" hidden><h4>Connected works</h4><div id="vLinkList"></div></div>
+      <div id="vSale" class="sale" hidden>
+        <div><span class="eyebrow">Open to introductions</span><strong>Interested in this work?</strong></div>
+        <button class="btn btn-gold" id="vEnquire">Ask for an introduction</button>
+      </div>
+      <p class="rights-note" id="vRights" hidden></p>
+      <p class="rights-note" id="vCredit" hidden></p>
+      <div class="v-actions">
+        <button id="vFav" class="btn btn-ghost">Save</button>
+        <button id="vShare" class="btn btn-ghost">Copy link</button>
+        <a id="vWiki" class="btn btn-ghost" target="_blank" rel="noopener">Learn more</a>
+      </div>
+      <p class="v-count" id="vCount"></p>
+    </aside>
+  </div>
+</div>
+
+<!-- Artist (master) panel -->
+<div id="artistPanel" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Artist">
+  <button class="close" data-close>Close</button>
+  <div class="artist-body">
+    <div class="artist-head">
+      <div class="portrait" id="apPortrait"></div>
+      <div>
+        <p class="eyebrow" id="apFrom"></p>
+        <h3 id="apName"></h3>
+        <p class="v-years" id="apLife"></p>
+      </div>
+    </div>
+    <p class="story" id="apBio"></p>
+    <h4 class="label">Works in the gallery</h4>
+    <div class="ap-works" id="apWorks"></div>
+  </div>
+</div>
+
+<!-- Exhibition page -->
+<div id="exhibition" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Exhibition">
+  <button class="close" data-close>Close</button>
+  <div class="page">
+    <header class="ex-head">
+      <p class="eyebrow" id="exKind"></p>
+      <h2 id="exTitle"></h2>
+      <p class="ex-by" id="exBy"></p>
+      <p class="ex-meta" id="exMeta"></p>
+      <button class="btn" id="exWalk" type="button">3D tour</button>
+    </header>
+    <div class="ex-intro">
+      <p class="story" id="exText"></p>
+      <aside class="host-card" id="exHost" hidden></aside>
+    </div>
+    <div id="exCredits" class="credits-box" hidden><h4 class="label">In this space</h4><p id="exCreditsText"></p></div>
+    <h4 class="label">The works</h4>
+    <div class="grid works-grid" id="exWorks"></div>
+    <p class="rights-note" id="exRights" hidden></p>
+  </div>
+</div>
+
+<!-- 3D gallery walk -->
+<div id="g3" class="overlay g3" hidden role="dialog" aria-modal="true" aria-label="3D tour">
+  <button class="close" data-close>End 3D tour</button>
+  <div class="g3-room" id="g3Room">
+    <div class="g3-wall" id="g3Wall"></div>
+  </div>
+  <div class="g3-info"><p class="eyebrow" id="g3Ex"></p><h3 id="g3Title"></h3><p class="g3-meta" id="g3Meta"></p></div>
+  <div class="g3-foot">
+    <div class="g3-dots" id="g3Dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="g3-hint">Swipe or drag along the wall. It never ends.</p>
+    <div class="g3-walls" id="g3Colors" role="group" aria-label="Wall colour"></div>
+  </div>
+</div>
+
+<!-- Guided tour -->
+<div id="tour" class="overlay tour" hidden role="dialog" aria-modal="true" aria-label="Guided tour">
+  <div class="tour-bg" id="tourBg"></div>
+  <button class="close" data-close>End tour</button>
+  <div class="tour-stage">
+    <div class="frame f-gilt frame-tour"><div class="mat"><div class="tour-art"><img id="tImg" alt="" draggable="false"><div class="fallback-art in-view" id="tFallback" hidden></div></div></div></div>
+  </div>
+  <div class="tour-caption">
+    <p class="eyebrow" id="tRoom"></p>
+    <h3 id="tTitle"></h3>
+    <p class="tour-meta" id="tMeta"></p>
+    <p class="tour-story" id="tStory"></p>
+    <div class="tour-dots" id="tDots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <p class="tour-hint" id="tHint">Swipe to move through the pictures</p>
+  </div>
+</div>
+
+<!-- For artists: choose how to appear -->
+<div id="artistHub" class="overlay sheet" hidden role="dialog" aria-modal="true" aria-label="For creators">
+  <button class="close" data-close>Close</button>
+  <div class="sheet-body">
+    <header class="sheet-head">
+      <p class="eyebrow">For creators</p>
+      <h2>Show your work on Srjan</h2>
+      <p class="sheet-lede">Choose how you would like to appear. Our team reviews every submission before it goes live, and you keep all your rights.</p>
+    </header>
+    <div class="opts">
+      <button class="opt" data-mode="exhibition">
+        <span class="eyebrow">A full show</span>
+        <h3>Host an exhibition</h3>
+        <p>Your own exhibition page with a title, a statement and up to 12 works. Best for a series, a project or a body of work.</p>
+        <span class="opt-go">Apply to host</span>
+      </button>
+      <button class="opt" data-mode="showcase">
+        <span class="eyebrow">One or a few works</span>
+        <h3>Feature your work</h3>
+        <p>Place up to 6 works in the Featured room for your wing: art, spaces or design. A short form, no exhibition needed.</p>
+        <span class="opt-go">Feature my work</span>
+      </button>
+    </div>
+    <p class="hub-foot">Free while we launch. <a class="inline-link" href="legal.html#terms" target="_blank" rel="noopener">Read the artist terms</a></p>
+  </div>
+</div>
+
+<!-- Host application -->
+<div id="hostForm" class="overlay sheet" hidden role="dialog" aria-modal="true" aria-label="Host an exhibition">
+  <button class="close" data-close>Close</button>
+  <div class="sheet-body">
+    <header class="sheet-head">
+      <p class="eyebrow" id="hfEyebrow">Apply to host</p>
+      <h2 id="hfTitle">Host an exhibition</h2>
+      <p class="sheet-lede" id="hfLede">Four short steps. Nothing goes live until our team has reviewed it.</p>
+    </header>
+    <ol class="stepper" id="stepper">
+      <li class="on">About you</li><li>Exhibition</li><li>Artworks</li><li>Rights and review</li>
+    </ol>
+    <p class="demo-note" id="demoNote" hidden>Demo mode: this application is saved on this device only and is not sent to Srjan yet.</p>
+
+    <form id="hf" novalidate autocomplete="off">
+      <section data-step="1">
+        <label class="fld"><span>Your wing <i>required</i></span><select name="wing" required><option value="">Choose</option><option value="Art">Art: paintings, drawings, prints</option><option value="Spaces">Spaces: interiors and architecture</option><option value="Design">Design: furniture, objects, textiles</option></select></label>
+        <div class="row2">
+          <label class="fld"><span>Full name <i>required</i></span><input name="name" type="text" maxlength="120" required autocomplete="name"></label>
+          <label class="fld"><span>Email <i>required</i></span><input name="email" type="email" maxlength="160" required autocomplete="email" inputmode="email"></label>
+        </div>
+        <div class="row3">
+          <label class="fld"><span>City <i>required</i></span><input name="city" type="text" maxlength="80" required></label>
+          <label class="fld"><span>Country <i>required</i></span><input name="country" type="text" maxlength="80" required></label>
+          <label class="fld"><span>Phone <i>optional</i></span><input name="phone" type="tel" maxlength="30" inputmode="tel"></label>
+        </div>
+        <label class="fld"><span>About you <i>required</i></span><textarea name="bio" rows="5" maxlength="1500" required placeholder="Your training, your practice and what you make. This appears on your exhibition page."></textarea><small class="count" data-for="bio">0 / 1500</small></label>
+        <label class="fld"><span>Website or Instagram <i>optional</i></span><input name="links" type="text" maxlength="200" placeholder="https://" inputmode="url"></label>
+        <div class="fld">
+          <span>Portrait <i>optional</i></span>
+          <div class="portrait-pick"><div class="portrait" id="hfPortrait"><span class="mono">+</span></div>
+            <label class="btn btn-ghost small">Choose a photo<input type="file" id="hfPortraitFile" accept="image/jpeg,image/png,image/webp" hidden></label></div>
+        </div>
+      </section>
+
+      <section data-step="2" hidden>
+        <label class="fld"><span>Exhibition title <i>required</i></span><input name="title" type="text" maxlength="120" required></label>
+        <div class="row3">
+          <label class="fld"><span>Category <i>required</i></span>
+            <select name="category" required><option value="">Choose</option><option>Painting</option><option>Drawing and printmaking</option><option>Digital art</option><option>Photography</option><option>Mixed media</option><option>Textile and craft</option><option>Sculpture</option><option>Interior design</option><option>Architecture</option><option>Furniture and product design</option><option>Other</option></select></label>
+          <label class="fld"><span>Opens <i>optional</i></span><input name="start" type="date"></label>
+          <label class="fld"><span>Closes <i>optional</i></span><input name="end" type="date"></label>
+        </div>
+        <label class="fld"><span>Exhibition statement <i>required</i></span><textarea name="statement" rows="7" maxlength="3000" required placeholder="What is this exhibition about? What should visitors look for?"></textarea><small class="count" data-for="statement">0 / 3000</small></label>
+        <label class="fld"><span>In this space or exhibition <i>optional</i></span><textarea name="credits" rows="3" maxlength="800" placeholder="Credit the architect, designers, photographer and any artists or makers whose work appears. One per line."></textarea></label>
+      </section>
+
+      <section data-step="3" hidden>
+        <div class="dropzone" id="drop">
+          <p><strong>Add your artworks</strong></p>
+          <p class="muted">JPG, PNG or WebP. Up to <span id="maxWorks">12</span> works. We resize images for the web and keep your originals private.</p>
+          <label class="btn btn-gold small">Choose images<input type="file" id="hfFiles" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+        </div>
+        <div id="worksList" class="works-list"></div>
+      </section>
+
+      <section data-step="4" hidden>
+        <div class="review" id="review"></div>
+        <fieldset class="consent">
+          <legend>Rights and consent</legend>
+          <label class="check"><input type="checkbox" name="c1" required><span>I am at least eighteen years old, and I created these works or have the right to show them, including permission from any photographer, architect, designer or maker I have credited.</span></label>
+          <label class="check"><input type="checkbox" name="c2" required><span>I give Srjan permission to display images of these works on its website and to promote this exhibition. I keep the copyright, and I can ask for removal at any time.</span></label>
+          <label class="check"><input type="checkbox" name="c3" required><span>The works and text I submit do not infringe anyone else's rights and contain nothing unlawful.</span></label>
+          <label class="check"><input type="checkbox" name="c4" required><span>I have read and accept the <a class="inline-link" href="legal.html#terms" target="_blank" rel="noopener">artist terms</a> and the <a class="inline-link" href="legal.html#privacy" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+          <label class="check"><input type="checkbox" name="promo"><span>Optional: Srjan may feature me and my work in its newsletter and social media.</span></label>
+        </fieldset>
+        <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <div class="upload-progress" id="progress" hidden><span id="progressBar"></span></div>
+      </section>
+
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <div class="form-nav">
+        <button type="button" class="btn btn-ghost" id="hfBack" hidden>Back</button>
+        <button type="button" class="btn btn-gold" id="hfNext">Continue</button>
+        <button type="submit" class="btn btn-gold" id="hfSubmit" hidden>Submit for review</button>
+      </div>
+    </form>
+
+    <div class="done" id="hfDone" hidden>
+      <p class="eyebrow">Application received</p>
+      <h2>Thank you</h2>
+      <p class="sheet-lede">Your reference is <strong id="refCode"></strong>. Our team will review your <span id="doneWhat">exhibition</span> and write to you at the email you gave. Nothing is published until it has been approved.</p>
+      <button class="btn btn-gold" id="doneClose">Back to the gallery</button>
+    </div>
+  </div>
+</div>
+
+<!-- Enquiry -->
+<div id="enquiry" class="overlay modal" hidden role="dialog" aria-modal="true" aria-label="Ask for an introduction">
+  <button class="close" data-close>Close</button>
+  <form id="enqForm" class="modal-card" novalidate>
+    <p class="eyebrow">Introduction</p>
+    <h3>Ask for an introduction</h3>
+    <p class="muted" id="enqSub"></p>
+    <label class="fld"><span>Your name</span><input name="name" type="text" maxlength="120" required autocomplete="name"></label>
+    <label class="fld"><span>Your email</span><input name="email" type="email" maxlength="160" required autocomplete="email" inputmode="email"></label>
+    <label class="fld"><span>Message</span><textarea name="message" rows="4" maxlength="1500" placeholder="Tell the creator what you would like to know."></textarea></label>
+    <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <p class="form-error" id="enqError" role="alert" hidden></p>
+    <p class="form-note">Srjan does not sell works and does not take payment on this Site. Srjan will pass your message to the creator and may introduce you. Any sale is agreed and completed directly between you and the creator. Srjan may receive a commission from the creator on a sale made through its introduction.</p>
+    <p class="form-note">By sending this request you confirm that you are at least eighteen years old and that you agree that Srjan may keep your name, email address and message and share them with the creator of this work, for the purpose of the introduction. Details are in the <a href="legal.html#privacy" target="_blank" rel="noopener">Privacy and Disclaimers</a>. You may ask Srjan to delete them at any time.</p>
+    <button class="btn btn-gold" type="submit">Send request</button>
+  </form>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js?v=202611210855"></script>
+<script>if(window.AURUM_CONFIG.supabaseUrl){document.write('<script src="js/vendor/supabase.js"><\/script>')}</script>
+<script src="js/data.js?v=202611210855"></script>
+<script src="js/data-wings.js?v=202611210855"></script>
+<script src="js/data-more.js?v=202611210855"></script>
+<script src="js/images.js?v=202611210855" onerror="void 0"></script>
+<script src="js/store.js?v=202611210855"></script>
+<script src="js/app.js?v=202611210855"></script>
+<script src="js/host.js?v=202611210855"></script>
+</body>
+</html>

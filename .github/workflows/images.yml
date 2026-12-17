@@ -1,0 +1,38 @@
+name: Build gallery images
+
+# Run by hand only (Actions tab, Run workflow). It saves pictures from Wikimedia Commons.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: gallery-images
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install image library
+        run: npm install --no-save --no-package-lock sharp
+      - name: Build images
+        run: node _work/tools/build-images.mjs
+      - name: Commit results
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "gallery-bot"
+          git config user.email "gallery-bot@users.noreply.github.com"
+          git add img/w js/images.js _work/tools/image-report.json
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Update gallery images"; for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done; fi
+          if grep -q '"pending": [1-9]' _work/tools/image-report.json; then echo "More images remain, starting another run"; gh workflow run images.yml; fi
+          gh workflow run pages.yml || true

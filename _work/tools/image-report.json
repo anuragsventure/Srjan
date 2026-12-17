@@ -1,0 +1,2658 @@
+{
+ "total": {
+  "ok": 244,
+  "failed": 16,
+  "skipped": 39,
+  "pending": 0
+ },
+ "results": [
+  {
+   "key": "a:Abanindranath Tagore",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Abanindranath Tagore photo.jpg",
+   "cached": true,
+   "by": "Unknown author Unknown author",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Ajanta Masters",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Ajanta (63).jpg",
+   "cached": true,
+   "by": "No machine-readable author provided. Soman assumed (based on copyright claims).",
+   "lic": "CC BY 2.5"
+  },
+  {
+   "key": "a:Amrita Sher Gil",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Amrita Sher-Gil 2.jpg",
+   "cached": true,
+   "by": "Unknown author Unknown author probably Umrao Singh Sher-Gil (1870–1954)",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Antoni Gaudi",
+   "status": "ok",
+   "via": "previous",
+   "file": "Antoni Gaudi 1878.jpg",
+   "cached": true,
+   "by": "Pau Audouard Deglaire",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Bichitr",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Details of the self-portrait of Bichitr (close-up of the Mughal miniature painting \"Jahangir preferring a Sufi Shaikh to Kings\", c. 1615-18).png",
+   "cached": true,
+   "by": "Bichitr",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Caravaggio",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Bild-Ottavio Leoni, Caravaggio.jpg",
+   "cached": true,
+   "by": "Ottavio Leoni",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Caspar David Friedrich",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Gerhard von Kügelgen portrait of Friedrich.jpg",
+   "cached": true,
+   "by": "Gerhard von Kügelgen",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Claude Monet",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Claude Monet 1899 Nadar crop.jpg",
+   "cached": true,
+   "by": "Nadar",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Diego Velázquez",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Diego Velázquez Autorretrato 45 x 38 cm - Colección Real Academia de Bellas Artes de San Carlos - Museo de Bellas Artes de Valencia.jpg",
+   "cached": true,
+   "by": "Diego Velázquez",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Edgar Degas",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Self-portrait by Edgar Degas.jpg",
+   "cached": true,
+   "by": "Edgar Degas",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Édouard Manet",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Édouard Manet, en buste, de face - Nadar.jpg",
+   "cached": true,
+   "by": "Nadar / Adam Cuerden",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Edvard Munch",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Portrait of Edvard Munch (cropped).png",
+   "cached": true,
+   "by": "Unknown author Unknown author",
+   "lic": "CC BY 2.0"
+  },
+  {
+   "key": "a:Emanuel Leutze",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Emanuel Leutze.jpg",
+   "cached": true,
+   "by": "William Kurtz",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Eugène Delacroix",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Félix Nadar 1820-1910 portraits Eugène Delacroix restored.jpg",
+   "cached": true,
+   "by": "Nadar",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:F. W. Stevens",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Frederick William Stevens.jpg",
+   "cached": true,
+   "by": "Unknown author Unknown author",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Francisco Goya",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Vicente López Portaña - el pintor Francisco de Goya.jpg",
+   "cached": true,
+   "by": "Vicente López Portaña",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Frank Lloyd Wright",
+   "status": "ok",
+   "via": "previous",
+   "file": "Frank Lloyd Wright portrait.jpg",
+   "cached": true,
+   "by": "New York World-Telegram and the Sun staff photographer: Al Ravenna",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Frans Hals",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "After Frans Hals - Portrait of Frans Hals - Indianapolis.jpg",
+   "cached": true,
+   "by": "After Frans Hals",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Frederic Leighton",
+   "status": "ok",
+   "via": "previous",
+   "file": "1880 Frederic Leighton - Self portrait.jpg",
+   "cached": true,
+   "by": "Frederic Leighton",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Frida Kahlo",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Frida Kahlo, by Guillermo Kahlo.jpg",
+   "cached": true,
+   "by": "Guillermo Kahlo",
+   "lic": "Public domain",
+   "reason": "Removed with its works"
+  },
+  {
+   "key": "a:Gaganendranath Tagore",
+   "status": "ok",
+   "via": "previous",
+   "file": "Gaganendranath Tagore.png",
+   "cached": true,
+   "by": "Unknown author Unknown author",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:George Wittet",
+   "status": "failed",
+   "reason": "Wikipedia article has no image"
+  },
+  {
+   "key": "a:Georges Seurat",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Georges Seurat 1888.jpg",
+   "cached": true,
+   "by": "Unidentified photographer",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Grant Wood",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Grant Wood.jpg",
+   "cached": true,
+   "by": "Grant Wood",
+   "lic": "Public domain",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "a:Gustav Klimt",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Klimt.jpg",
+   "cached": true,
+   "by": "Josef Anton Trčka",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Gustave Caillebotte",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Gustave Caillebotte photo c1878.jpg",
+   "cached": true,
+   "by": "Anonymous photographer",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Gustave Eiffel",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Gustave Eiffel 1888 Nadar2.jpg",
+   "cached": true,
+   "by": "Nadar",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Hans Holbein the Younger",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Hans Holbein the Younger, self-portrait.jpg",
+   "cached": true,
+   "by": "Hans Holbein the Younger",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Hieronymus Bosch",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Jheronimus Bosch (cropped).jpg",
+   "cached": true,
+   "by": "Attributed to Jacques Le Boucq",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Huang Gongwang",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "黃公望像.jpg",
+   "cached": true,
+   "by": "Unknown author Unknown author",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Ilya Repin",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "RepinSelfPortrait (cropped).jpg",
+   "cached": true,
+   "by": "Ilya Repin",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:J. M. W. Turner",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Turner selfportrait (cropped).jpg",
+   "cached": true,
+   "by": "J. M. W. Turner",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Jacques Louis David",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "David Self Portrait.jpg",
+   "cached": true,
+   "by": "Jacques-Louis David",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:James McNeill Whistler",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Whistler Selbstporträt.jpg",
+   "cached": true,
+   "by": "James McNeill Whistler",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Jan van Eyck",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Jan van Eyck - Portrait of a Man (Self Portrait?) 1433.jpg",
+   "cached": true,
+   "by": "Jan van Eyck",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Jean Auguste Dominique Ingres",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Portrait de Jean-Auguste-Dominique Ingres (1780-1867), peintre. PH10351 (Cropped).jpg",
+   "cached": true,
+   "by": "Petit, Pierre (Pierre Lanith Petit, dit) (Aups, 15–08–1831 - Paris, 16–02–1909), photographe",
+   "lic": "CC0"
+  },
+  {
+   "key": "a:Johannes Vermeer",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Cropped version of Jan Vermeer van Delft 002.jpg",
+   "cached": true,
+   "by": "Johannes Vermeer",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:John Constable",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "John Constable by Ramsay Richard Reinagle.jpg",
+   "cached": true,
+   "by": "Ramsay Richard Reinagle",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:John Everett Millais",
+   "status": "ok",
+   "via": "previous",
+   "file": "Sir John Everett Millais, 1st Bt by Charles Robert Leslie.jpg",
+   "cached": true,
+   "by": "Charles Robert Leslie (died 1859)",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:John Soane",
+   "status": "ok",
+   "via": "previous",
+   "file": "Thomas Lawrence John Soane.JPG",
+   "cached": true,
+   "by": "Thomas Lawrence",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:John William Waterhouse",
+   "status": "skipped",
+   "via": "previous",
+   "file": "The late John William Waterhouse in his studio.jpg",
+   "cached": true,
+   "by": "Elliott & Fry",
+   "lic": "Public domain",
+   "reason": "Removed with its works"
+  },
+  {
+   "key": "a:Jules Hardouin Mansart",
+   "status": "ok",
+   "via": "previous",
+   "file": "Jules Hardouin-Mansart, Hyacinthe Rigaud.jpg",
+   "cached": true,
+   "by": "Hyacinthe Rigaud",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Katsushika Hokusai",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Hokusai as an old man.jpg",
+   "cached": true,
+   "by": "missing name",
+   "lic": "CC0"
+  },
+  {
+   "key": "a:Kazimir Malevich",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Casimir Malevich photo.jpg",
+   "cached": true,
+   "by": "Unknown author Unknown author",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Leonardo da Vinci",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Francesco Melzi - Portrait of Leonardo (colour correction).png",
+   "cached": true,
+   "by": "Attributed to Francesco Melzi",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Louis Comfort Tiffany",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Louis Comfort Tiffany c. 1908.jpg",
+   "cached": true,
+   "by": "",
+   "lic": "Public domain",
+   "reason": "Removed with its works"
+  },
+  {
+   "key": "a:Michael Thonet",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Michael Thonet.jpg",
+   "cached": true,
+   "by": "unbekannt, okänt, unknown",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Michelangelo Buonarroti",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Michelangelo Daniele da Volterra (dettaglio).jpg",
+   "cached": true,
+   "by": "Attributed to Daniele da Volterra",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Mithila Women Artists",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Madhubani Mahavidyas.jpg",
+   "cached": true,
+   "by": "toyin adepoju",
+   "lic": "CC BY-SA 3.0",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "a:Nihal Chand",
+   "status": "failed",
+   "reason": "Wikipedia article has no image"
+  },
+  {
+   "key": "a:Paul Cézanne",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Paul-Cezanne.jpg",
+   "cached": true,
+   "by": "Unknown; Cézanne was born in 1839 and died in 1906",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Paul Gauguin",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Paul Gauguin 1891.png",
+   "cached": true,
+   "by": "Louis-Maurice Boutet de Monvel",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Peter Carl Fabergé",
+   "status": "skipped",
+   "via": "previous",
+   "file": "Karl Gustavovich Faberge.jpg",
+   "cached": true,
+   "by": "User:Jack1956",
+   "lic": "Public domain",
+   "reason": "Removed with its works"
+  },
+  {
+   "key": "a:Philip Webb",
+   "status": "ok",
+   "via": "previous",
+   "file": "Philip Speakman Webb.jpg",
+   "cached": true,
+   "by": "Charles Fairfax Murray",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Pierre Auguste Renoir",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Pierre Auguste Renoir, uncropped image.jpg",
+   "cached": true,
+   "by": "Unknown Unknown Musée d'Orsay, Dist. RMN-Grand Palais / Patrice Schmidt",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Piet Mondrian",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Piet Mondriaan.jpg",
+   "cached": true,
+   "by": "Anonymous Unknown author",
+   "lic": "Public domain",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "a:Pieter Bruegel the Elder",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Pieter Bruegel the Elder - The Painter and the Buyer, ca. 1566 - Google Art Project.jpg",
+   "cached": true,
+   "by": "Pieter Bruegel the Elder",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Raja Ravi Varma",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Ravivarma1b.jpg",
+   "cached": true,
+   "by": "Bhawani Ram",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Raphael",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Raffaello Sanzio.jpg",
+   "cached": true,
+   "by": "Raphael",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Rembrandt van Rijn",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Rembrandt van Rijn - Self-Portrait - Google Art Project.jpg",
+   "cached": true,
+   "by": "Rembrandt",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Sandro Botticelli",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Sandro Botticelli 083.jpg",
+   "cached": true,
+   "by": "Sandro Botticelli",
+   "lic": "Public domain",
+   "reason": "Removed with its works"
+  },
+  {
+   "key": "a:Sawai Jai Singh II",
+   "status": "ok",
+   "via": "previous",
+   "file": "1 Maharaja Sawai Jai Singh II ca 1725 Jaipur. British museum.jpg",
+   "cached": true,
+   "by": "Unknown artist Unknown artist",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Thanjavur Masters",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Thanjavur art from south India.jpg",
+   "cached": true,
+   "by": "Klien rai",
+   "lic": "CC BY-SA 4.0",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "a:Théodore Géricault",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Horace Vernet, Jean-Louis-André-Théodore Gericault, probably 1822 or 1823, 1998.84, MET.jpg",
+   "cached": true,
+   "by": "Horace Vernet",
+   "lic": "CC0"
+  },
+  {
+   "key": "a:Thomas Gainsborough",
+   "status": "ok",
+   "via": "previous",
+   "file": "Thomas Gainsborough by Thomas Gainsborough.jpg",
+   "cached": true,
+   "by": "Thomas Gainsborough",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Titian",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Titian - Self-portrait (Museo del Prado).jpg",
+   "cached": true,
+   "by": "Titian",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Vincent van Gogh",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Vincent van Gogh - Self-Portrait - Google Art Project (454045).jpg",
+   "cached": true,
+   "by": "Vincent van Gogh",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Wang Ximeng",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "A Thousand Li of Rivers and Mountains part.jpg",
+   "cached": true,
+   "by": "Ximeng Wang",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Wassily Kandinsky",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Kandinsky - Vassily Kandinsky by Adolf Elnain Photo credits - Georges Meguerditchian.jpg",
+   "cached": true,
+   "by": "Vassily Kandinsky by Adolf Elnain Photo credits : Georges Meguerditchian - Centre Pompidou, MNAM-CCI /Dist. RMN-GP Image reference : 4N55985",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:William Emerson",
+   "status": "failed",
+   "reason": "Wikipedia article has no image"
+  },
+  {
+   "key": "a:William Morris",
+   "status": "ok",
+   "via": "previous",
+   "file": "William Morris age 53.jpg",
+   "cached": true,
+   "by": "Frederick Hollyer",
+   "lic": "Public domain"
+  },
+  {
+   "key": "a:Zhang Zeduan",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Bianjing city gate.JPG",
+   "cached": true,
+   "by": "Zhang Zeduan",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:A Bar at the Folies Bergère",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "\"Un Bar aux Folies-Bergère\" by Édouard Manet (1882).jpg",
+   "cached": true,
+   "by": "Édouard Manet",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:A Sunday Afternoon on the Island of La Grande Jatte",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg",
+   "cached": true,
+   "by": "Georges Seurat",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:A Thousand Li of Rivers and Mountains",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "A Thousand Li of Rivers and Mountains part.jpg",
+   "cached": true,
+   "by": "Ximeng Wang",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Adalaj Stepwell",
+   "status": "failed",
+   "reason": "download failed: Adalaj ki Vav Gujarat 240A1370 72.jpg; no matching file found on Commons"
+  },
+  {
+   "key": "p:Ajanta Caves",
+   "status": "ok",
+   "via": "previous",
+   "file": "Ajanta (63).jpg",
+   "cached": true,
+   "by": "No machine-readable author provided. Soman assumed (based on copyright claims).",
+   "lic": "CC BY 2.5"
+  },
+  {
+   "key": "p:Ajrakh",
+   "status": "ok",
+   "via": "previous",
+   "file": "Ajrak.jpg",
+   "cached": true,
+   "by": "Ahub1988",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Akbarnama",
+   "status": "failed",
+   "reason": "download failed: Binding from \"Akbarnama\" (CBL In 03).jpg; download failed: Young Abdul Rahim Khan-I-Khana being received by Akbar, Akbarnama.jpg"
+  },
+  {
+   "key": "p:Al Khazneh, Petra",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Al khazneh.jpg",
+   "cached": true,
+   "by": "Susanahajer",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Almond Blossoms",
+   "status": "ok",
+   "via": "previous",
+   "file": "Vincent van Gogh - Almond blossom - Google Art Project.jpg",
+   "cached": true,
+   "by": "Vincent van Gogh",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Along the River During the Qingming Festival",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Bianjing city gate.JPG",
+   "cached": true,
+   "by": "Zhang Zeduan",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Amer Fort",
+   "status": "ok",
+   "via": "previous",
+   "file": "20191219 Fort Amber, Amer, Jaipur 0955 9481.jpg",
+   "cached": true,
+   "by": "Jakub Hałun",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:American Gothic",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Grant Wood - American Gothic (1930).jpg",
+   "cached": true,
+   "by": "Grant Wood",
+   "lic": "Public domain",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Angkor Wat",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Angkor Wat.jpg",
+   "cached": true,
+   "by": "Bjørn Christian Tørrissen",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Aranmula Mirror",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Aranmula mirror high quality bronze mirror.jpg",
+   "cached": true,
+   "by": "rajaraman sundaram",
+   "lic": "CC BY 3.0"
+  },
+  {
+   "key": "p:Ardabil Carpet",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "The Ardabil Carpet - Google Art Project.jpg",
+   "cached": true,
+   "by": "Unknown – production",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Arrangement in Grey and Black No. 1 ('Whistler's Mother')",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Whistlers Mother high res.jpg",
+   "cached": true,
+   "by": "James McNeill Whistler",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Baburnama",
+   "status": "failed",
+   "reason": "download failed: An awards ceremony in the Sultan Ibrāhīm’s court before being sent on an expedition to Sambhal.jpg; no matching file found on Commons"
+  },
+  {
+   "key": "p:Bacchus and Ariadne",
+   "status": "ok",
+   "via": "previous",
+   "file": "Titian Bacchus and Ariadne.jpg",
+   "cached": true,
+   "by": "Titian",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Bal du moulin de la Galette",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Renoir, Pierre-Auguste - Dance at Le Moulin de la Galette, 1876.jpg",
+   "cached": true,
+   "by": "Pierre-Auguste Renoir",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Banarasi Sari",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "'Sari' from Varanasi (north-central India), silk and gold-wrapped silk yarn with supplementary weft brocade.jpg",
+   "cached": true,
+   "by": "Unknown author Unknown author",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Bandhani",
+   "status": "ok",
+   "via": "previous",
+   "file": "Bandhani print open.JPG",
+   "cached": true,
+   "by": "Mandayamr",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Bani Thani",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "4 Radha (Bani Thani), Kishangarh, ca. 1750, National Museum New Delhi.jpg",
+   "cached": true,
+   "by": "Eugene a",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Bankura Horse",
+   "status": "ok",
+   "via": "previous",
+   "file": "Bishnupur Terracotta Horse 2.JPG",
+   "cached": true,
+   "by": "Amartyabag",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Basohli Painting",
+   "status": "ok",
+   "via": "previous",
+   "file": "Ganesha Basohli miniature circa 1730 Dubost p73.jpg",
+   "cached": true,
+   "by": "anonymous",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Bayeux Tapestry",
+   "status": "ok",
+   "via": "search",
+   "file": "Bayeux Tapestry scene57 Harold death.jpg",
+   "by": "Myrabella",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Bedroom in Arles",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Vincent van Gogh - De slaapkamer - Google Art Project.jpg",
+   "cached": true,
+   "by": "",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Bharat Mata",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Bharat Mata by Abanindranath Tagore.jpg",
+   "cached": true,
+   "by": "Abanindranath Tagore",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Bhimbetka Rock Shelters",
+   "status": "ok",
+   "via": "previous",
+   "file": "Rock Shelter 8, Bhimbetka 02.jpg",
+   "cached": true,
+   "by": "Bernard Gagnon",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Bibi Ka Maqbara",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "The Tomb of Dilras Banu Begum.jpg",
+   "cached": true,
+   "by": "Ameya Kulkarni",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Bidriware",
+   "status": "skipped",
+   "via": "search",
+   "file": "Making Bidriware.jpg",
+   "by": "Footlooseinme",
+   "lic": "CC BY-SA 4.0",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Black Square",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Kazimir Malevich, 1915, Black Suprematic Square, oil on linen canvas, 79.5 x 79.5 cm, Tretyakov Gallery, Moscow.jpg",
+   "cached": true,
+   "by": "Kazimir Malevich",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Blue Mosque, Istanbul",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Istanbul (34223582516) (cropped).jpg",
+   "cached": true,
+   "by": "Pedro Szekely from Los Angeles, USA",
+   "lic": "CC BY-SA 2.0"
+  },
+  {
+   "key": "p:Borobudur",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Pradaksina.jpg",
+   "cached": true,
+   "by": "Heri nugroho",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Brihadisvara Temple",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Brihadisvara Temple during Maha Shivaratri-WUS03611 (edit).jpg",
+   "cached": true,
+   "by": "Original: Rainer Halama Derivative work: UnpetitproleX",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Broadway Boogie Woogie",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Piet Mondrian, 1942 - Broadway Boogie Woogie.jpg",
+   "cached": true,
+   "by": "Piet Mondrian",
+   "lic": "Public domain",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Café Terrace at Night",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Van Gogh - Terrace of a Café at Night (Place du Forum) 1888.jpg",
+   "cached": true,
+   "by": "Vincent van Gogh",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Casa Batlló",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Casa Batllo Overview Barcelona Spain cut.jpg",
+   "cached": true,
+   "by": "ChristianSchd",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Chair No. 14",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Michael Thonet 14.jpg",
+   "cached": true,
+   "by": "Holger.Ellgaard",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Chand Baori",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Chand Baori perspective panorama (July 2022).jpg",
+   "cached": true,
+   "by": "Chainwit.",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Channapatna Toys",
+   "status": "ok",
+   "via": "previous",
+   "file": "Wooden toys.JPG",
+   "cached": true,
+   "by": "Pratheepps",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Charminar",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Charminar Hyderabad 1.jpg",
+   "cached": true,
+   "by": "DidierTais",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Chartres Cathedral",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Notre Dame de Chartres.jpg",
+   "cached": true,
+   "by": "Olvr",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Chehel Sotoun",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Chehel Sotoon.jpg",
+   "cached": true,
+   "by": "Arad",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Cheriyal Scroll Painting",
+   "status": "skipped",
+   "via": "previous",
+   "file": "Cherial 1.jpg",
+   "cached": true,
+   "by": "Rangan Datta Wiki",
+   "lic": "CC BY-SA 3.0",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Chettinad Mansions",
+   "status": "ok",
+   "via": "previous",
+   "file": "The Chettinad palace karaikudi 2013-09-07 00-11.jpg",
+   "cached": true,
+   "by": "User:Karthick jack",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Chhatrapati Shivaji Terminus",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Chhatrapati shivaji terminus, esterno 01.jpg",
+   "cached": true,
+   "by": "Sailko",
+   "lic": "CC BY 3.0"
+  },
+  {
+   "key": "p:Chikankari",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Craft Artisans of India 02.jpg",
+   "cached": true,
+   "by": "CraftArtisansofIndia",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Chinese Hardwood Furniture",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Chinese lacquerware table.jpg",
+   "cached": true,
+   "by": "The original uploader was VAwebteam at English Wikipedia .",
+   "lic": "CC BY-SA 3.0",
+   "reason": "The picture available is a lacquer table, not Ming hardwood furniture"
+  },
+  {
+   "key": "p:City in the Night",
+   "status": "ok",
+   "via": "previous",
+   "file": "Gaganendranath Tagore - City in the Night, 1925.jpg",
+   "cached": true,
+   "by": "Gaganendranath Tagore",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:City Palace, Udaipur",
+   "status": "ok",
+   "via": "previous",
+   "file": "Udaipur City Palace.jpg",
+   "cached": true,
+   "by": "Henrik Bennetsen",
+   "lic": "CC BY-SA 2.0"
+  },
+  {
+   "key": "p:Company Painting",
+   "status": "ok",
+   "via": "previous",
+   "file": "Group of Courtesans, northern India, 19th century.jpg",
+   "cached": true,
+   "by": "Possibly Ghulam Ali Khan",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Composition VIII",
+   "status": "ok",
+   "via": "search",
+   "file": "Kandinsky - Composition 8, July 1923.jpg",
+   "cached": true,
+   "by": "Xyxyzyz",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:Court of the Lions",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Fountain in Patio de los Leones, Alhambra, 16.08.14.jpg",
+   "cached": true,
+   "by": "Liberaler Humanist",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Deccan Painting",
+   "status": "ok",
+   "via": "previous",
+   "file": "Sultan-Ibrahim-Adil-Shah-II-of-Bijapur. Miniature. Deccan, Bijapur; c. 1590. The David Collection. (cropped).jpg",
+   "cached": true,
+   "by": "Anonymous Unknown author",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Dhokra Metal Casting",
+   "status": "failed",
+   "reason": "download failed: Village lady grinding ants for her family.jpg; no matching file found on Commons"
+  },
+  {
+   "key": "p:Dwelling in the Fuchun Mountains",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Dwelling in the Fuchun Mountains (first half).JPG",
+   "cached": true,
+   "by": "Huang Gongwang",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Elephanta Caves",
+   "status": "ok",
+   "via": "previous",
+   "file": "Elephanta Caves Trimurti.jpg",
+   "cached": true,
+   "by": "Christian Haugen",
+   "lic": "CC BY 2.0"
+  },
+  {
+   "key": "p:Ellora Caves",
+   "status": "failed",
+   "reason": "Wikipedia article has no image; download failed: Ellora Caves an Engineering Marvel.jpg"
+  },
+  {
+   "key": "p:Fabergé Hen Egg",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Fifteenth Anniversary (Fabergé egg).jpg",
+   "cached": true,
+   "by": "Guy Fawkes",
+   "lic": "CC BY-SA 2.0",
+   "reason": "The picture available shows a different Fabergé egg"
+  },
+  {
+   "key": "p:Fallingwater",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Fallingwater3.jpg",
+   "cached": true,
+   "by": "lachrimae72",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:Fatehpur Sikri",
+   "status": "ok",
+   "via": "previous",
+   "file": "Fatehput Sikiri Buland Darwaza gate 2010.jpg",
+   "cached": true,
+   "by": "Marcin Białek",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Fine Wind, Clear Morning (Red Fuji)",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "「富嶽三十六景 凱風快晴」-South Wind, Clear Sky (Gaifū kaisei), also known as Red Fuji, from the series Thirty-six Views of Mount Fuji (Fugaku sanjūrokkei) MET DP141062.jpg",
+   "cached": true,
+   "by": "Katsushika Hokusai",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:Flaming June",
+   "status": "ok",
+   "via": "previous",
+   "file": "Flaming June, by Frederic Lord Leighton (1830-1896).jpg",
+   "cached": true,
+   "by": "Frederic Leighton",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Forbidden City",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "The Forbidden City - View from Coal Hill.jpg",
+   "cached": true,
+   "by": "Pixelflake",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Galaxy of Musicians",
+   "status": "ok",
+   "via": "search",
+   "file": "Raja Ravi Varma, Galaxy of Musicians.jpg",
+   "cached": true,
+   "by": "Raja Ravi Varma",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Gateway of India",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Mumbai 03-2016 30 Gateway of India.jpg",
+   "cached": true,
+   "by": "A.Savin",
+   "lic": "FAL",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Girl with a Pearl Earring",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "1665 Girl with a Pearl Earring.jpg",
+   "cached": true,
+   "by": "Johannes Vermeer",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Gol Gumbaz",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Gol Gumbaz -4, Bijapur, Karnataka.jpg",
+   "cached": true,
+   "by": "Mukul Banerjee",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Golconda Fort",
+   "status": "ok",
+   "via": "previous",
+   "file": "Golconda Fort 005.jpg",
+   "cached": true,
+   "by": "Bernard Gagnon",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Golden Temple, Amritsar",
+   "status": "ok",
+   "via": "previous",
+   "file": "The Golden Temple of Amrithsar 7.jpg",
+   "cached": true,
+   "by": "Shagil Kannur",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Gond Painting",
+   "status": "skipped",
+   "via": "file",
+   "file": "2015.2.24 Durga Bai Gond.jpg",
+   "by": "Durgabai Vyam",
+   "lic": "CC BY 4.0",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Great Stupa at Sanchi",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "East Gateway - Stupa 1 - Sanchi Hill 2013-02-21 4398.JPG",
+   "cached": true,
+   "by": "Biswarup Ganguly",
+   "lic": "CC BY 3.0"
+  },
+  {
+   "key": "p:Hagia Sophia",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Hagia Sophia (228968325).jpeg",
+   "cached": true,
+   "by": "Adli Wahid",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Hall of Mirrors",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Chateau Versailles Galerie des Glaces.jpg",
+   "cached": true,
+   "by": "Myrabella",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Hamsa Damayanti",
+   "status": "ok",
+   "via": "search",
+   "file": "Raja Ravi Varma, Haunsa Damayanti Sanwada (Oleograph print).jpg",
+   "cached": true,
+   "by": "Raja Ravi Varma",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Hamzanama",
+   "status": "ok",
+   "via": "previous",
+   "file": "The Spy Zanbur Bringing Mahiyya to the City of Tawariq, Folio from a Hamzanama ca. 1570 (74x57.2 cm) Metmuseum N-Y.jpg",
+   "cached": true,
+   "by": "Kesu Das",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Hawa Mahal",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "East facade Hawa Mahal Jaipur from ground level (July 2022) - img 01.jpg",
+   "cached": true,
+   "by": "Chainwit.",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Humayun's Tomb",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Tomb of Humayun, Delhi.jpg",
+   "cached": true,
+   "by": "Muhammad Mahdi Karim",
+   "lic": "GFDL 1.2",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Hunters in the Snow",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg",
+   "cached": true,
+   "by": "Pieter Bruegel the Elder",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Impression, Sunrise",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Monet - Impression, Sunrise.jpg",
+   "cached": true,
+   "by": "Claude Monet",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Irises",
+   "status": "ok",
+   "via": "previous",
+   "file": "Irises-Vincent van Gogh.jpg",
+   "cached": true,
+   "by": "Vincent van Gogh",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Itimad ud Daulah's Tomb",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "I'timād-ud-Daulah, Agra.jpg",
+   "cached": true,
+   "by": "Muhammad Mahdi Karim",
+   "lic": "GFDL 1.2",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Ivan the Terrible and His Son Ivan",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Iván el Terrible y su hijo, por Iliá Repin.jpg",
+   "cached": true,
+   "by": "Ilya Repin",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Jahangir Preferring a Sufi Shaikh to Kings",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Bichitr - Jahangir Preferring a Sufi Shaikh to Kings, from the St. Petersburg album - Google Art Project.jpg",
+   "cached": true,
+   "by": "Bichitr",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Jaipur Blue Pottery",
+   "status": "ok",
+   "via": "previous",
+   "file": "Dr. Bhau Daji Lad Museum JEG1715.JPG",
+   "cached": true,
+   "by": "PJeganathan",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Jaisalmer Fort",
+   "status": "ok",
+   "via": "previous",
+   "file": "Jaisalmer forteresse.jpg",
+   "cached": true,
+   "by": "Gérard Janot",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Jama Masjid, Delhi",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Jama Masjid - In the Noon.jpg",
+   "cached": true,
+   "by": "Bikashrd",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Jamdani",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "জামদানি শাড়ি.jpg",
+   "cached": true,
+   "by": "Salim_Khandoker",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:Jantar Mantar, Jaipur",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Jantar Mantar at Jaipur.jpg",
+   "cached": true,
+   "by": "Knowledge Seeker",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Jatayu Vadham",
+   "status": "ok",
+   "via": "search",
+   "file": "Raja Ravi Varma, Jatayu vadha, 1906.jpg",
+   "by": "Raja Ravi Varma",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Kalamkari",
+   "status": "ok",
+   "via": "previous",
+   "file": "Kalamkari painting of Lord Vishnu on serpent Ananta.jpg",
+   "cached": true,
+   "by": "The British Museum",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Kalighat Painting",
+   "status": "ok",
+   "via": "previous",
+   "file": "India, Kalighat painting, 19th century - Two Aspects of Kali- Kali Enshrined - 1980.216.b - Cleveland Museum of Art.jpg",
+   "cached": true,
+   "by": "anonymous",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:Kangra Painting",
+   "status": "ok",
+   "via": "previous",
+   "file": "Attributed to Khushala, Indian, active late 18th century - The Gods Sing and Dance for Shiva and Parvati - Google Art Project.jpg",
+   "cached": true,
+   "by": "Attributed to Khushala, Indian, active late 18th century – Attributed artist (Indian) Details on Google Art Project",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Kantha",
+   "status": "skipped",
+   "via": "previous",
+   "file": "Nakshi Kantha craftswoman.jpg",
+   "cached": true,
+   "by": "Faizul Latif Chowdhury",
+   "lic": "CC BY-SA 4.0",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Kashmir Shawl",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Empress Josephine.jpg",
+   "cached": true,
+   "by": "Antoine-Jean Gros",
+   "lic": "Public domain",
+   "reason": "The picture available is a French painting of a lady, not a Kashmir shawl"
+  },
+  {
+   "key": "p:Kasuti Embroidery",
+   "status": "failed",
+   "reason": "download failed: ರವಿಕೆ - ವ&ಅ ಮುಸೆಉಮ್.jpg; no matching file found on Commons"
+  },
+  {
+   "key": "p:Katsura Imperial Villa",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Katsura Rikyu (3264799678).jpg",
+   "cached": true,
+   "by": "KimonBerlin",
+   "lic": "CC BY-SA 2.0"
+  },
+  {
+   "key": "p:Kerala Murals",
+   "status": "failed",
+   "reason": "download failed: Kris mural7.jpg; no matching file found on Commons"
+  },
+  {
+   "key": "p:Khajuraho Temples",
+   "status": "ok",
+   "via": "previous",
+   "file": "1 Khajuraho.jpg",
+   "cached": true,
+   "by": "PLBechly",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Kimono",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Two young maiko in Seirai-in Temple 02.jpg",
+   "cached": true,
+   "by": "Takaaki Kawai",
+   "lic": "CC BY-SA 2.0",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Kolhapuri Chappal",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Indian chappal, Kolhapur, late 20th century - Bata Shoe Museum - DSC00445.JPG",
+   "cached": true,
+   "by": "Daderot",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:Konark Sun Temple",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Konarka Temple.jpg",
+   "cached": true,
+   "by": "Subham9423",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Kundan Jewellery",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "British Museum The Islamic world Necklace Kundan India 21022019 7703.jpg",
+   "cached": true,
+   "by": "Vassil",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:La Grande Odalisque",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "La grande odalisque - Jean-Auguste Dominique Ingres - Musée du Louvre Peintures RF 1158.jpg",
+   "cached": true,
+   "by": "Jean-Auguste-Dominique Ingres",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Lady with an Ermine",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Lady with an Ermine - Leonardo da Vinci (adjusted levels).jpg",
+   "cached": true,
+   "by": "Leonardo da Vinci",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Las Meninas",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg",
+   "cached": true,
+   "by": "Diego Velázquez",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Laxmi Vilas Palace",
+   "status": "ok",
+   "via": "previous",
+   "file": "Lakshmi Vilas Palace, Vadodara.jpg",
+   "cached": true,
+   "by": "Birsa Murmu",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Liberty Leading the People",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "La Liberté guidant le peuple - Eugène Delacroix - Musée du Louvre Peintures RF 129 - après restauration 2024.jpg",
+   "cached": true,
+   "by": "Eugène Delacroix",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Luncheon of the Boating Party",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Pierre-Auguste Renoir - Luncheon of the Boating Party - Google Art Project.jpg",
+   "cached": true,
+   "by": "Pierre-Auguste Renoir",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Machu Picchu",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Machu Picchu, 2023 (012).jpg",
+   "cached": true,
+   "by": "Draceane",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Madhubani Painting",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Madhubani Mahavidyas.jpg",
+   "cached": true,
+   "by": "toyin adepoju",
+   "lic": "CC BY-SA 3.0",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Mattancherry Palace",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Mattancherry Palace DSC 0899.JPG",
+   "cached": true,
+   "by": "Ranjith Siji",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Meenakshi Amman Temple",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "An aerial view of Madurai city from atop of Meenakshi Amman temple.jpg",
+   "cached": true,
+   "by": "எஸ்ஸார்",
+   "lic": "CC BY 3.0",
+   "reason": "The picture available is a retouched view of the city, not of the temple"
+  },
+  {
+   "key": "p:Mehrangarh Fort",
+   "status": "ok",
+   "via": "previous",
+   "file": "Mehrangarh Fort sanhita.jpg",
+   "cached": true,
+   "by": "Sanhitasinha",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Meissen Porcelain",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "MeissenGroup-JohannKaendler-BMA.jpg",
+   "cached": true,
+   "by": "Johann Joachim Kändler",
+   "lic": "CC BY 3.0"
+  },
+  {
+   "key": "p:Modhera Sun Temple",
+   "status": "ok",
+   "via": "previous",
+   "file": "Surya mandhir.jpg",
+   "cached": true,
+   "by": "Musafir kanya",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Mona Lisa",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",
+   "cached": true,
+   "by": "Leonardo da Vinci",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Mosque Cathedral of Córdoba",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Mezquita de Córdoba desde el aire (Córdoba, España).jpg",
+   "cached": true,
+   "by": "Toni Castillo Quero",
+   "lic": "CC BY-SA 2.0"
+  },
+  {
+   "key": "p:Mysore Painting",
+   "status": "ok",
+   "via": "previous",
+   "file": "Mysore Painting.jpg",
+   "cached": true,
+   "by": "Durgada Krishnappa",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Mysore Palace",
+   "status": "skipped",
+   "via": "previous",
+   "file": "Mysore Palace Morning.jpg",
+   "cached": true,
+   "by": "Muhammad Mahdi Karim",
+   "lic": "GFDL 1.2",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Nalukettu",
+   "status": "ok",
+   "via": "previous",
+   "file": "KeralaHouse.jpg",
+   "cached": true,
+   "by": "Higopika",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:Napoleon Crossing the Alps",
+   "status": "ok",
+   "via": "search",
+   "file": "Napoleon at the Great St. Bernard - Jacques-Louis David - Google Cultural Institute.jpg",
+   "cached": true,
+   "by": "Jacques-Louis David",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Netsuke",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Ivory netsuke of the Hare with Amber Eyes 2 (cropped).JPG",
+   "cached": true,
+   "by": "Lostrobots",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Notre Dame de Paris",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Notre-Dame de Paris, 4 October 2017.jpg",
+   "cached": true,
+   "by": "Ali Sabbagh",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:Olympia",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Edouard Manet - Olympia - Google Art ProjectFXD.jpg",
+   "cached": true,
+   "by": "Édouard Manet",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Ophelia",
+   "status": "ok",
+   "via": "previous",
+   "file": "John Everett Millais - Ophelia - Google Art Project.jpg",
+   "cached": true,
+   "by": "John Everett Millais",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Padmanabhapuram Palace",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Padmanabhapuram main entrance.jpg",
+   "cached": true,
+   "by": "Shekbhi1",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Padmapani Bodhisattva",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Khasarpana Lokesvara.jpg",
+   "cached": true,
+   "by": "Hyougushi",
+   "lic": "CC BY-SA 2.0",
+   "reason": "The picture available is a stone sculpture from Nalanda, not the Ajanta mural"
+  },
+  {
+   "key": "p:Padshahnama",
+   "status": "failed",
+   "reason": "download failed: Padshahnama Manuscript.jpg; no matching file found on Commons"
+  },
+  {
+   "key": "p:Pahari Painting",
+   "status": "ok",
+   "via": "previous",
+   "file": "Krishna and Radha looking into a mirror. - Google Art Project.jpg",
+   "cached": true,
+   "by": "Unknown author Unknown author",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Paithani Sari",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Paithani Bridal Sari LACMA M.75.4.23 (2 of 2).jpg",
+   "cached": true,
+   "by": "",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Paris Street; Rainy Day",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Gustave Caillebotte - Paris Street; Rainy Day - Google Art Project.jpg",
+   "cached": true,
+   "by": "Gustave Caillebotte",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Pashmina",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Mandala Chandar, Kashmir 1840.jpg",
+   "cached": true,
+   "by": "Unknown Kashmiri weaver. Photo by gallery?",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Patola",
+   "status": "ok",
+   "via": "search",
+   "file": "Antique Patan Patola Double Ikat Trade Textile courtesy Wovensouls Collection, Singapore.jpg",
+   "cached": true,
+   "by": "Jainamishra",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Pattachitra",
+   "status": "skipped",
+   "via": "previous",
+   "file": "Odisha Pattachitara Depicting Unconditional Love between Radha Krushna.jpg",
+   "cached": true,
+   "by": "Satya Narayan Baral",
+   "lic": "CC BY-SA 4.0",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Patwon Ki Haveli",
+   "status": "ok",
+   "via": "search",
+   "file": "Patwon Ki Haveli - 26140771308.jpg",
+   "cached": true,
+   "by": "Ashwin Kumar",
+   "lic": "CC BY-SA 2.0"
+  },
+  {
+   "key": "p:Phulkari",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Contemporary Phulkari design.jpg",
+   "cached": true,
+   "by": "Sheebamadanloewinger",
+   "lic": "CC BY-SA 4.0",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Pichwai",
+   "status": "ok",
+   "via": "previous",
+   "file": "MET DP156677.jpg",
+   "cached": true,
+   "by": "",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:Pochampally Ikat",
+   "status": "failed",
+   "reason": "download failed: Hermann Linde - Girl standing in a veranda wearing a Pochampalli sari (ca.1895).jpg; no matching file found on Commons"
+  },
+  {
+   "key": "p:Portland Vase",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Portland Vase BM Gem4036 n5.jpg",
+   "cached": true,
+   "by": "Unknown artist Unknown artist",
+   "lic": "CC BY 2.5"
+  },
+  {
+   "key": "p:Primavera",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Botticelli-primavera.jpg",
+   "cached": true,
+   "by": "Sandro Botticelli",
+   "lic": "Public domain",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Qutb Minar",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Qutb Minar 2022.jpg",
+   "cached": true,
+   "by": "Wasir kasab",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "key": "p:Ragamala Paintings",
+   "status": "ok",
+   "via": "previous",
+   "file": "Bhairavi Ragini, Manley Ragamala, an album painting in gouache on paper.jpg",
+   "cached": true,
+   "by": "Unknown author Unknown author",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Rajput Painting",
+   "status": "ok",
+   "via": "previous",
+   "file": "Shahadin 001.jpg",
+   "cached": true,
+   "by": "Shahadin",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Ranakpur Jain Temple",
+   "status": "ok",
+   "via": "file",
+   "file": "Jain Temple Ranakpur.jpg",
+   "by": "Ingo Mehling",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Rani ki Vav",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Rani ki vav 02.jpg",
+   "cached": true,
+   "by": "Bernard Gagnon",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Red Fort, Delhi",
+   "status": "ok",
+   "via": "previous",
+   "file": "Delhi fort.jpg",
+   "cached": true,
+   "by": "PerSona77",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Red House",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Philip Webb's Red House in Upton.jpg",
+   "cached": true,
+   "by": "Ethan Doyle White",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Rogan Painting",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Rogan-art-Tree-of-Life-Abdul-Gafur-Khatri-29-12-2013.jpg",
+   "cached": true,
+   "by": "Wiki-uk",
+   "lic": "CC BY-SA 3.0",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Safdarjung's Tomb",
+   "status": "failed",
+   "reason": "download failed: Safdar Jang’s Tomb, Delhi .jpg; no matching file found on Commons"
+  },
+  {
+   "key": "p:Sagrada Família",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "SF maig 2 cropped.jpg",
+   "cached": true,
+   "by": "Canaan",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Saturn Devouring His Son",
+   "status": "failed",
+   "reason": "download failed: Francisco de Goya, Saturno devorando a su hijo (1819-1823).jpg; download failed: Francisco de Goya, Saturno devorando a su hijo (1819-1823).jpg"
+  },
+  {
+   "key": "p:Self Portrait as a Tahitian",
+   "status": "skipped",
+   "reason": "No freely licensed picture of this painting was found on Commons"
+  },
+  {
+   "key": "p:Self Portrait with Bandaged Ear",
+   "status": "ok",
+   "via": "previous",
+   "file": "Vincent van Gogh - Self-portrait with bandaged ear (1889, Courtauld Institute).jpg",
+   "cached": true,
+   "by": "Vincent van Gogh",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Shaker Furniture",
+   "status": "ok",
+   "via": "search",
+   "file": "Emil Hagen, Shaker Chair, c. 1938, NGA 25830.jpg",
+   "by": "Emil Hagen",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:Shakuntala Looking Back to Look at Dushyanta",
+   "status": "ok",
+   "via": "file",
+   "file": "Raja Ravi Varma - Mahabharata - Shakuntala.jpg",
+   "cached": true,
+   "by": "Raja Ravi Varma",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Sheesh Mahal, Amer Fort",
+   "status": "ok",
+   "via": "search",
+   "file": "A Peek Into the Interior Chambers of the Mirror Palace at Amer Fort.jpg",
+   "cached": true,
+   "by": "Pim58",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Sheikh Lotfollah Mosque",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Sheikh Lotfallah Esfahan.JPG",
+   "cached": true,
+   "by": "Nicolas Hadjisavvas",
+   "lic": "CC BY 2.5"
+  },
+  {
+   "key": "p:Shore Temple, Mahabalipuram",
+   "status": "ok",
+   "via": "previous",
+   "file": "Shore Temple -Mamallapuram -Tamil Nadu -N-TN-C55.jpg",
+   "cached": true,
+   "by": "Swarna1311",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Sir John Soane's Museum",
+   "status": "ok",
+   "via": "file",
+   "file": "Sir John Soane Museum (13952611347).jpg",
+   "cached": true,
+   "by": "Tony Hisgett from Birmingham, UK",
+   "lic": "CC BY 2.0"
+  },
+  {
+   "key": "p:Sittanavasal Cave",
+   "status": "ok",
+   "via": "previous",
+   "file": "சித்தன்னவாசல்.jpg",
+   "cached": true,
+   "by": "Ilasun",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Starry Night Over the Rhône",
+   "status": "ok",
+   "via": "previous",
+   "file": "Starry Night Over the Rhone.jpg",
+   "cached": true,
+   "by": "Vincent van Gogh",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Strawberry Thief",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Strawberrythief.jpg",
+   "cached": true,
+   "by": "The original uploader was VAwebteam at English Wikipedia .",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Sunflowers",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Vincent Willem van Gogh 127.jpg",
+   "cached": true,
+   "by": "Vincent van Gogh",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Taj Mahal",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Taj Mahal (Edited).jpeg",
+   "cached": true,
+   "by": "Yann ; edited by Jim Carter",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Temple of Heaven",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Temple of Heaven 20160323 01.jpg",
+   "cached": true,
+   "by": "Shujianyang",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Thanjavur Painting",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Thanjavur art from south India.jpg",
+   "cached": true,
+   "by": "Klien rai",
+   "lic": "CC BY-SA 4.0",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:The Alhambra",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Dawn Charles V Palace Alhambra Granada Andalusia Spain.jpg",
+   "cached": true,
+   "by": "Jebulon",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:The Ambassadors",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Hans Holbein the Younger - The Ambassadors - Google Art Project.jpg",
+   "cached": true,
+   "by": "Hans Holbein the Younger",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Anatomy Lesson of Dr. Nicolaes Tulp",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Rembrandt - The Anatomy Lesson of Dr Nicolaes Tulp.jpg",
+   "cached": true,
+   "by": "Rembrandt",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Arnolfini Portrait",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "The Arnolfini portrait (1434).jpg",
+   "cached": true,
+   "by": "Jan van Eyck",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Art of Painting",
+   "status": "ok",
+   "via": "previous",
+   "file": "Jan Vermeer - The Art of Painting - Google Art Project.jpg",
+   "cached": true,
+   "by": "Johannes Vermeer",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Banished Yaksha",
+   "status": "failed",
+   "reason": "download failed: The Banished Yaksha - Abanindranath Tagore.jpg; download failed: The Banished Yaksha - Abanindranath Tagore.jpg"
+  },
+  {
+   "key": "p:The Birth of Venus",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Sandro Botticelli - La nascita di Venere - Google Art Project - edited.jpg",
+   "cached": true,
+   "by": "Sandro Botticelli",
+   "lic": "Public domain",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:The Blue Boy",
+   "status": "ok",
+   "via": "previous",
+   "file": "The Blue Boy.jpg",
+   "cached": true,
+   "by": "Thomas Gainsborough",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Bride's Toilet",
+   "status": "ok",
+   "via": "search",
+   "file": "Amrita Sger-Gil Bride's Toilet.jpg",
+   "cached": true,
+   "by": "Amrita Sher-Gil",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Calling of Saint Matthew",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Caravaggio — The Calling of Saint Matthew.jpg",
+   "cached": true,
+   "by": "Gleb Simonov",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:The Card Players",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Les Joueurs de cartes, par Paul Cézanne.jpg",
+   "cached": true,
+   "by": "Paul Cézanne",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Colosseum",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Colosseo 2020.jpg",
+   "cached": true,
+   "by": "FeaturedPics",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:The Creation of Adam",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Michelangelo - Creation of Adam (cropped).jpg",
+   "cached": true,
+   "by": "Michelangelo",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Dance Class",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Edgar Degas - La Classe de danse.jpg",
+   "cached": true,
+   "by": "Edgar Degas",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Death of Marat",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Death of Marat by David.jpg",
+   "cached": true,
+   "by": "Jacques-Louis David",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Eiffel Tower",
+   "status": "ok",
+   "via": "file",
+   "file": "Tour Eiffel Wikimedia Commons (cropped).jpg",
+   "cached": true,
+   "by": "Benh LIEU SONG",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Fighting Temeraire",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "The Fighting Temeraire, JMW Turner, National Gallery.jpg",
+   "cached": true,
+   "by": "J. M. W. Turner",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Garden of Earthly Delights",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "The Garden of earthly delights.jpg",
+   "cached": true,
+   "by": "Hieronymus Bosch",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Great Wave off Kanagawa",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Tsunami by hokusai 19th century.jpg",
+   "cached": true,
+   "by": "Katsushika Hokusai",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Hay Wain",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "John Constable - The Hay Wain (1821).jpg",
+   "cached": true,
+   "by": "John Constable",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Jewish Bride",
+   "status": "ok",
+   "via": "previous",
+   "file": "Rembrandt Harmensz. van Rijn - Portret van een paar als oudtestamentische figuren, genaamd 'Het Joodse bruidje' - Google Art Project.jpg",
+   "cached": true,
+   "by": "Rembrandt",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Kiss",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "The Kiss - Gustav Klimt - Google Cultural Institute.jpg",
+   "cached": true,
+   "by": "Gustav Klimt",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Lady of Shalott",
+   "status": "skipped",
+   "via": "previous",
+   "file": "W.E.F. Britten - The Early Poems of Alfred, Lord Tennyson - The Lady of Shalott.jpg",
+   "cached": true,
+   "by": "William Edward Frank Britten (1848–1916) Adam Cuerden (restoration)",
+   "lic": "Public domain",
+   "reason": "The picture available is an illustration by W. E. F. Britten, not the Waterhouse painting"
+  },
+  {
+   "key": "p:The Last Supper",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "The Last Supper - Leonardo Da Vinci - High Resolution 32x16.jpg",
+   "cached": true,
+   "by": "Leonardo da Vinci",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Laughing Cavalier",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Cavalier soldier Hals-1624x.jpg",
+   "cached": true,
+   "by": "Frans Hals",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Milkmaid",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Johannes Vermeer - Het melkmeisje - Google Art Project.png",
+   "cached": true,
+   "by": "Johannes Vermeer",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Night Watch",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "La ronda de noche, por Rembrandt van Rijn.jpg",
+   "cached": true,
+   "by": "Rembrandt",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Pantheon",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Pantheon (Rome) - Right side and front.jpg",
+   "cached": true,
+   "by": "NikonZ7II",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:The Parthenon",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "The Parthenon in Athens.jpg",
+   "cached": true,
+   "by": "Steve Swayne",
+   "lic": "CC BY 2.0"
+  },
+  {
+   "key": "p:The Passing of Shah Jahan",
+   "status": "ok",
+   "via": "file",
+   "file": "Abanindranath Tagore - The Passing of Shah Jahan, 1902.jpg",
+   "cached": true,
+   "by": "",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Potato Eaters",
+   "status": "ok",
+   "via": "previous",
+   "file": "De aardappeleters - s0005V1962 - Van Gogh Museum.jpg",
+   "cached": true,
+   "by": "Vincent van Gogh",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Raft of the Medusa",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "JEAN LOUIS THÉODORE GÉRICAULT - La Balsa de la Medusa (Museo del Louvre, 1818-19).jpg",
+   "cached": true,
+   "by": "Théodore Géricault",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Return of the Prodigal Son",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Pompeo Batoni 003.jpg",
+   "cached": true,
+   "by": "Pompeo Batoni",
+   "lic": "Public domain",
+   "reason": "The picture available is by Pompeo Batoni, not Rembrandt"
+  },
+  {
+   "key": "p:The School of Athens",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "\"The School of Athens\" by Raffaello Sanzio da Urbino.jpg",
+   "cached": true,
+   "by": "Raphael",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Scream",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway.jpg",
+   "cached": true,
+   "by": "Edvard Munch",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Sistine Madonna",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "RAFAEL - Madonna Sixtina (Gemäldegalerie Alter Meister, Dresden, 1513-14. Óleo sobre lienzo, 265 x 196 cm).jpg",
+   "cached": true,
+   "by": "Raphael",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Starry Night",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Van Gogh - Starry Night - Google Art Project.jpg",
+   "cached": true,
+   "by": "Vincent van Gogh",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Surrender of Breda",
+   "status": "ok",
+   "via": "previous",
+   "file": "Velazquez-The Surrender of Breda.jpg",
+   "cached": true,
+   "by": "Diego Velázquez",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Third of May 1808",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "El Tres de Mayo, by Francisco de Goya, from Prado thin black margin.jpg",
+   "cached": true,
+   "by": "El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_in_Google_Earth.jpg : Francisco de Goya derivative work: Papa Lima Whiskey 2",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Tower of Babel",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Pieter Bruegel the Elder - The Tower of Babel (Vienna) - Google Art Project - edited.jpg",
+   "cached": true,
+   "by": "Pieter Bruegel the Elder",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:The Two Fridas",
+   "status": "skipped",
+   "reason": "No freely licensed image of the painting exists on Commons"
+  },
+  {
+   "key": "p:The Yellow House",
+   "status": "ok",
+   "via": "previous",
+   "file": "Vincent van Gogh - The yellow house ('The street').jpg",
+   "cached": true,
+   "by": "Vincent van Gogh",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Three Girls",
+   "status": "ok",
+   "via": "search",
+   "file": "Amrita Sher-Gil Group of Three Girls.jpg",
+   "cached": true,
+   "by": "Amrita Sher-Gil",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Tiffany Wisteria Lamp",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Clara Wolcott Driscoll (American, 1861-1944), Tiffany Studios (American, 1902-1932) - Peacock Table Lamp - 2018.281 - Cleveland Museum of Art.jpg",
+   "cached": true,
+   "by": "",
+   "lic": "CC0",
+   "reason": "The picture available shows the Peacock lamp, not the Wisteria lamp"
+  },
+  {
+   "key": "p:Veerabhadra Temple, Lepakshi",
+   "status": "ok",
+   "via": "previous",
+   "file": "Veerabhadra Temple Tower.JPG",
+   "cached": true,
+   "by": "Magentic Manifestations",
+   "lic": "CC BY-SA 3.0"
+  },
+  {
+   "key": "p:Venus of Urbino",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Tiziano - Venere di Urbino - Google Art Project.jpg",
+   "cached": true,
+   "by": "Titian",
+   "lic": "Public domain",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Victoria Memorial, Kolkata",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Victoria Memorial situated in Kolkata.jpg",
+   "cached": true,
+   "by": "Subhrajyoti07",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:View of Delft",
+   "status": "ok",
+   "via": "previous",
+   "file": "Vermeer-view-of-delft.jpg",
+   "cached": true,
+   "by": "Johannes Vermeer",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Virupaksha Temple, Hampi",
+   "status": "ok",
+   "via": "previous",
+   "file": "Complex of Virupaksha Temple, Hampi (04).jpg",
+   "cached": true,
+   "by": "iMahesh",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Vishwamitra and Menaka",
+   "status": "ok",
+   "via": "search",
+   "file": "Vishwamitra-menaka-2 0.jpg",
+   "by": "Paper Jewels",
+   "lic": "CC BY 4.0"
+  },
+  {
+   "key": "p:Vitruvian Man",
+   "status": "skipped",
+   "via": "wikipedia",
+   "file": "Da Vinci Vitruve Luc Viatour.jpg",
+   "cached": true,
+   "by": "Leonardo da Vinci",
+   "lic": "Public domain",
+   "reason": "Removed to avoid any rights risk"
+  },
+  {
+   "key": "p:Vittala Temple, Hampi",
+   "status": "ok",
+   "via": "previous",
+   "file": "Iconic Stone Chariot @ Vittala Temple, Hampi, Karnataka.jpg",
+   "cached": true,
+   "by": "Ram Nagesh Thota",
+   "lic": "CC BY-SA 4.0"
+  },
+  {
+   "key": "p:Wanderer above the Sea of Fog",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Caspar David Friedrich - Wanderer above the Sea of Fog.jpeg",
+   "cached": true,
+   "by": "Caspar David Friedrich",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Warli Painting",
+   "status": "failed",
+   "reason": "download failed: Painted prayers, Warli paintings, at Sanskriti Kendra, Anandagram, New Delhi.jpg; no matching file found on Commons"
+  },
+  {
+   "key": "p:Washington Crossing the Delaware",
+   "status": "ok",
+   "via": "file",
+   "file": "Washington Crossing the Delaware by Emanuel Leutze, MMA-NYC, 1851.jpg",
+   "cached": true,
+   "by": "Emanuel Leutze",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Water Lilies",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Reflections of Clouds on the Water-Lily Pond.jpg",
+   "cached": true,
+   "by": "Claude Monet",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Wheatfield with Crows",
+   "status": "ok",
+   "via": "previous",
+   "file": "Korenveld met kraaien - s0149V1962 - Van Gogh Museum.jpg",
+   "cached": true,
+   "by": "Vincent van Gogh",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Where Do We Come From? What Are We? Where Are We Going?",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Gauguin - Where Do We Come From? What Are We? Where Are We Going? (1897-98).jpg",
+   "cached": true,
+   "by": "Paul Gauguin",
+   "lic": "Public domain"
+  },
+  {
+   "key": "p:Windsor Chair",
+   "status": "ok",
+   "via": "search",
+   "file": "Bird Cage or Stick Back Windsor Chair, American, New England, c. 1800-1835, various woods including pine, birch or hickory, maple - Huntington Museum of Art - DSC05111.JPG",
+   "by": "Daderot",
+   "lic": "CC0"
+  },
+  {
+   "key": "p:Zardozi",
+   "status": "ok",
+   "via": "wikipedia",
+   "file": "Close Shot of the Zardozi (Zardouzi) Embroidery Cushion Covers.jpg",
+   "cached": true,
+   "by": "Zarood",
+   "lic": "CC BY-SA 3.0"
+  }
+ ]
+}
