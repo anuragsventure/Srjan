@@ -68,7 +68,7 @@
     return null;
   }
   function resolveRecord(key, spec) {
-    if (MANI) { const e = MANI[key]; return Promise.resolve(e ? (key[0] === 'a' ? { t0: e.s + '-320.jpg', o: null, page: e.page } : { t0: e.s + '-960.jpg', o: null, w: e.w, h: e.h, page: e.page }) : null); }
+    if (MANI) { const e = MANI[key]; return Promise.resolve(e ? (key[0] === 'a' ? { t0: e.s + '-320.webp', o: null, page: e.page } : { t0: e.s + '-1080.webp', o: null, w: e.w, h: e.h, page: e.page }) : null); }
     if (imgCache[key]) return Promise.resolve(imgCache[key]);
     if (pending[key]) return pending[key];
     pending[key] = limited(async () => {
@@ -88,8 +88,8 @@
     : resolveRecord('p:' + p.t, { f: p.f, w: p.w, q: p.q || (p.t + ' ' + p.artist.n) });
   const resolveArtist = a => resolveRecord('a:' + a.n, { w: a.pw });
   const sized = (u, w) => {
-    const m = u && /^(img\/w\/.+)-(480|960|1600)\.jpg$/.exec(u);
-    if (m) return m[1] + '-' + (w <= 480 ? 480 : w <= 960 ? 960 : 1600) + '.jpg';
+    const m = u && /^(img\/w\/.+)-(480|720|1080|1600)\.webp$/.exec(u);
+    if (m) return m[1] + '-' + (w <= 420 ? 480 : w <= 800 ? 720 : w <= 1200 ? 1080 : 1600) + '.webp';
     return (u && u.includes('/thumb/')) ? u.replace(/\/\d+px-/, `/${w}px-`) : u;
   };
 
@@ -104,8 +104,14 @@
   }
 
   /* ───────── observers ───────── */
-  const lazyIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { lazyIO.unobserve(en.target); const f = en.target._lazy; if (f) f(); } }), { rootMargin: '1200px 1200px' });
-  const lazy = (node, fn) => { node._lazy = fn; lazyIO.observe(node); };
+  const lazyIOs = new Map();
+  const lazyIOFor = root => {
+    let io = lazyIOs.get(root);
+    if (!io) { io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { io.unobserve(en.target); const f = en.target._lazy; if (f) f(); } }), { root, rootMargin: '1200px 0px' }); lazyIOs.set(root, io); }
+    return io;
+  };
+  /* the node is usually added to the page a moment after this call, so the page it sits in is looked up just after */
+  const lazy = (node, fn) => { node._lazy = fn; Promise.resolve().then(() => lazyIOFor(node.closest('.overlay') || null).observe(node)); };
   const revealIO = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); revealIO.unobserve(en.target); } }), { threshold: .08, rootMargin: '0px 0px -4% 0px' });
   const reveal = (node, delay) => { node.classList.add('reveal'); node.style.transitionDelay = (delay || 0) + 'ms'; revealIO.observe(node); };
 
@@ -209,7 +215,7 @@
       b.innerHTML = `<div class="room-bg"></div>${r.id === 'Indian Masters' ? '<span class="flag">Spotlight on India</span>' : ''}<span class="yrs">${esc(r.years)}</span><h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p><span class="count">${list.length} works</span>`;
       b.addEventListener('click', () => openRoom({ id: r.id }));
       g.appendChild(b); reveal(b, (i % 4) * 70);
-      lazy(b, async () => { for (const p of list.slice(0, 4)) { const rec = await resolvePainting(p); if (rec) { $('.room-bg', b).style.backgroundImage = `url("${sized(rec.t0, 960)}")`; break; } } });
+      lazy(b, async () => { for (const p of list.slice(0, 4)) { const rec = await resolvePainting(p); if (rec) { $('.room-bg', b).style.backgroundImage = `url("${sized(rec.t0, 700)}")`; break; } } });
     });
     const mine = SHOW.filter(p => p.wing === wing);
     {
@@ -354,7 +360,7 @@
       if (mi && !cu && mi.lic) { const by = String(mi.by || (p.artist && p.artist.n) || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().replace(/\.+$/, ''); cr.innerHTML = `Credit: ${esc(by || 'unknown author')}. Licence: ${mi.licUrl ? `<a href="${esc(mi.licUrl)}" target="_blank" rel="noopener">${esc(mi.lic)}</a>` : esc(mi.lic)}. Source: <a href="${esc(mi.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>. Resized for display.`; cr.hidden = false; } else cr.hidden = true;
       vImg.onload = () => { if (V.p === p) { vImg.classList.add('on'); $('#vSpin').classList.add('off'); } };
       vImg.onerror = () => { if (vImg.src !== r.t0) vImg.src = r.t0; else vFail(p); };
-      vImg.src = cu ? (p.img || r.t0) : sized(r.t0, 1280);
+      vImg.src = cu ? (p.img || r.t0) : sized(r.t0, innerWidth > 900 ? 1600 : 1080);
     });
     [-1, 1].forEach(d => { const n = V.list[(i + d + V.list.length) % V.list.length]; if (n && !n.custom) resolvePainting(n); });
   }
@@ -459,7 +465,7 @@
         <div class="ex-info"><span class="eyebrow">${ex.thread ? 'Thread' : ex.kind === 'aurum' ? 'Curated by Srjan' : 'Hosted by a creator, ' + esc(ex.wing || 'Art')}</span><h3>${esc(ex.title)}</h3><span class="by">${esc(ex.kind === 'aurum' ? ex.tagline : 'By ' + ex.by)}</span><p>${esc(ex.text)}</p><span class="meta">${esc(exMeta(ex))}</span></div>`;
       $$('.cell', b).forEach((cell, k) => {
         const p = ex.works[k] || ex.works[0]; if (!p) return;
-        lazy(cell, async () => { const r = await resolvePainting(p); if (!r) return; const im = $('img', cell); im.onload = () => cell.classList.add('ok'); im.src = sized(r.t0, 500); });
+        lazy(cell, async () => { const r = await resolvePainting(p); if (!r) return; const im = $('img', cell); im.onload = () => cell.classList.add('ok'); im.src = sized(r.t0, 400); });
       });
       b.addEventListener('click', () => openExhibition(ex)); g.appendChild(b); reveal(b, (i % 3) * 70);
     });
@@ -557,7 +563,7 @@
     G.list.forEach(p => {
       const f = document.createElement('figure'); f.className = 'g3-art'; const im = document.createElement('img'); im.alt = p.t; im.draggable = false; im.onload = () => g3Draw(); f.appendChild(im);
       const sp = document.createElement('i'); sp.className = 'g3-spot'; f.appendChild(sp); wall.appendChild(f); G.imgs.push(f);
-      resolvePainting(p).then(r => { if (r) im.src = sized(r.t0, 960); });
+      resolvePainting(p).then(r => { if (r) im.src = sized(r.t0, 1080); });
     });
     const cc = $('#g3Colors'); cc.innerHTML = '';
     WALLS.forEach(([name, a, b], k) => { const bt = document.createElement('button'); bt.type = 'button'; bt.title = name; bt.setAttribute('aria-label', 'Wall colour ' + name); bt.style.background = a; bt.onclick = () => { $('#g3').style.setProperty('--wa', a); $('#g3').style.setProperty('--wb', b); $('#g3').classList.toggle('dark', k === 2 || k === 3); [...cc.children].forEach(x => x.classList.remove('on')); bt.classList.add('on'); }; cc.appendChild(bt); if (k === 0) bt.click(); });
@@ -580,7 +586,7 @@
   /* Pictures are fetched ahead of time and swapped in only when ready, so the frame never empties or flashes. */
   const tourPics = {};
   const tourFetch = src => tourPics[src] || (tourPics[src] = new Promise(res => { const im = new Image(); im.onload = () => (im.decode ? im.decode().catch(() => { }).then(() => res(src)) : res(src)); im.onerror = () => res(null); im.src = src; }));
-  const tourSrc = p => resolvePainting(p).then(r => r ? { src: sized(r.t0, 1600), bg: sized(r.t0, 480), raw: r.t0 } : null);
+  const tourSrc = p => resolvePainting(p).then(r => r ? { src: sized(r.t0, innerWidth > 900 ? 1600 : 1080), bg: sized(r.t0, 480), raw: r.t0 } : null);
   function showSlide() {
     const p = T.list[T.i], room = ROOMS.find(r => r.id === p.mv);
     $('.frame-tour').className = 'frame frame-tour ' + frameFor(p);
@@ -645,7 +651,7 @@
     const pool = PAINTINGS.filter(p => POOL.includes(p.t)), p = pool[Math.floor(Date.now() / 864e5) % pool.length];
     $('#featuredFrame').className = 'frame frame-lg ' + frameFor(p);
     const art = $('#featuredImg'), img = new Image(); img.alt = p.t; img.decoding = 'async'; art.appendChild(img);
-    paintInto(p, art, img, 960);
+    paintInto(p, art, img, 1080);
     $('#featuredTitle').textContent = p.t; $('#featuredMeta').textContent = `${p.artist.n}, ${p.y}`;
     $('#featured').onclick = () => openViewer(p, PAINTINGS);
   }
