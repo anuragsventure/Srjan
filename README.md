@@ -2,8 +2,7 @@
 
 The act of creation. A place to walk through art, spaces and design. This repository is the Srjan site; it starts with the Art wing.
 
-A static website: 84 famous paintings, 58 artists, 8 rooms, curated exhibitions, artist-hosted exhibitions
-with admin approval, featured artists, a zoomable viewer and a guided tour. No build step.
+A static website: a collection of works with creators, rooms and curated exhibitions, a zoomable viewer and a 3D tour. Applications by creators, with admin approval, open once the database is connected. The numbers of works and creators shown on the home page are counted by the site itself, and the text in `index.html` is only what shows before the scripts load. Update it when the collection changes. No build step.
 
 ## For artists
 The home page shows only Rooms and Exhibitions. A single "For Artists" menu entry opens a choice between hosting an exhibition (up to 12 works, own page) and featuring paintings (up to 6 works, shown in the Featured Artists room, which appears once the first feature request is approved).
