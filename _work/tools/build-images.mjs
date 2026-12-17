@@ -13,7 +13,7 @@ import sharp from 'sharp';
 const SITE = '.';
 const OUT = path.join(SITE, 'img', 'w');
 const UA = 'GalleryImageBuilder/1.1 (educational gallery build script; low request rate; automated)';
-const SIZES = [480, 960, 1600];
+const SIZES = [480, 720, 1080, 1600];
 const PORTRAIT = 320;
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -109,7 +109,7 @@ async function download(name, width, fallbackUrl, thumb) {
   }
   return null;
 }
-const save = (buf, file, w, opts = {}) => sharp(buf, { limitInputPixels: 400e6 }).rotate().resize({ width: w, withoutEnlargement: true, ...opts }).jpeg({ quality: opts.q || 82, mozjpeg: true, progressive: true }).toFile(file);
+const save = (buf, file, w, opts = {}) => sharp(buf, { limitInputPixels: 400e6 }).rotate().resize({ width: w, withoutEnlargement: true, ...opts }).webp({ quality: opts.q || 76, effort: 5 }).toFile(file);
 
 /* ---------- one job ---------- */
 async function build(key, spec, portrait) {
@@ -130,7 +130,7 @@ async function build(key, spec, portrait) {
       const mm = await meta(r.name);
       if (!mm) { fails.push('file not found on Commons: ' + r.name); continue; }
       if (!freeLicence(mm)) { fails.push(`licence not free (${mm.lic || 'none shown'}): ` + r.name); continue; }
-      if (old && old.file === r.name && wanted.every(z => fs.existsSync(path.join(OUT, `${base}-${z}.jpg`)))) { found = r; m = mm; cached = old; break; }
+      if (old && old.file === r.name && wanted.every(z => fs.existsSync(path.join(OUT, `${base}-${z}.webp`)))) { found = r; m = mm; cached = old; break; }
       const b = await download(r.name, portrait ? 500 : 1920, mm.url, portrait ? null : mm.thumb);
       if (!b) { fails.push('download failed: ' + r.name); continue; } /* try the next source instead of giving up */
       found = r; m = mm; buf = b; break;
@@ -138,10 +138,10 @@ async function build(key, spec, portrait) {
     if (!found) return { ...rep, status: 'failed', reason: fails.join('; ') || 'no source' };
     if (cached) return { ...rep, status: 'ok', via: found.via, file: found.name, entry: cached, cached: true };
     let info;
-    if (portrait) { await save(buf, path.join(OUT, `${base}-${PORTRAIT}.jpg`), PORTRAIT, { height: PORTRAIT, fit: 'cover', position: 'top', q: 80 }); info = { w: PORTRAIT, h: PORTRAIT }; }
+    if (portrait) { await save(buf, path.join(OUT, `${base}-${PORTRAIT}.webp`), PORTRAIT, { height: PORTRAIT, fit: 'cover', position: 'top', q: 80 }); info = { w: PORTRAIT, h: PORTRAIT }; }
     else {
-      for (const s of SIZES) await save(buf, path.join(OUT, `${base}-${s}.jpg`), s);
-      const im = await sharp(path.join(OUT, `${base}-1600.jpg`)).metadata(); info = { w: im.width, h: im.height };
+      for (const s of SIZES) await save(buf, path.join(OUT, `${base}-${s}.webp`), s);
+      const im = await sharp(path.join(OUT, `${base}-1600.webp`)).metadata(); info = { w: im.width, h: im.height };
     }
     const entry = { s: `img/w/${base}`, w: info.w, h: info.h, file: found.name, page: fileUrl(found.name), by: m.by, lic: m.lic, licUrl: m.licUrl };
     return { ...rep, status: 'ok', via: found.via, file: found.name, entry };
@@ -159,7 +159,7 @@ PAINTINGS.forEach(p => {
 const withWorks = new Set(PAINTINGS.filter(p => !(p.after && Date.now() < Date.parse(p.after))).map(p => p.a));
 Object.entries(ARTISTS).forEach(([k, a]) => { if (a.pw && withWorks.has(k)) jobs.push(['a:' + a.n, { w: a.pw, id: k }, true]); });
 
-const isDone = j => { const k = j[0], o = prev[k], ov = overrides[k] || {}; if (!o || ov.skip) return false; if (ov.f && ov.f !== o.file) return false; const sizes = j[2] ? [320] : [480, 960, 1600]; return sizes.every(s => fs.existsSync(path.join(OUT, path.basename(o.s) + '-' + s + '.jpg'))); };
+const isDone = j => { const k = j[0], o = prev[k], ov = overrides[k] || {}; if (!o || ov.skip) return false; if (ov.f && ov.f !== o.file) return false; const sizes = j[2] ? [320] : [480, 720, 1080, 1600]; return sizes.every(s => fs.existsSync(path.join(OUT, path.basename(o.s) + '-' + s + '.jpg'))); };
 let failedBefore = new Set(); try { failedBefore = new Set(JSON.parse(fs.readFileSync('_work/tools/image-report.json', 'utf8')).results.filter(x => x.status === 'failed').map(x => x.key)); } catch (e) { }
 const rank = j => isDone(j) ? 2 : failedBefore.has(j[0]) ? 1 : 0; /* new work first, earlier failures after it, finished work last */
 jobs.sort((a, b) => rank(a) - rank(b)); /* unfinished first, finished ones are only re-checked at the end */
@@ -186,7 +186,7 @@ for (; i < jobs.length; i++) { const k = jobs[i][0]; const o = prev[k]; if (o) r
 
 clearTimeout(WATCHDOG);
 const { manifest, total } = snapshot();
-const used = new Set(); Object.values(manifest).forEach(e => { [480, 960, 1600, 320].forEach(s => used.add(path.basename(e.s) + '-' + s + '.jpg')); });
+const used = new Set(); Object.values(manifest).forEach(e => { [480, 720, 1080, 1600, 320].forEach(s => used.add(path.basename(e.s) + '-' + s + '.webp')); });
 for (const f of fs.readdirSync(OUT)) if (!used.has(f) && !jobs.some(j => f.startsWith((j[2] ? 'a-' : '') + slug(j[1].id) + '-'))) fs.unlinkSync(path.join(OUT, f));
 console.log('DONE', total);
 const wantedWorks = jobs.filter(j => !j[2]).length, okWorks = results.filter(r => r.key.startsWith('p:') && r.status === 'ok').length;
