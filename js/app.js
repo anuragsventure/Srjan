@@ -734,8 +734,6 @@
     $('#enter').onclick = enter;
     if (!MANI) { $('#enter').onclick = () => openGate(); return; } /* no saved picture list: show nothing rather than unchecked pictures */
     $('#yr').textContent = new Date().getFullYear();
-    $('#statWorks').textContent = PAINTINGS.length;
-    $('#statArtists').textContent = Object.keys(ARTISTS).filter(k => PAINTINGS.some(p => p.a === k)).length;
     buildArtists(); buildFeatured(); saveFavs(); goto(parseRoute(), { noScroll: true });
     /* the self playing wall starts after the featured work has loaded, so the two do not compete for the network */
     const fi = $('#featuredImg img'); let reelStarted = false; const startReel = () => { if (!reelStarted) { reelStarted = true; buildReel(); } };
