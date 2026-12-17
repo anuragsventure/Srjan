@@ -713,13 +713,16 @@
       requestAnimationFrame(loop);
     })(0);
   }
-  function enter() { $('#intro').classList.add('gone'); document.body.classList.remove('locked'); try { sessionStorage.setItem('srjan.entered', '1'); } catch (e) { } }
+  function openGate() { $('#intro').classList.add('gone'); document.body.classList.remove('locked'); try { sessionStorage.setItem('srjan.entered', '1'); } catch (e) { } }
+  /* The visitor always presses Enter first when opening the link. A shared link to one work or exhibition opens it right after Enter. */
+  let deepLink = false;
+  function enter() { openGate(); if (deepLink) { deepLink = false; handleHash(); } }
 
   function handleHash() {
     let m = /^#painting-(\d+)$/.exec(location.hash);
-    if (m && PAINTINGS[+m[1]]) { enter(); openViewer(PAINTINGS[+m[1]], PAINTINGS); return true; }
+    if (m && PAINTINGS[+m[1]]) { openGate(); openViewer(PAINTINGS[+m[1]], PAINTINGS); return true; }
     m = /^#exhibition-(.+)$/.exec(location.hash);
-    if (m) { const ex = EX.find(x => x.id === m[1]); if (ex) { enter(); openExhibition(ex); return true; } }
+    if (m) { const ex = EX.find(x => x.id === m[1]); if (ex) { openGate(); openExhibition(ex); return true; } }
     return false;
   }
 
@@ -731,12 +734,13 @@
     buildArtists(); buildFeatured(); buildReel(); saveFavs(); goto(parseRoute(), { noScroll: true });
     EX = curatedEx(); renderEx();
     $('#enter').onclick = enter;
+    /* The Enter page is skipped only when the visitor comes back inside this tab: the back button, or a link from the Legal page. */
     let seen = false; try { seen = sessionStorage.getItem('srjan.entered') === '1'; } catch (e) { }
-    if (/^#painting-\d+$/.test(location.hash)) handleHash();
-    else if (seen) { $('#intro').classList.add('gone'); document.body.classList.remove('locked'); }
-    else dust();
+    let comeback = false;
+    try { const nv = performance.getEntriesByType('navigation')[0]; comeback = (nv && nv.type === 'back_forward') || (!!document.referrer && new URL(document.referrer).origin === location.origin); } catch (e) { }
+    if (seen && comeback) { $('#intro').classList.add('gone'); document.body.classList.remove('locked'); if (/^#(painting|exhibition)-/.test(location.hash)) deepLink = true, handleHash(); }
+    else { deepLink = /^#(painting|exhibition)-/.test(location.hash); dust(); }
     try { const all = await Store.listApproved(); SHOW = showcaseWorks(all); if (SHOW.length && isWingRoute()) renderWingPage(); const community = communityEx(all); EX = community.concat(curatedEx()); renderEx(); } catch (e) { /* offline or not configured */ }
-    if (/^#exhibition-/.test(location.hash)) handleHash();
   }
   window.Aurum = { openOv, closeOv, toast, esc, safeUrl, el, $, $$ };
   init();
