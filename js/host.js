@@ -43,12 +43,17 @@
     if (n === 4) buildReview();
     root.scrollTop = 0;
   }
+  /* errors are shown as text beside the field and marked for screen readers, not by colour alone */
   function fail(msg, nodes) {
     const e = $('#formError'); e.textContent = msg; e.hidden = false;
-    (nodes || []).forEach(n => n.closest('.fld, .check') && n.closest('.fld, .check').classList.add('bad'));
+    (nodes || []).forEach((n, k) => {
+      const box = n.closest('.fld, .check'); if (box) box.classList.add('bad');
+      n.setAttribute('aria-invalid', 'true');
+      if (box && !$('.fld-msg', box)) { const m = document.createElement('span'); m.className = 'fld-msg'; m.id = 'err-' + (n.name || n.dataset.f || k) + '-' + Date.now(); m.textContent = msg; box.appendChild(m); n.setAttribute('aria-describedby', m.id); }
+    });
     if (nodes && nodes[0]) nodes[0].focus({ preventScroll: false });
   }
-  const clearBad = () => $$('.bad', root).forEach(n => n.classList.remove('bad'));
+  const clearBad = () => { $$('.bad', root).forEach(n => n.classList.remove('bad')); $$('[aria-invalid]', root).forEach(n => { n.removeAttribute('aria-invalid'); n.removeAttribute('aria-describedby'); }); $$('.fld-msg', root).forEach(n => n.remove()); };
   form.addEventListener('input', e => { $('#formError').hidden = true; const f = e.target.closest('.fld, .check'); if (f) f.classList.remove('bad'); const c = $(`.count[data-for="${e.target.name}"]`); if (c) c.textContent = `${e.target.value.length} / ${e.target.maxLength}`; });
 
   function validate(n) {
@@ -81,6 +86,7 @@
     const f = e.target.files[0]; if (!f) return;
     try {
       if (!/^image\/(jpeg|png|webp)$/.test(f.type)) throw new Error('Please choose a JPG, PNG or WebP photo.');
+      if (f.size > 8 * 1024 * 1024) throw new Error('Please choose a photo smaller than 8 MB.');
       const bmp = await toBitmap(f); portrait = await shrink(bmp, 600, .85);
       const box = $('#hfPortrait'); box.innerHTML = ''; const im = new Image(); im.alt = 'Your portrait'; im.src = URL.createObjectURL(portrait); box.appendChild(im);
     } catch (x) { fail(x.message); }
@@ -136,7 +142,7 @@
   /* ───────── review and submit ───────── */
   function buildReview() {
     const v = n => form[n].value.trim();
-    const head = showcase() ? 'Featured paintings' : v('title');
+    const head = showcase() ? 'Featured works' : v('title');
     $('#review').innerHTML = `<h4>${esc(head)}</h4>
       <div class="r"><b>By</b><span>${esc(v('name'))}, ${esc(v('city'))}, ${esc(v('country'))}</span></div>
       <div class="r"><b>Wing</b><span>${esc(v('wing'))}</span></div>
@@ -151,9 +157,11 @@
     const req = ['c1', 'c2', 'c3', 'c4'].map(n => form[n]);
     const miss = req.filter(c => !c.checked);
     if (miss.length) { fail('Please confirm each statement in "Rights and consent" to continue.', miss); return; }
-    const last = +(localStorage.getItem('srjan.lastSubmit') || 0), cnt = +(localStorage.getItem('srjan.submitCount') || 0);
+    let last = 0, cnt = 0, storageOk = true;
+    try { last = +(localStorage.getItem('srjan.lastSubmit') || 0); cnt = +(localStorage.getItem('srjan.submitCount') || 0); } catch (x) { storageOk = false; }
     if (Date.now() - last < 3600e3 && cnt >= 3) { fail('You have sent several applications recently. Please try again later.'); return; }
     busy = true; $('#hfSubmit').disabled = true; $('#hfBack').disabled = true; $('#progress').hidden = false; $('#formError').hidden = true;
+    $('#hfSubmit').textContent = 'Sending 0%'; $('#progressBar').style.width = '0%';
     const v = n => form[n].value.trim();
     try {
       const res = await Store.submit({
@@ -163,13 +171,13 @@
         exhibition: showcase() ? { title: ('Featured: ' + v('name')).slice(0, 120), category: 'Painting', statement: '', start: '', end: '' } : { title: v('title'), category: v('category'), statement: v('statement'), start: form.start.value, end: form.end.value },
         email: v('email'), phone: v('phone'), promoOk: form.promo.checked, portrait,
         works: works.map(w => ({ credit: (w.credit || '').trim(), title: w.title.trim(), year: w.year.trim(), medium: w.medium.trim(), dimensions: w.dimensions.trim(), description: w.description.trim(), introOk: w.introOk, full: w.full, thumb: w.thumb }))
-      }, p => { $('#progressBar').style.width = Math.round(p * 100) + '%'; });
+      }, p => { const pc = Math.round(p * 100); $('#progressBar').style.width = pc + '%'; $('#hfSubmit').textContent = 'Sending ' + pc + '%'; $('#progress').setAttribute('aria-valuenow', pc); });
       try { localStorage.setItem('srjan.lastSubmit', Date.now()); localStorage.setItem('srjan.submitCount', (Date.now() - last < 3600e3 ? cnt : 0) + 1); } catch (x) { }
       done(res.ref);
     } catch (x) {
-      console.error(x); fail('Sorry, your application could not be sent. Please check your connection and try again.');
+      console.error(x); fail('Sorry, your application could not be sent. Please check your connection and try again. Nothing was saved.');
     }
-    busy = false; $('#hfSubmit').disabled = false; $('#hfBack').disabled = false; $('#progress').hidden = true;
+    busy = false; $('#hfSubmit').textContent = 'Submit for review'; $('#hfSubmit').disabled = false; $('#hfBack').disabled = false; $('#progress').hidden = true;
   });
   function done(ref) {
     form.hidden = true; $('#stepper').hidden = true; $('#demoNote').hidden = !Store.demo; $('.sheet-head', root).hidden = true;

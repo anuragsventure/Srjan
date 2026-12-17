@@ -1,0 +1,27 @@
+name: Check the site
+
+# Runs on every pull request and every push. It needs no secrets.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4.1.0
+        with:
+          node-version: 20
+      - name: Data, counts, pictures, licences, links
+        run: node _work/tools/check-site.mjs
+      - name: Licence rule
+        run: node _work/tools/test-licence.mjs
+      - name: Social renderer refuses unchecked pictures
+        run: |
+          python3 -m pip install --quiet pillow numpy
+          python3 _work/social/test_gate.py

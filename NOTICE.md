@@ -1,6 +1,8 @@
 # Notices
 
-Srjan: the text, design and code of this site are the work of its owner, all rights reserved, unless a file says otherwise.
+Srjan: the text and code of this site are the work of its owner, all rights reserved, unless a file says otherwise.
+
+Logo and lettering: the files `img/logo-*` and `img/mark-*` were added to this repository on 21 November 2026. The repository does not record who designed them, which font or lettering they use, or under what licence. **Designer, source and licence: to be recorded here by the owner before the Site is made public.**
 
 Third party material:
 

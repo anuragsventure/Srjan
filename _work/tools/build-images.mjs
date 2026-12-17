@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import sharp from 'sharp';
+import { freeLicence } from './licence.mjs';
 
 const SITE = '.';
 const OUT = path.join(SITE, 'img', 'w');
@@ -86,13 +87,6 @@ async function meta(name) {
   const m = ii.extmetadata || {};
   const v = k => (m[k] && m[k].value) || '';
   return { url: ii.url, thumb: ii.thumburl, w: ii.width, h: ii.height, mime: ii.mime, by: stripHtml(v('Artist')), lic: stripHtml(v('LicenseShortName')), licUrl: v('LicenseUrl'), copyrighted: v('Copyrighted') };
-}
-function freeLicence(m) {
-  const s = (m.lic || '').toLowerCase();
-  if (/non[- ]free|fair use|all rights reserved|restricted/.test(s)) return false;
-  if (/^(cc0|cc[- ]by|public domain|pd\b|pd-|no restrictions)/.test(s)) return true; /* GFDL, Free Art Licence and unclear wording are not accepted */
-  if (String(m.copyrighted).toLowerCase() === 'false') return true;
-  return false;
 }
 async function download(name, width, fallbackUrl, thumb) {
   const smaller = thumb && /\/\d+px-/.test(thumb) ? [1280, 800].filter(w => w < width).map(w => thumb.replace(/\/\d+px-/, `/${w}px-`)) : []; /* very large originals often fail at full size, so try standard smaller sizes too */

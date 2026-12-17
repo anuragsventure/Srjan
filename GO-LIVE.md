@@ -14,8 +14,8 @@ Everything lives in one GitHub repository: `anuragsventure/Srjan`.
 | List of the saved pictures and their credits | `js/images.js` (written by the image build) |
 | Privacy and Disclaimers page | `legal.html` |
 | Admin page | `admin.html` |
-| Database set up for creator applications | `supabase/schema.sql` |
-| Settings (database keys, admin email) | `js/config.js` |
+| Database and gateway for creator applications (prepared, not connected) | `supabase/` (read `supabase/README.md`) |
+| Settings (database address and key, admin addresses) | `js/config.js` |
 | Image build (runs on GitHub) | `_work/tools/build-images.mjs`, `.github/workflows/images.yml` |
 | Report of the last image build | `_work/tools/image-report.json` |
 | Publishing to the web | `.github/workflows/pages.yml` |
@@ -28,6 +28,8 @@ Once Pages is switched on (step 2), the site is at `https://anuragsventure.githu
 1. Open the repository on GitHub, then **Settings**, then **Pages**.
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 3. Open the **Actions** tab, choose **Deploy site to GitHub Pages**, and press **Run workflow**.
+
+The source must stay on **GitHub Actions**. If it were set to publish from a branch, the folders `_work` and `supabase` would become public. The deploy workflow copies only the website files and runs `_work/tools/check-site.mjs` first.
 
 After this the site is published at `https://anuragsventure.github.io/Srjan/`.
 

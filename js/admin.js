@@ -9,19 +9,14 @@
   const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2400); };
   const when = ts => { try { return new Date(ts).toLocaleString(); } catch (e) { return ''; } };
 
-  const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
-  const gateOk = () => { try { return sessionStorage.getItem('srjan.admin') === '1'; } catch (e) { return false; } };
-  $('#gate').addEventListener('submit', async e => {
-    e.preventDefault(); const bad = $('#gateError'); bad.hidden = true;
-    const want = (window.SRJAN_CONFIG || {}).demoAdminHash || '';
-    if (want && (await sha($('#gateCode').value)) === want) { try { sessionStorage.setItem('srjan.admin', '1'); } catch (x) { } location.reload(); } else { bad.hidden = false; $('#gateCode').value = ''; }
-  });
   async function boot() {
-    $('#demoBanner').hidden = !S.demo;
-    if (S.demo && !gateOk()) { $('#gate').hidden = false; return; }
+    /* Without a database there is nothing to review, and no passcode is shipped with the site. */
+    if (S.demo) { $('#notConnected').hidden = false; return; }
     let sess = null; try { sess = await A.session(); } catch (e) { }
     if (!sess) { $('#login').hidden = false; return; }
-    if (S.adminEmail && sess.email.toLowerCase() !== S.adminEmail.toLowerCase()) { $('#denied').hidden = false; $('#signOut').hidden = false; $('#who').textContent = sess.email; return; }
+    const allowed = ((window.SRJAN_CONFIG || {}).adminEmails || []).map(x => String(x).toLowerCase());
+    /* This list only decides what the page shows. The database decides who may read or change data (table admins). */
+    if (allowed.length && !allowed.includes(sess.email.toLowerCase())) { $('#denied').hidden = false; $('#signOut').hidden = false; $('#who').textContent = sess.email; return; }
     $('#login').hidden = true; $('#dash').hidden = false; $('#signOut').hidden = false; $('#who').textContent = S.demo ? '' : sess.email;
     await refresh();
   }
@@ -69,7 +64,8 @@
     if (x.status !== 'rejected') btn('Decline', 'btn-ghost', async () => { await A.update(x.id, { status: 'rejected', adminNote: note() }); toast('Declined'); refresh(); });
     if (x.status !== 'pending') btn('Move to pending', 'btn-ghost', async () => { await A.update(x.id, { status: 'pending' }); refresh(); });
     let armed = false; const del = btn('Delete', 'btn-ghost', async () => { if (!armed) { armed = true; del.textContent = 'Click again to confirm'; setTimeout(() => { armed = false; del.textContent = 'Delete'; }, 4000); return; } await A.remove(x.id); toast('Deleted'); refresh(); });
-    $$('.sub-works figure', d).forEach(f => f.onclick = () => { const l = document.createElement('div'); l.className = 'lightbox'; l.innerHTML = `<img src="${esc(f.dataset.full)}" alt="">`; l.onclick = () => l.remove(); document.body.appendChild(l); });
+    $$('.sub-works figure', d).forEach(f => f.onclick = () => { const l = document.createElement('div'); l.className = 'lightbox'; const opener = f; l.setAttribute('role', 'dialog'); l.setAttribute('aria-modal', 'true'); l.setAttribute('aria-label', 'Full size image'); l.tabIndex = -1; l.innerHTML = `<img src="${esc(f.dataset.full)}" alt="${esc(f.querySelector('img').alt)}">`; const closeLb = () => { l.remove(); document.removeEventListener('keydown', onKey); opener.focus(); }; const onKey = ev => { if (ev.key === 'Escape') closeLb(); }; l.onclick = closeLb; document.addEventListener('keydown', onKey); document.body.appendChild(l); l.focus(); });
+    $$('.sub-works figure', d).forEach(f => { f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'View full size: ' + (f.querySelector('img').alt || 'work')); f.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f.click(); } }); });
     return d;
   }
   boot();

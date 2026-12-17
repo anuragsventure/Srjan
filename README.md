@@ -7,28 +7,23 @@ A static website: a collection of works with creators, rooms and curated exhibit
 ## For artists
 The home page shows only Rooms and Exhibitions. A single "For Artists" menu entry opens a choice between hosting an exhibition (up to 12 works, own page) and featuring paintings (up to 6 works, shown in the Featured Artists room, which appears once the first feature request is approved).
 
-## Pages
-- `index.html` the public gallery
-- `admin.html` the admin review page (approve, decline, feature, delete, read enquiries)
-- `js/data.js` paintings, artists and Srjan-curated exhibitions (edit freely)
-- `js/config.js` database settings
-- `supabase/schema.sql` the database
+## Pages and folders
+- `index.html` the public gallery, `legal.html` Privacy and Disclaimers (with the image credits), `admin.html` the admin page
+- `js/data*.js` works, creators, rooms and the ten curated exhibitions. `js/images.js` is written by the image build.
+- `js/config.js` database settings (empty: the site runs without a database and the creator forms are closed)
+- `supabase/` the prepared backend (database, gateway, mail). **Not connected.** Read `supabase/README.md`.
+- `_work/tools/` image build, the site checks, the licence rule and its test
 
-## Demo mode (default)
-Until `js/config.js` has database keys, the site runs in demo mode. Applications and enquiries are saved in the
-visitor's own browser only, so nothing reaches you. This lets you try the whole flow on one device:
-apply on `index.html`, open `admin.html` in the same browser, approve, and the exhibition appears on the site.
+## Checks
+`node _work/tools/check-site.mjs` checks counts, exhibitions (every work once), link names, picture files, the image report, licences and page links.
+`node _work/tools/check-site.mjs --fix` rewrites the work and creator counts in the page files and these notes after works are added or removed.
+The same check runs in GitHub Actions on every pull request, and the deploy stops if it fails.
 
-## Go live (about 15 minutes, free tier is enough)
-1. Create a free account at supabase.com and make a new project.
-2. Open SQL Editor, paste the contents of `supabase/schema.sql`. First replace every `ADMIN_EMAIL_HERE` with the email you will use as admin. Run it.
-3. In Project Settings, API, copy the Project URL and the anon public key into `js/config.js` (`supabaseUrl`, `supabaseKey`). Also fill `adminEmail` and `contactEmail`.
-4. In Authentication, URL Configuration, set the Site URL to your website address (for example `https://anuragsventure.github.io/Srjan/`) and add `.../admin.html` as an allowed redirect address.
-5. Commit and publish. Open `admin.html`, sign in with the admin email, and review applications there.
+## Creator forms are closed
+Until a database is connected, the forms for creators and the requests for an introduction are closed. Adding `?demo=1` to the address opens them for testing on one device only (saved in that browser, sent nowhere).
 
-The anon key is designed to be public. Security comes from the row-level rules in `schema.sql`: visitors can only
-submit new pending applications and read approved ones. Only your admin email can read private contact details,
-approve, decline or delete.
+## Going live
+Going live is a decision for the owner, taken separately. See `GO-LIVE.md` (publishing, domain) and `supabase/README.md` (database). Before that: the name search, the Grievance Officer details on the Legal page, the logo provenance, and a lawyer's review.
 
 ## How rights are protected
 - Applicants must tick four rights statements, and the time of acceptance is stored with the application.

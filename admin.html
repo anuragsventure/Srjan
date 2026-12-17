@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f1ede5">
 <title>Srjan | Admin</title>
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=202612170857">
-<link rel="stylesheet" href="css/admin.css?v=202612170857">
+<link rel="stylesheet" href="css/fonts.css?v=202612170916">
+<link rel="stylesheet" href="css/style.css?v=202612170916">
+<link rel="stylesheet" href="css/admin.css?v=202612170916">
 </head>
 <body class="admin-page">
 <header id="nav" class="solid">
@@ -19,14 +19,11 @@
 <main class="admin">
   <p class="demo-note" id="demoBanner" hidden>Demo mode. This page shows applications saved in this browser only. Connect the database (see README) to review real applications from anywhere.</p>
 
-  <form id="gate" class="login" hidden>
+  <section id="notConnected" class="login" hidden>
     <p class="eyebrow">Admin</p>
-    <h1>Sign in</h1>
-    <p class="muted">Enter the admin passcode to continue.</p>
-    <label class="fld"><span>Passcode</span><input type="password" id="gateCode" required autocomplete="current-password"></label>
-    <p class="form-error" id="gateError" role="alert" hidden>That passcode is not correct.</p>
-    <button class="btn btn-gold" type="submit">Sign in</button>
-  </form>
+    <h1>Not connected</h1>
+    <p class="muted">The admin area is not connected to a database yet, so there is nothing to review. Creator applications are closed.</p>
+  </section>
 
   <form id="login" class="login" hidden>
     <p class="eyebrow">Admin</p>
@@ -52,9 +49,8 @@
 </main>
 
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="js/config.js?v=202612170857"></script>
-<script>if(window.SRJAN_CONFIG.supabaseUrl){document.write('<script src="js/vendor/supabase.js"><\/script>')}</script>
-<script src="js/store.js?v=202612170857"></script>
-<script src="js/admin.js?v=202612170857"></script>
+<script src="js/config.js?v=202612170916"></script>
+<script src="js/store.js?v=202612170916"></script>
+<script src="js/admin.js?v=202612170916"></script>
 </body>
 </html>

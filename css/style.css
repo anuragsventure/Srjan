@@ -716,3 +716,40 @@ a.inline-link{color:var(--brass);text-decoration:underline;text-underline-offset
 
 /* Applications by creators are closed until the database is connected (see js/config.js). Add ?demo=1 to the address to test the forms. */
 .no-apply #navHub,.no-apply #footHost,.no-apply [data-host],.no-apply #rmApply{display:none!important}
+
+/* ---------- Audit pass: phone hero, targets, focus, forms ---------- */
+@media (max-width:900px){
+  #hero{padding:calc(var(--nav) + env(safe-area-inset-top,0px) + 14px) 0 28px;align-items:flex-start}
+  #hero .hero-grid{gap:16px}
+  #hero .hero-copy{background:rgba(34,26,18,.82);padding:18px 18px 16px;margin:0;border:1px solid rgba(232,200,120,.35);text-shadow:none}
+  #hero .hero-title{font-size:clamp(1.9rem,8.4vw,2.5rem);margin:8px 0 10px}
+  #hero .hero-lede{font-size:1.02rem;line-height:1.5;margin-bottom:0;color:#f3ecda}
+  #hero .eyebrow{font-size:.62rem}
+  #hero .hero-feature{margin-top:0;gap:12px}
+  #hero .hero-art{padding-top:22px}
+  #hero .frame-lg{width:min(48vw,210px)}
+  #hero .frame-lg .art{max-height:36svh}
+  #hero .hero-feature strong{font-size:1.2rem}
+  #hero .hero-feature figcaption{background:rgba(34,26,18,.78);padding:8px 14px;max-width:92%}
+  .reel-row.r1{top:4%}
+}
+.sr-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+label.btn:focus-within,.portrait-pick label:focus-within{outline:2px solid var(--brass);outline-offset:3px}
+button.plaque{font:inherit;color:inherit;cursor:pointer;border-width:1px;appearance:none;-webkit-appearance:none}
+button.plaque:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.save{min-height:44px;min-width:56px}
+@media (max-width:640px){.save{min-height:44px;top:10px}.g3-walls{gap:6px}.g3-walls button{width:44px;height:44px;background-clip:content-box;padding:8px}#footer .foot-links a,#footer .foot-links button{min-height:44px;padding:12px 6px}.nav-cta{min-height:44px}}
+.fld input[aria-invalid=true],.fld select[aria-invalid=true],.fld textarea[aria-invalid=true]{border-color:#b04a38;border-width:2px}
+.fld-msg{color:#8a2f1f;font-size:.9rem}
+.fld-msg::before{content:"Please check: "}
+.credit-line{font-size:.78rem;color:var(--muted);line-height:1.4;margin:6px 0 0}
+.credit-line a{color:inherit}
+.hero-credit{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:10px;z-index:3;font-size:.7rem;color:#f3ecda;text-decoration:underline;font-family:var(--f-ui);letter-spacing:.08em}
+.story,.ex-intro p,.room-blurb,.tour-story{text-align:left;hyphens:manual}
+.card{outline:0}
+.card:focus-within .frame{transform:translateY(-4px)}
+.card .frame{cursor:pointer}
+.noscript-box{max-width:560px;margin:0 auto;padding:40px 22px;text-align:center;font-family:Georgia,serif}
+.busy{opacity:.7;pointer-events:none}
+.cr-note{text-align:center;margin:26px auto 0;max-width:46em}
+@media (max-width:900px){.hero-credit{display:none}}
