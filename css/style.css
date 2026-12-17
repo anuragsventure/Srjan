@@ -721,7 +721,7 @@ a.inline-link{color:var(--brass);text-decoration:underline;text-underline-offset
 @media (max-width:900px){
   #hero{padding:calc(var(--nav) + env(safe-area-inset-top,0px) + 14px) 0 28px;align-items:flex-start}
   #hero .hero-grid{gap:16px}
-  #hero .hero-copy{background:rgba(34,26,18,.82);padding:18px 18px 16px;margin:0;border:1px solid rgba(232,200,120,.35);text-shadow:none}
+  #hero .hero-copy{padding:0;margin:0}
   #hero .hero-title{font-size:clamp(1.9rem,8.4vw,2.5rem);margin:8px 0 10px}
   #hero .hero-lede{font-size:1.02rem;line-height:1.5;margin-bottom:0;color:#f3ecda}
   #hero .eyebrow{font-size:.62rem}
@@ -730,7 +730,7 @@ a.inline-link{color:var(--brass);text-decoration:underline;text-underline-offset
   #hero .frame-lg{width:min(48vw,210px)}
   #hero .frame-lg .art{max-height:36svh}
   #hero .hero-feature strong{font-size:1.2rem}
-  #hero .hero-feature figcaption{background:rgba(34,26,18,.78);padding:8px 14px;max-width:92%}
+  #hero .hero-feature figcaption{text-shadow:0 1px 14px rgba(40,28,16,.55);max-width:92%}
   .reel-row.r1{top:4%}
 }
 .sr-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
