@@ -6,7 +6,7 @@ window.ROOMS.push(
   { id: "Homes of India", wing: "Spaces", fit: "cover", name: "Homes of India", years: "16th century to 1912",
     blurb: "Havelis, wooden palaces, courtyard houses and round mud homes: how India has built places to live." },
   { id: "Handmade India", wing: "Design", fit: "cover", name: "Handmade India", years: "ancient to present",
-    blurb: "Toys, pottery, metal and cloth where a place and its materials decide the design." }
+    blurb: "Pottery, jewellery and footwear where a place and its materials decide the design." }
 );
 
 Object.assign(window.ARTISTS, {
@@ -547,8 +547,8 @@ window.EXHIBITIONS.push(
     text: "Mughal and Deccan rulers built tombs for the people they loved or served. One is a husband's memorial to his wife in white marble, one is a son's tomb for his mother that echoes it, and one holds one of the largest domes in the world.",
     works: ["Taj Mahal", "Bibi Ka Maqbara", "Gol Gumbaz"] },
   { id: "cloth-of-india", title: "Cloth of India", by: "Srjan Curators", tagline: "Gold thread, fine wool and woven pattern.",
-    text: "India has made some of the finest cloth in the world for thousands of years. A silk sari from Varanasi, a double woven patola from Gujarat, a Paithani from Maharashtra, a pashmina from the Himalaya and an embroidery of gold thread from Lucknow show the skill that goes into each.",
-    works: ["Banarasi Sari", "Paithani Sari", "Patola", "Pashmina", "Zardozi"] },
+    text: "India has made some of the finest cloth in the world for thousands of years. A silk sari from Varanasi, a double ikat patola from Gujarat, a Paithani from Maharashtra and a pashmina from the Himalaya show the skill that goes into each.",
+    works: ["Banarasi Sari", "Paithani Sari", "Patola", "Pashmina"] },
   { id: "made-by-hand", title: "Made by Hand Across the World", by: "Srjan Curators", tagline: "Five treasures of craft from Asia and Europe.",
     text: "A carpet from Persia, a vase from Rome, an embroidery from England, porcelain from Saxony and a tiny toggle for a kimono: each of these objects is the work of hands, and each has outlived the people who made it.",
     works: ["Ardabil Carpet", "Portland Vase", "Bayeux Tapestry", "Meissen Porcelain", "Kimono", "Netsuke"] },

@@ -1,8 +1,8 @@
 /* Srjan: host an exhibition (application form) */
 (function () {
   'use strict';
-  const { openOv, closeOv, toast, esc, $, $$ } = window.Aurum;
-  const Store = window.AurumStore;
+  const { openOv, closeOv, toast, esc, $, $$ } = window.Srjan;
+  const Store = window.SrjanStore;
   const root = $('#hostForm'), form = $('#hf');
   const MAX_BYTES = 25 * 1024 * 1024;
   let stepNo = 1, works = [], portrait = null, busy = false, needReset = true, mode = 'exhibition';
@@ -192,7 +192,7 @@
     $$('.count', form).forEach(c => c.textContent = `0 / ${c.dataset.for === 'bio' ? 1500 : 3000}`);
     setMode(mode); show(1);
   }
-  window.AurumHost = {
+  window.SrjanHost = {
     open(m) {
       m = m === 'showcase' ? 'showcase' : 'exhibition';
       if (needReset || m !== mode) { mode = m; reset(); needReset = false; }

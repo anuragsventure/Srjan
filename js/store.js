@@ -1,7 +1,7 @@
 /* Srjan data layer: Supabase when configured, otherwise a local demo store (IndexedDB). */
 (function () {
   'use strict';
-  const C = window.AURUM_CONFIG || {};
+  const C = window.SRJAN_CONFIG || {};
   const live = !!(C.supabaseUrl && C.supabaseKey && window.supabase);
   const sb = live ? window.supabase.createClient(C.supabaseUrl, C.supabaseKey) : null;
   const BUCKET = 'artworks';
@@ -91,7 +91,7 @@
       const { error } = await sb.rpc('submit_exhibition', { p: {
         id, kind: pl.kind || 'exhibition', wing: pl.wing || 'Art', credits: pl.credits || '', title: pl.exhibition.title, statement: pl.exhibition.statement, category: pl.exhibition.category, start_date: pl.exhibition.start || null, end_date: pl.exhibition.end || null,
         host_name: pl.host.name, host_city: pl.host.city, host_country: pl.host.country, host_bio: pl.host.bio, host_links: pl.host.links, portrait_path: portraitPath,
-        email: pl.email, phone: pl.phone, promo_ok: !!pl.promoOk, rights_accepted: true, rights_version: 'v5', works
+        email: pl.email, phone: pl.phone, promo_ok: !!pl.promoOk, rights_accepted: true, rights_version: 'v6', works
       } });
       if (error) throw error; step(total, total);
       return { ref: refOf(id) };
@@ -152,5 +152,5 @@
       }
     }
   };
-  window.AurumStore = Store;
+  window.SrjanStore = Store;
 })();

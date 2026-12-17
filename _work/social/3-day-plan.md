@@ -10,7 +10,6 @@ Slides (7):
 1. Cover. "Raja Ravi Varma", The prince who painted the gods. Framed: Shakuntala Looking Back to Look at Dushyanta.
 2. Hamsa Damayanti (Raja Ravi Varma, 1899). Damayanti tells a golden swan about her love for King Nala.
 3. Galaxy of Musicians (Raja Ravi Varma, c. 1889). Women in the saris of different regions play together. One India, many voices.
-4. Vishwamitra and Menaka (Raja Ravi Varma, 1888). A nymph sent by Indra tempts a sage out of his meditation.
 5. Jatayu Vadham (Raja Ravi Varma, 1895). The vulture king Jatayu falls defending Sita from Ravana.
 6. Text card: Why it mattered.
 7. Closing card: Srjan logo, save and follow.

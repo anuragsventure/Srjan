@@ -16,10 +16,11 @@
 
   /* images.js (built by _work/tools/build-images.mjs) lists every picture saved on this site. When it exists, a work without a picture is not shown. */
   const MANI = window.IMGS && Object.keys(window.IMGS).length ? window.IMGS : null;
+  if (!MANI) { addEventListener('DOMContentLoaded', () => { const d = document.createElement('div'); d.setAttribute('role', 'alert'); d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:999;padding:14px 18px;background:#1c1915;color:#f6efe0;text-align:center;font:15px/1.4 sans-serif'; d.textContent = 'The pictures could not be loaded. Please refresh the page.'; document.body.appendChild(d); }); }
   const NOW = Date.now();
   /* works still in copyright in India (Copyright Act 1957, section 22) carry an "after" date and stay hidden until then */
-  const PAINTINGS = window.PAINTINGS.filter(p => !(p.after && NOW < Date.parse(p.after))).filter(p => !MANI || MANI['p:' + p.t]);
-  const ROOMS = window.ROOMS, ARTISTS = window.ARTISTS, Store = window.AurumStore;
+  const PAINTINGS = window.PAINTINGS.filter(p => !(p.after && NOW < Date.parse(p.after))).filter(p => MANI && MANI['p:' + p.t]);
+  const ROOMS = window.ROOMS, ARTISTS = window.ARTISTS, Store = window.SrjanStore;
 
   /* ───────── prepare collection ───────── */
   PAINTINGS.forEach((p, i) => {
@@ -41,52 +42,16 @@
     Design: ['Featured Designers', 'Makers of today', 'Furniture, objects and textiles by living designers and makers.']
   };
 
-  /* ───────── live image resolver ───────── */
-  const COMMONS = 'https://commons.wikimedia.org/w/api.php';
-  const IMG_KEY = 'srjan.img.v3';
-  const imgCache = store.get(IMG_KEY, {});
-  const pending = {}, queue = []; let active = 0;
-  function pump() { while (active < 6 && queue.length) { const j = queue.shift(); active++; j.fn().then(j.res, j.rej).finally(() => { active--; pump(); }); } }
-  const limited = fn => new Promise((res, rej) => { queue.push({ fn, res, rej }); pump(); });
-  async function jget(url) { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); }
-  const fromInfo = (ii, page) => ii ? { t0: ii.thumburl || ii.url, o: ii.url, w: ii.width, h: ii.height, page: page || null } : null;
-  async function viaFile(f) {
-    const d = await jget(`${COMMONS}?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=960&titles=${enc('File:' + f)}`);
-    const pg = Object.values((d.query && d.query.pages) || {})[0];
-    return pg && pg.imageinfo ? fromInfo(pg.imageinfo[0], 'https://commons.wikimedia.org/wiki/' + enc('File:' + f)) : null;
-  }
-  async function viaWiki(title) {
-    const d = await jget(`https://en.wikipedia.org/api/rest_v1/page/summary/${enc(title)}?redirect=true`);
-    if (!d || !d.thumbnail) return null;
-    const o = d.originalimage || d.thumbnail;
-    return { t0: d.thumbnail.source, o: o.source, w: o.width, h: o.height, page: d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page };
-  }
-  async function viaSearch(q) {
-    const d = await jget(`${COMMONS}?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${enc(q + ' filetype:bitmap')}&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=960`);
-    const pages = Object.values((d.query && d.query.pages) || {}).sort((a, b) => a.index - b.index);
-    for (const pg of pages) { const ii = pg.imageinfo && pg.imageinfo[0]; if (ii && /image\/(jpeg|png)/.test(ii.mime) && ii.width >= 500) return fromInfo(ii, 'https://commons.wikimedia.org/wiki/' + enc(pg.title)); }
-    return null;
-  }
-  function resolveRecord(key, spec) {
-    if (MANI) { const e = MANI[key]; return Promise.resolve(e ? (key[0] === 'a' ? { t0: e.s + '-320.webp', o: null, page: e.page } : { t0: e.s + '-1080.webp', o: null, w: e.w, h: e.h, page: e.page }) : null); }
-    if (imgCache[key]) return Promise.resolve(imgCache[key]);
-    if (pending[key]) return pending[key];
-    pending[key] = limited(async () => {
-      let r = null;
-      for (const step of [spec.f && (() => viaFile(spec.f)), spec.w && (() => viaWiki(spec.w)), spec.q && (() => viaSearch(spec.q))]) {
-        if (!step) continue;
-        try { r = await step(); } catch (e) { r = null; }
-        if (r) break;
-      }
-      if (r) { imgCache[key] = r; store.set(IMG_KEY, imgCache); }
-      return r;
-    });
-    return pending[key];
+  /* ───────── picture records: only from the saved list (images.js). There is no live search. ───────── */
+  function resolveRecord(key) {
+    const e = MANI && MANI[key];
+    if (!e) return Promise.resolve(null);
+    return Promise.resolve(key[0] === 'a' ? { t0: e.s + '-320.webp', o: null, page: e.page } : { t0: e.s + '-1080.webp', o: null, w: e.w, h: e.h, page: e.page });
   }
   const resolvePainting = p => p.custom
     ? Promise.resolve(p.img ? { t0: p.thumb || p.img, o: p.img } : null)
-    : resolveRecord('p:' + p.t, { f: p.f, w: p.w, q: p.q || (p.t + ' ' + p.artist.n) });
-  const resolveArtist = a => resolveRecord('a:' + a.n, { w: a.pw });
+    : resolveRecord('p:' + p.t);
+  const resolveArtist = a => resolveRecord('a:' + a.n);
   const sized = (u, w) => {
     const m = u && /^(img\/w\/.+)-(480|720|1080|1600)\.webp$/.exec(u);
     if (m) return m[1] + '-' + (w <= 420 ? 480 : w <= 800 ? 720 : w <= 1200 ? 1080 : 1600) + '.webp';
@@ -120,7 +85,7 @@
   function openOv(node) {
     if (!stack.length) lastFocus = document.activeElement;
     if (!stack.includes(node)) stack.push(node);
-    if (hist < stack.length) { try { history.pushState({ aurum: 1 }, ''); hist++; } catch (e) { } }
+    if (hist < stack.length) { try { history.pushState({ srjan: 1 }, ''); hist++; } catch (e) { } }
     node.hidden = false; node.scrollTop = 0;
     requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('open')));
     document.body.classList.add('locked');
@@ -357,7 +322,7 @@
       if (!r) return vFail(p);
       if (r.page) $('#vWiki').href = r.page; if (r.o) $('#vOrig').href = r.o; else $('#vOrig').hidden = true;
       const cr = $('#vCredit'), mi = MANI && MANI['p:' + p.t];
-      if (mi && !cu && mi.lic) { const by = String(mi.by || (p.artist && p.artist.n) || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().replace(/\.+$/, ''); cr.innerHTML = `Credit: ${esc(by || 'unknown author')}. Licence: ${mi.licUrl ? `<a href="${esc(mi.licUrl)}" target="_blank" rel="noopener">${esc(mi.lic)}</a>` : esc(mi.lic)}. Source: <a href="${esc(mi.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>. Resized for display.`; cr.hidden = false; } else cr.hidden = true;
+      if (mi && !cu && mi.lic) { const c = window.SrjanCredit('p:' + p.t, mi, p.artist && p.artist.n); cr.innerHTML = `Credit: ${esc(c.by)}. Licence: ${c.licUrl ? `<a href="${esc(c.licUrl)}" target="_blank" rel="noopener">${esc(c.lic)}</a>` : esc(c.lic)}. Source: <a href="${esc(c.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>. Resized for display and, in some views, cropped to fit.`; cr.hidden = false; } else cr.hidden = true;
       vImg.onload = () => { if (V.p === p) { vImg.classList.add('on'); $('#vSpin').classList.add('off'); } };
       vImg.onerror = () => { if (vImg.src !== r.t0) vImg.src = r.t0; else vFail(p); };
       vImg.src = cu ? (p.img || r.t0) : sized(r.t0, innerWidth > 900 ? 1600 : 1080);
@@ -422,9 +387,9 @@
   $('#vStage').addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 70 && V.list.length > 1) step(dx < 0 ? 1 : -1); }, { passive: true });
 
   /* ───────── exhibitions ───────── */
-  let EX = [], exFilter = 'aurum';
+  let EX = [], exFilter = 'curated';
   function curatedEx() {
-    return window.EXHIBITIONS.map(e => ({ id: e.id, kind: 'aurum', title: e.title, by: 'Curated by Srjan', tagline: e.tagline, text: e.text, works: e.works.map(byTitle).filter(Boolean), host: null, thread: !!e.thread })).filter(x => x.works.length >= 3);
+    return window.EXHIBITIONS.map(e => ({ id: e.id, kind: 'curated', title: e.title, by: 'Curated by Srjan', tagline: e.tagline, text: e.text, works: e.works.map(byTitle).filter(Boolean), host: null, thread: !!e.thread })).filter(x => x.works.length >= 3);
   }
   function communityEx(list) {
     return list.filter(r => r.kind !== 'showcase').map(r => {
@@ -451,18 +416,18 @@
   function exMeta(ex) {
     const bits = [`${ex.works.length} ${ex.works.length === 1 ? 'work' : 'works'}`];
     if (ex.category) bits.push(ex.category);
-    if (ex.start && ex.end) bits.push(`${fmtDate(ex.start)} to ${fmtDate(ex.end)}`); else if (ex.start) bits.push('From ' + fmtDate(ex.start)); else if (ex.kind === 'aurum') bits.push('Permanent exhibition');
+    if (ex.start && ex.end) bits.push(`${fmtDate(ex.start)} to ${fmtDate(ex.end)}`); else if (ex.start) bits.push('From ' + fmtDate(ex.start)); else if (ex.kind === 'curated') bits.push('Permanent exhibition');
     return bits.join(', ');
   }
   function renderEx() {
     const g = $('#exGrid'); g.innerHTML = '';
-    const nA = EX.filter(e => e.kind === 'aurum').length, nB = EX.filter(e => e.kind === 'artist').length;
-    $('#nAurum').textContent = nA; $('#nArtist').textContent = nB;
+    const nA = EX.filter(e => e.kind === 'curated').length, nB = EX.filter(e => e.kind === 'artist').length;
+    $('#nCurated').textContent = nA; $('#nArtist').textContent = nB;
     const list = EX.filter(e => e.kind === exFilter);
     list.forEach((ex, i) => {
       const b = el('button', 'ex-card');
       b.innerHTML = `<div class="ex-cover">${[0, 1, 2].map(() => '<div class="cell"><img alt="" decoding="async" draggable="false"></div>').join('')}</div>
-        <div class="ex-info"><span class="eyebrow">${ex.thread ? 'Thread' : ex.kind === 'aurum' ? 'Curated by Srjan' : 'Hosted by a creator, ' + esc(ex.wing || 'Art')}</span><h3>${esc(ex.title)}</h3><span class="by">${esc(ex.kind === 'aurum' ? ex.tagline : 'By ' + ex.by)}</span><p>${esc(ex.text)}</p><span class="meta">${esc(exMeta(ex))}</span></div>`;
+        <div class="ex-info"><span class="eyebrow">${ex.thread ? 'Thread' : ex.kind === 'curated' ? 'Curated by Srjan' : 'Hosted by a creator, ' + esc(ex.wing || 'Art')}</span><h3>${esc(ex.title)}</h3><span class="by">${esc(ex.kind === 'curated' ? ex.tagline : 'By ' + ex.by)}</span><p>${esc(ex.text)}</p><span class="meta">${esc(exMeta(ex))}</span></div>`;
       $$('.cell', b).forEach((cell, k) => {
         const p = ex.works[k] || ex.works[0]; if (!p) return;
         lazy(cell, async () => { const r = await resolvePainting(p); if (!r) return; const im = $('img', cell); im.onload = () => cell.classList.add('ok'); im.src = sized(r.t0, 400); });
@@ -488,12 +453,12 @@
   }
   function openExhibition(ex) {
     G.cur = ex; $('#exWalk').hidden = !(ex.works && ex.works.length > 1);
-    $('#exKind').textContent = ex.thread ? 'Thread, curated by Srjan' : ex.kind === 'aurum' ? 'Exhibition' : (ex.wing || 'Art') + ' exhibition hosted by a creator';
+    $('#exKind').textContent = ex.thread ? 'Thread, curated by Srjan' : ex.kind === 'curated' ? 'Exhibition' : (ex.wing || 'Art') + ' exhibition hosted by a creator';
     const cr = $('#exCredits'); cr.hidden = !ex.credits; if (ex.credits) $('#exCreditsText').textContent = ex.credits;
-    $('#exTitle').textContent = ex.title; $('#exBy').textContent = ex.kind === 'aurum' ? ex.by : 'By ' + ex.by;
+    $('#exTitle').textContent = ex.title; $('#exBy').textContent = ex.kind === 'curated' ? ex.by : 'By ' + ex.by;
     $('#exMeta').textContent = exMeta(ex); $('#exText').textContent = ex.text;
     if (ex.host) hostCard(ex.host); else $('#exHost').hidden = true;
-    const rn = $('#exRights'); rn.hidden = ex.kind === 'aurum'; if (ex.kind === 'artist') rn.textContent = `Works in this exhibition are the copyright of ${ex.by} and of any photographer, designer or maker credited. Reproduction or reuse without written permission is not allowed.`;
+    const rn = $('#exRights'); rn.hidden = ex.kind === 'curated'; if (ex.kind === 'artist') rn.textContent = `Works in this exhibition are the copyright of ${ex.by} and of any photographer, designer or maker credited. Reproduction or reuse without written permission is not allowed.`;
     const g = $('#exWorks'); g.innerHTML = '';
     ex.works.forEach((p, i) => g.appendChild(makeCard(p, i, { list: ex.works, noReveal: true })));
     doClose($('#viewer')); doClose($('#artistPanel'));
@@ -667,8 +632,9 @@
   const closeMenu = () => { $('#navlinks').classList.remove('open'); menu.setAttribute('aria-expanded', false); };
   menu.onclick = () => { const o = $('#navlinks').classList.toggle('open'); menu.setAttribute('aria-expanded', o); };
   const hub = $('#artistHub');
-  const openHub = () => openOv(hub);
-  $$('.opt', hub).forEach(b => b.addEventListener('click', () => { doClose(hub); window.AurumHost && window.AurumHost.open(b.dataset.mode); }));
+  const applyClosed = () => Store.demo && !/[?&]demo=1/.test(location.search);
+  const openHub = () => { if (applyClosed()) return; openOv(hub); };
+  $$('.opt', hub).forEach(b => b.addEventListener('click', () => { doClose(hub); window.SrjanHost && window.SrjanHost.open(b.dataset.mode); }));
   const openArtistsIdx = () => openOv($('#artistsIdx'));
   $$('#navlinks a').forEach(x => x.addEventListener('click', e => {
     closeMenu();
@@ -728,11 +694,13 @@
 
   /* ───────── init ───────── */
   async function init() {
+    if (!MANI) { $('#enter').onclick = () => openGate(); return; } /* no saved picture list: show nothing rather than unchecked pictures */
     $('#yr').textContent = new Date().getFullYear();
     $('#statWorks').textContent = PAINTINGS.length;
     $('#statArtists').textContent = Object.keys(ARTISTS).filter(k => PAINTINGS.some(p => p.a === k)).length;
     buildArtists(); buildFeatured(); buildReel(); saveFavs(); goto(parseRoute(), { noScroll: true });
     EX = curatedEx(); renderEx();
+    if (applyClosed()) document.body.classList.add('no-apply');
     $('#enter').onclick = enter;
     /* The Enter page is skipped only when the visitor comes back inside this tab: the back button, or a link from the Legal page. */
     let seen = false; try { seen = sessionStorage.getItem('srjan.entered') === '1'; } catch (e) { }
@@ -742,6 +710,6 @@
     else { deepLink = /^#(painting|exhibition)-/.test(location.hash); dust(); }
     try { const all = await Store.listApproved(); SHOW = showcaseWorks(all); if (SHOW.length && isWingRoute()) renderWingPage(); const community = communityEx(all); EX = community.concat(curatedEx()); renderEx(); } catch (e) { /* offline or not configured */ }
   }
-  window.Aurum = { openOv, closeOv, toast, esc, safeUrl, el, $, $$ };
+  window.Srjan = { openOv, closeOv, toast, esc, safeUrl, el, $, $$ };
   init();
 })();
