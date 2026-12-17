@@ -90,7 +90,7 @@ async function meta(name) {
 function freeLicence(m) {
   const s = (m.lic || '').toLowerCase();
   if (/non[- ]free|fair use|all rights reserved|restricted/.test(s)) return false;
-  if (/^(cc0|cc[- ]by|public domain|pd\b|pd-|gfdl|attribution|free art|fal\b|no restrictions|copyrighted free use)/.test(s)) return true;
+  if (/^(cc0|cc[- ]by|public domain|pd\b|pd-|no restrictions)/.test(s)) return true; /* GFDL, Free Art Licence and unclear wording are not accepted */
   if (String(m.copyrighted).toLowerCase() === 'false') return true;
   return false;
 }

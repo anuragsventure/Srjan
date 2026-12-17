@@ -217,9 +217,9 @@ window.EXHIBITIONS.splice(1, 0,
   { id: "thread-lamplight", title: "Working with Light", thread: true, by: "Srjan Curators", tagline: "Four makers who treated light as their main material.",
     text: "A gaslit café, a beam through a tavern window, a glass lamp and a hall of mirrors lit by a few candles. Each uses a small light to build a whole room.",
     works: ["Café Terrace at Night", "The Calling of Saint Matthew", "Tiffany Wisteria Lamp", "Sheesh Mahal, Amer Fort"] },
-  { id: "thread-pattern", title: "Pattern Everywhere", thread: true, by: "Srjan Curators", tagline: "Carved plaster, printed cloth, woven cloth and embroidery.",
-    text: "Repeating pattern is how people have decorated nearly everything they touch. These four show four ways of doing it, in carved plaster, block printing, weaving and white thread embroidery.",
-    works: ["The Alhambra", "Ajrakh", "Jamdani", "Chikankari"] }
+  { id: "thread-pattern", title: "Pattern Everywhere", thread: true, by: "Srjan Curators", tagline: "Carved plaster, printed cotton, a woven carpet and tied and dyed silk.",
+    text: "Repeating pattern is how people have decorated nearly everything they touch. These four show four ways of doing it: carved plaster in a palace, a printed cotton, a woven carpet and a silk cloth dyed thread by thread.",
+    works: ["The Alhambra", "Strawberry Thief", "Ardabil Carpet", "Patola"] }
 );
 
 /* ---------- The walk: one guided tour that crosses all three wings ---------- */

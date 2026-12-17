@@ -24,7 +24,7 @@ apply on `index.html`, open `admin.html` in the same browser, approve, and the e
 1. Create a free account at supabase.com and make a new project.
 2. Open SQL Editor, paste the contents of `supabase/schema.sql`. First replace every `ADMIN_EMAIL_HERE` with the email you will use as admin. Run it.
 3. In Project Settings, API, copy the Project URL and the anon public key into `js/config.js` (`supabaseUrl`, `supabaseKey`). Also fill `adminEmail` and `contactEmail`.
-4. In Authentication, URL Configuration, set the Site URL to your website address (for example `https://anuragsventure.github.io/Srjan/`) and add `.../aurum/admin.html` to the redirect list.
+4. In Authentication, URL Configuration, set the Site URL to your website address (for example `https://anuragsventure.github.io/Srjan/`) and add `.../admin.html` as an allowed redirect address.
 5. Commit and publish. Open `admin.html`, sign in with the admin email, and review applications there.
 
 The anon key is designed to be public. Security comes from the row-level rules in `schema.sql`: visitors can only

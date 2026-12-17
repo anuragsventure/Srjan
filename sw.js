@@ -1,6 +1,6 @@
 /* Srjan cache worker. Saved pictures and fonts are kept on the device after the first visit, so later visits are fast.
    Change the version below whenever pictures are rebuilt. */
-var VERSION = 'srjan-v2';
+var VERSION = 'srjan-v3';
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (keys) {

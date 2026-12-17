@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const A = window.AurumStore.admin, S = window.AurumStore;
+  const A = window.SrjanStore.admin, S = window.SrjanStore;
   let tab = 'pending', tt;
   const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2400); };
   const when = ts => { try { return new Date(ts).toLocaleString(); } catch (e) { return ''; } };
@@ -13,7 +13,7 @@
   const gateOk = () => { try { return sessionStorage.getItem('srjan.admin') === '1'; } catch (e) { return false; } };
   $('#gate').addEventListener('submit', async e => {
     e.preventDefault(); const bad = $('#gateError'); bad.hidden = true;
-    const want = (window.AURUM_CONFIG || {}).demoAdminHash || '';
+    const want = (window.SRJAN_CONFIG || {}).demoAdminHash || '';
     if (want && (await sha($('#gateCode').value)) === want) { try { sessionStorage.setItem('srjan.admin', '1'); } catch (x) { } location.reload(); } else { bad.hidden = false; $('#gateCode').value = ''; }
   });
   async function boot() {

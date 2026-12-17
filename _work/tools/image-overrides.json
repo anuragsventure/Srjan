@@ -178,5 +178,45 @@
  "a:John William Waterhouse": {
   "skip": true,
   "reason": "Removed with its works"
+ },
+ "p:Chikankari": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture shows an undated object whose maker is not named and may be a living maker, so permission cannot be shown"
+ },
+ "p:Jamdani": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture shows an undated object whose maker is not named and may be a living maker, so permission cannot be shown"
+ },
+ "p:Channapatna Toys": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture shows an undated object whose maker is not named and may be a living maker, so permission cannot be shown"
+ },
+ "p:Bankura Horse": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture shows an undated object whose maker is not named and may be a living maker, so permission cannot be shown"
+ },
+ "p:Bandhani": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture shows an undated object whose maker is not named and may be a living maker, so permission cannot be shown"
+ },
+ "p:Ajrakh": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture shows an undated object whose maker is not named and may be a living maker, so permission cannot be shown"
+ },
+ "p:Zardozi": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture shows an undated object whose maker is not named and may be a living maker, so permission cannot be shown"
+ },
+ "p:Aranmula Mirror": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture shows an undated object whose maker is not named and may be a living maker, so permission cannot be shown"
+ },
+ "p:Fallingwater": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The architect died in 1959, so the design is protected until the end of 2029 in the European Union and the United Kingdom, and the site can be read there"
+ },
+ "a:Frank Lloyd Wright": {
+  "skip": true,
+  "reason": "Removed with its works"
  }
 }

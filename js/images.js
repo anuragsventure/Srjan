@@ -150,16 +150,6 @@ window.IMGS = {
   "lic": "Public domain",
   "licUrl": ""
  },
- "a:Frank Lloyd Wright": {
-  "s": "img/w/a-wright",
-  "w": 320,
-  "h": 320,
-  "file": "Frank Lloyd Wright portrait.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AFrank_Lloyd_Wright_portrait.jpg",
-  "by": "New York World-Telegram and the Sun staff photographer: Al Ravenna",
-  "lic": "Public domain",
-  "licUrl": ""
- },
  "a:Frans Hals": {
   "s": "img/w/a-hals",
   "w": 320,
@@ -640,16 +630,6 @@ window.IMGS = {
   "lic": "CC BY 2.5",
   "licUrl": "https://creativecommons.org/licenses/by/2.5"
  },
- "p:Ajrakh": {
-  "s": "img/w/ajrakh",
-  "w": 1600,
-  "h": 704,
-  "file": "Ajrak.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AAjrak.jpg",
-  "by": "Ahub1988",
-  "lic": "CC BY-SA 3.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0"
- },
  "p:Al Khazneh, Petra": {
   "s": "img/w/al-khazneh-petra",
   "w": 1600,
@@ -699,16 +679,6 @@ window.IMGS = {
   "by": "Bjørn Christian Tørrissen",
   "lic": "CC BY-SA 4.0",
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
- },
- "p:Aranmula Mirror": {
-  "s": "img/w/aranmula-mirror",
-  "w": 1600,
-  "h": 1200,
-  "file": "Aranmula mirror high quality bronze mirror.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AAranmula_mirror_high_quality_bronze_mirror.jpg",
-  "by": "rajaraman sundaram",
-  "lic": "CC BY 3.0",
-  "licUrl": "https://creativecommons.org/licenses/by/3.0"
  },
  "p:Ardabil Carpet": {
   "s": "img/w/ardabil-carpet",
@@ -770,16 +740,6 @@ window.IMGS = {
   "lic": "Public domain",
   "licUrl": ""
  },
- "p:Bandhani": {
-  "s": "img/w/bandhani",
-  "w": 1600,
-  "h": 1068,
-  "file": "Bandhani print open.JPG",
-  "page": "https://commons.wikimedia.org/wiki/File%3ABandhani_print_open.JPG",
-  "by": "Mandayamr",
-  "lic": "Public domain",
-  "licUrl": ""
- },
  "p:Bani Thani": {
   "s": "img/w/bani-thani",
   "w": 800,
@@ -789,16 +749,6 @@ window.IMGS = {
   "by": "Eugene a",
   "lic": "Public domain",
   "licUrl": ""
- },
- "p:Bankura Horse": {
-  "s": "img/w/bankura-horse",
-  "w": 1536,
-  "h": 2048,
-  "file": "Bishnupur Terracotta Horse 2.JPG",
-  "page": "https://commons.wikimedia.org/wiki/File%3ABishnupur_Terracotta_Horse_2.JPG",
-  "by": "Amartyabag",
-  "lic": "CC BY-SA 3.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "p:Basohli Painting": {
   "s": "img/w/basohli-painting",
@@ -940,16 +890,6 @@ window.IMGS = {
   "lic": "CC BY-SA 4.0",
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
  },
- "p:Channapatna Toys": {
-  "s": "img/w/channapatna-toys",
-  "w": 1600,
-  "h": 1067,
-  "file": "Wooden toys.JPG",
-  "page": "https://commons.wikimedia.org/wiki/File%3AWooden_toys.JPG",
-  "by": "Pratheepps",
-  "lic": "CC BY-SA 3.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0"
- },
  "p:Charminar": {
   "s": "img/w/charminar",
   "w": 1600,
@@ -999,16 +939,6 @@ window.IMGS = {
   "by": "Sailko",
   "lic": "CC BY 3.0",
   "licUrl": "https://creativecommons.org/licenses/by/3.0"
- },
- "p:Chikankari": {
-  "s": "img/w/chikankari",
-  "w": 1600,
-  "h": 1485,
-  "file": "Craft Artisans of India 02.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3ACraft_Artisans_of_India_02.jpg",
-  "by": "CraftArtisansofIndia",
-  "lic": "CC BY-SA 4.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "p:City Palace, Udaipur": {
   "s": "img/w/city-palace-udaipur",
@@ -1089,16 +1019,6 @@ window.IMGS = {
   "by": "Christian Haugen",
   "lic": "CC BY 2.0",
   "licUrl": "https://creativecommons.org/licenses/by/2.0"
- },
- "p:Fallingwater": {
-  "s": "img/w/fallingwater",
-  "w": 1600,
-  "h": 1051,
-  "file": "Fallingwater3.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AFallingwater3.jpg",
-  "by": "lachrimae72",
-  "lic": "CC0",
-  "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
  "p:Fatehpur Sikri": {
   "s": "img/w/fatehpur-sikri",
@@ -1329,16 +1249,6 @@ window.IMGS = {
   "by": "Bikashrd",
   "lic": "CC BY-SA 4.0",
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
- },
- "p:Jamdani": {
-  "s": "img/w/jamdani",
-  "w": 1600,
-  "h": 1200,
-  "file": "জামদানি শাড়ি.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3A%E0%A6%9C%E0%A6%BE%E0%A6%AE%E0%A6%A6%E0%A6%BE%E0%A6%A8%E0%A6%BF_%E0%A6%B6%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF.jpg",
-  "by": "Salim_Khandoker",
-  "lic": "CC0",
-  "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
  "p:Jantar Mantar, Jaipur": {
   "s": "img/w/jantar-mantar-jaipur",
@@ -2439,15 +2349,5 @@ window.IMGS = {
   "by": "Daderot",
   "lic": "CC0",
   "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
- },
- "p:Zardozi": {
-  "s": "img/w/zardozi",
-  "w": 1200,
-  "h": 1200,
-  "file": "Close Shot of the Zardozi (Zardouzi) Embroidery Cushion Covers.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AClose_Shot_of_the_Zardozi_(Zardouzi)_Embroidery_Cushion_Covers.jpg",
-  "by": "Zarood",
-  "lic": "CC BY-SA 3.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0"
  }
 };

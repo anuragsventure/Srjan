@@ -22,7 +22,7 @@
 <link rel="preload" href="fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=202612170747">
+<link rel="stylesheet" href="css/style.css?v=202612170826">
 </head>
 <body class="locked">
 
@@ -102,7 +102,7 @@
       <p class="section-lede">There are two kinds of exhibitions. Some are put together by our curators, including a monthly Thread that crosses art, spaces and design. Others are hosted by the creators themselves.</p>
     </header>
     <div class="seg" id="exTabs" role="tablist" aria-label="Exhibition type">
-      <button class="on" data-k="aurum" role="tab" aria-selected="true">Curated by Srjan <i id="nAurum">0</i></button>
+      <button class="on" data-k="curated" role="tab" aria-selected="true">Curated by Srjan <i id="nCurated">0</i></button>
       <button data-k="artist" role="tab" aria-selected="false">Hosted by creators <i id="nArtist">0</i></button>
     </div>
     <div class="grid ex-grid" id="exGrid"></div>
@@ -135,6 +135,7 @@
   <nav class="foot-links" aria-label="Footer">
     <button id="footArtists">All creators</button>
     <a href="legal.html">Privacy and disclaimers</a>
+    <a href="legal.html#credits">Image credits</a>
     <button id="footHost">For creators</button>
     <a href="https://www.instagram.com/srjan.co" target="_blank" rel="noopener">Instagram</a>
     <a href="admin.html">Admin</a>
@@ -453,15 +454,16 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=202612170747"></script>
-<script>if(window.AURUM_CONFIG.supabaseUrl){document.write('<script src="js/vendor/supabase.js"><\/script>')}</script>
-<script src="js/data.js?v=202612170747"></script>
-<script src="js/data-wings.js?v=202612170747"></script>
-<script src="js/data-more.js?v=202612170747"></script>
-<script src="js/images.js?v=202612170747" onerror="void 0"></script>
-<script src="js/store.js?v=202612170747"></script>
-<script src="js/app.js?v=202612170747"></script>
-<script src="js/host.js?v=202612170747"></script>
+<script src="js/config.js?v=202612170826"></script>
+<script>if(window.SRJAN_CONFIG.supabaseUrl){document.write('<script src="js/vendor/supabase.js"><\/script>')}</script>
+<script src="js/credits.js"></script>
+<script src="js/data.js?v=202612170826"></script>
+<script src="js/data-wings.js?v=202612170826"></script>
+<script src="js/data-more.js?v=202612170826"></script>
+<script src="js/images.js?v=202612170826" onerror="void 0"></script>
+<script src="js/store.js?v=202612170826"></script>
+<script src="js/app.js?v=202612170826"></script>
+<script src="js/host.js?v=202612170826"></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>

@@ -181,23 +181,20 @@ def http(url):
     return urllib.request.urlopen(req, timeout=30).read()
 
 def fetch_art(art):
-    """Wikipedia article image first, Commons search as a fallback."""
-    try:
-        d = json.loads(http("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(art["wiki"])))
-        src = (d.get("originalimage") or d.get("thumbnail"))["source"]
-        thumb = d["thumbnail"]["source"]
-        if "/thumb/" in thumb:
-            import re
-            src = re.sub(r"/\d+px-", "/1280px-", thumb)
-        return Image.open(io.BytesIO(http(src))).convert("RGB")
-    except Exception:
-        q = urllib.parse.quote(art["search"] + " filetype:bitmap")
-        d = json.loads(http("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=1280&gsrsearch=" + q))
-        for pg in sorted(d["query"]["pages"].values(), key=lambda p: p["index"]):
-            ii = pg["imageinfo"][0]
-            if ii["mime"].startswith("image/") and ii["width"] >= 600:
-                return Image.open(io.BytesIO(http(ii["thumburl"]))).convert("RGB")
-    raise RuntimeError("no image for " + art["title"])
+    """Only pictures that the gallery has already checked are used: the saved copy in img/w, and only when its licence is
+    public domain or CC0. Nothing is downloaded, so no picture can be used without a licence check."""
+    import unicodedata
+    norm = lambda s: "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).lower()
+    site = os.path.abspath(os.path.join(HERE, "..", ".."))
+    t = open(os.path.join(site, "js", "images.js"), encoding="utf-8").read()
+    manifest = json.loads(t[t.index("{"):t.rindex("}") + 1])
+    hit = [e for k, e in manifest.items() if k.startswith("p:") and norm(k[2:]) == norm(art["title"])]
+    if not hit:
+        raise RuntimeError(art["title"] + " is not in the gallery, so it has no checked picture")
+    e = hit[0]
+    if e["lic"] not in ("Public domain", "CC0"):
+        raise RuntimeError(art["title"] + " is under " + e["lic"] + ". It needs a credit line and a manual check, so it is not used here.")
+    return Image.open(os.path.join(site, e["s"] + "-1600.webp")).convert("RGB")
 
 # ---------- slide types ----------
 def brand(im, y=H - 100):
