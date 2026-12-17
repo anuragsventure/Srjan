@@ -32,8 +32,7 @@ Alt text, per slide:
 1. Oil painting by Raja Ravi Varma of Shakuntala turning to look back over her shoulder, shown in a dark wooden frame.
 2. Painting of the princess Damayanti with a swan, by Raja Ravi Varma, in a wooden frame.
 3. Painting of women in regional saris playing musical instruments together, by Raja Ravi Varma.
-4. Painting of the sage Vishwamitra and the nymph Menaka in a forest, by Raja Ravi Varma.
-5. Painting of the wounded vulture Jatayu with Ravana and Sita, by Raja Ravi Varma.
+4. Painting of the wounded vulture Jatayu with Ravana and Sita, by Raja Ravi Varma.
 
 ## Day 2: Single post, Painting of the day
 

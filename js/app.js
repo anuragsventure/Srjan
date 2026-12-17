@@ -9,7 +9,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   };
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const safeUrl = u => { u = (u || '').trim(); if (!u) return ''; if (/^https?:\/\//i.test(u)) return u; if (/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(u)) return 'https://' + u; return ''; };
@@ -22,9 +22,10 @@
   const PAINTINGS = window.PAINTINGS.filter(p => !(p.after && NOW < Date.parse(p.after))).filter(p => MANI && MANI['p:' + p.t]);
   const ROOMS = window.ROOMS, ARTISTS = window.ARTISTS, Store = window.SrjanStore;
 
+  const slugOf = t => norm(t).replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   /* ───────── prepare collection ───────── */
   PAINTINGS.forEach((p, i) => {
-    p.id = i; p.artist = ARTISTS[p.a];
+    p.id = i; p.slug = slugOf(p.t); p.artist = ARTISTS[p.a];
     const m = /\d{4}/.exec(p.y);
     if (m) p.yr = +m[0]; else { const c = /(\d{1,2})(st|nd|rd|th) century/.exec(p.y); p.yr = c ? (+c[1] - 1) * 100 + 50 : 1000; }
     p.hay = norm([p.t, p.artist.n, p.med, p.loc, p.mv, p.s, p.y].join(' '));
@@ -81,9 +82,10 @@
   const reveal = (node, delay) => { node.classList.add('reveal'); node.style.transitionDelay = (delay || 0) + 'ms'; revealIO.observe(node); };
 
   /* ───────── overlays ───────── */
-  const stack = []; let lastFocus = null, hist = 0;
+  const stack = []; let lastFocus = null, hist = 0; const openers = new Map();
   function openOv(node) {
     if (!stack.length) lastFocus = document.activeElement;
+    if (!openers.has(node)) openers.set(node, document.activeElement);
     if (!stack.includes(node)) stack.push(node);
     if (hist < stack.length) { try { history.pushState({ srjan: 1 }, ''); hist++; } catch (e) { } }
     node.hidden = false; node.scrollTop = 0;
@@ -91,16 +93,29 @@
     document.body.classList.add('locked');
     const c = $('.close', node); if (c) c.focus({ preventScroll: true });
   }
+  const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+  /* keep Tab inside the open page, and inside the Enter page before it is dismissed */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const intro = $('#intro'), top = stack[stack.length - 1] || (intro && !intro.classList.contains('gone') ? intro : null);
+    if (!top) return;
+    const items = $$(FOCUSABLE, top).filter(n => n.offsetParent !== null || n === document.activeElement);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (!top.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   function doClose(node) {
     if (!node || node.hidden) return;
     node.classList.remove('open');
     const i = stack.indexOf(node); if (i > -1) stack.splice(i, 1);
     if (node.id === 'tour') stopTour(); if (node.id === 'g3') cancelAnimationFrame(G.raf);
     if (node.id === 'viewer' || node.id === 'exhibition') clearHash();
-    if (!stack.length) {
-      document.body.classList.remove('locked');
-      if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) { } }
-    }
+    const back = openers.get(node); openers.delete(node);
+    if (!stack.length) document.body.classList.remove('locked');
+    const target = stack.length ? null : (back && document.contains(back) ? back : lastFocus);
+    if (target && target.focus) { try { target.focus({ preventScroll: true }); } catch (e) { } }
     setTimeout(() => { if (!node.classList.contains('open')) node.hidden = true; }, 520);
   }
   /* closing from a button or Escape goes through history so the phone Back button stays in step */
@@ -123,8 +138,10 @@
   let tt; function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2600); }
 
   /* ───────── state ───────── */
-  let favs = new Set(store.get('srjan.favs', []));
-  const saveFavs = () => { store.set('srjan.favs', [...favs]); $('#favCount').textContent = favs.size; };
+  const favsIn = store.get('srjan.favs', []);
+  let favs = new Set(Array.isArray(favsIn) ? favsIn.filter(x => typeof x === 'string' && x.length < 200) : []);
+  let favsOk = true;
+  const saveFavs = () => { favsOk = store.set('srjan.favs', [...favs]); $('#favCount').textContent = favs.size; };
   let view = PAINTINGS.slice();
 
   /* wooden and gilt frames, chosen by room so each wing has its own character */
@@ -134,28 +151,29 @@
 
   /* ───────── cards ───────── */
   function makeCard(p, i, opts = {}) {
-    const c = el('div', 'card'); c.tabIndex = 0; c.setAttribute('role', 'button');
-    c.setAttribute('aria-label', `${p.t} by ${p.artist.n}`); c.dataset.key = p.custom ? 'c:' + p.id : p.t;
+    const c = el('div', 'card');
+    c.dataset.key = p.custom ? 'c:' + p.id : p.t;
     const saved = !p.custom && favs.has(p.t);
-    c.innerHTML = `<div class="frame ${frameFor(p)}"><div class="mat"><div class="art"><img alt="${esc(p.t + ' by ' + p.artist.n)}" decoding="async" draggable="false"></div></div></div>
+    c.innerHTML = `<div class="frame ${frameFor(p)}"><div class="mat"><div class="art"><img alt="" decoding="async" draggable="false"></div></div></div>
       ${p.custom && p.introOk ? '<span class="tag">Open to introductions</span>' : ''}
-      ${p.custom ? '' : `<button class="save ${saved ? 'on' : ''}" aria-pressed="${saved}">${saved ? 'Saved' : 'Save'}</button>`}
-      <div class="plaque"><strong>${esc(p.t)}</strong><span>${esc(p.artist.n)}</span><small>${esc(p.y)}</small></div>`;
+      ${p.custom ? '' : `<button type="button" class="save ${saved ? 'on' : ''}" aria-pressed="${saved}" aria-label="Save ${esc(p.t)}">${saved ? 'Saved' : 'Save'}</button>`}
+      <button type="button" class="plaque" aria-label="${esc('Open ' + p.t + ' by ' + p.artist.n)}"><strong>${esc(p.t)}</strong><span>${esc(p.artist.n)}</span><small>${esc(p.y)}</small></button>`;
     const art = $('.art', c), img = $('img', c);
+    img.alt = p.t + ' by ' + p.artist.n;
     const rm = ROOMS.find(r => r.id === p.mv); if (rm && rm.fit === 'cover') art.classList.add('cover');
     lazy(c, () => paintInto(p, art, img, 500));
     if (p.custom) c.addEventListener('contextmenu', e => e.preventDefault());
     if (!opts.noReveal) reveal(c, (i % 6) * 55);
     const open = () => openViewer(p, opts.list || view);
-    c.addEventListener('click', e => { if (e.target.closest('.save')) return; open(); });
-    c.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.save')) { e.preventDefault(); open(); } });
+    $('.frame', c).addEventListener('click', open);
+    $('.plaque', c).addEventListener('click', open);
     const sv = $('.save', c); if (sv) sv.addEventListener('click', e => { e.stopPropagation(); toggleFav(p); });
     return c;
   }
   function toggleFav(p) {
     const on = !favs.has(p.t); on ? favs.add(p.t) : favs.delete(p.t); saveFavs();
     $$('.card').forEach(c => { if (c.dataset.key === p.t) { const b = $('.save', c); if (b) { b.classList.toggle('on', on); b.textContent = on ? 'Saved' : 'Save'; b.setAttribute('aria-pressed', on); } } });
-    syncViewerFav(); toast(on ? 'Saved to your collection' : 'Removed from your collection');
+    syncViewerFav(); toast(!favsOk ? 'Your browser is blocking storage, so this is kept only until you close the page.' : on ? 'Saved to your collection' : 'Removed from your collection');
     if (R.spec && R.spec.saved && !$('#room').hidden) applyRoom();
   }
 
@@ -288,7 +306,7 @@
     V.p = p; resetZoom();
     const cu = !!p.custom;
     $('#vFrame').className = 'frame frame-view ' + frameFor(p);
-    if (cu && !p.showcase) setHash('#exhibition-' + p.exId); else if (!cu) setHash('#painting-' + p.id); else clearHash();
+    if (cu && !p.showcase) setHash('#exhibition-' + p.exId); else if (!cu) setHash('#painting-' + p.slug); else clearHash();
     const room = ROOMS.find(r => r.id === p.mv);
     $('#vRoom').textContent = cu ? p.exTitle : (room ? room.name : p.mv);
     $('#vTitle').textContent = p.t;
@@ -339,7 +357,7 @@
   $('#vFav').onclick = () => V.p && !V.p.custom && toggleFav(V.p);
   $('#vArtist').onclick = () => { const p = V.p; if (p.custom) { if (!p.showcase && V.canOpenEx !== false) { const ex = EX.find(x => x.id === p.exId); if (ex) openExhibition(ex); } } else openArtist(p.a); };
   $('#vShare').onclick = async () => {
-    const h = V.p.custom ? (V.p.showcase ? '' : '#exhibition-' + V.p.exId) : '#painting-' + V.p.id, url = location.origin + location.pathname + h;
+    const h = V.p.custom ? (V.p.showcase ? '' : '#exhibition-' + V.p.exId) : '#painting-' + V.p.slug, url = location.origin + location.pathname + h;
     try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch (e) { window.prompt('Copy this link:', url); }
   };
   $('#vEnquire').onclick = () => { if (V.p && V.p.custom) openEnquiry(V.p); };
@@ -387,7 +405,7 @@
   $('#vStage').addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 70 && V.list.length > 1) step(dx < 0 ? 1 : -1); }, { passive: true });
 
   /* ───────── exhibitions ───────── */
-  let EX = [], exFilter = 'curated';
+  let EX = [], exFilter = 'curated', exLoadFail = false;
   function curatedEx() {
     return window.EXHIBITIONS.map(e => ({ id: e.id, kind: 'curated', title: e.title, by: 'Curated by Srjan', tagline: e.tagline, text: e.text, works: e.works.map(byTitle).filter(Boolean), host: null, thread: !!e.thread })).filter(x => x.works.length >= 3);
   }
@@ -434,11 +452,16 @@
       });
       b.addEventListener('click', () => openExhibition(ex)); g.appendChild(b); reveal(b, (i % 3) * 70);
     });
-    if (exFilter === 'artist' && !list.length) g.appendChild(el('p', 'ex-empty', 'Exhibitions hosted by creators will appear here.'));
+    if (exFilter === 'artist' && !list.length) g.appendChild(el('p', 'ex-empty', exLoadFail ? 'Exhibitions hosted by creators could not be loaded. Please check your connection and try again later.' : 'Exhibitions hosted by creators will appear here.'));
   }
   $('#exTabs').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; exFilter = b.dataset.k;
-    $$('#exTabs button').forEach(c => { const on = c === b; c.classList.toggle('on', on); c.setAttribute('aria-selected', on); }); renderEx();
+    $$('#exTabs button').forEach(c => { const on = c === b; c.classList.toggle('on', on); c.setAttribute('aria-selected', on); c.tabIndex = on ? 0 : -1; }); $('#exGrid').setAttribute('aria-labelledby', b.id); renderEx();
+  });
+  $('#exTabs').addEventListener('keydown', e => {
+    const tabs = $$('#exTabs button'), i = tabs.indexOf(document.activeElement); if (i < 0) return;
+    let j = -1; if (e.key === 'ArrowRight') j = (i + 1) % tabs.length; else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length; else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = tabs.length - 1;
+    if (j > -1) { e.preventDefault(); tabs[j].focus(); tabs[j].click(); }
   });
 
   function hostCard(h) {
@@ -478,16 +501,25 @@
     e.preventDefault(); const f = e.target, err = $('#enqError'); err.hidden = true;
     if (f.website_url.value) return;
     const name = f.name.value.trim(), email = f.email.value.trim();
-    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Please enter your name and a valid email address.'; err.hidden = false; return; }
-    const btn = $('button[type=submit]', f); btn.disabled = true;
+    $$('[aria-invalid]', f).forEach(n => n.removeAttribute('aria-invalid'));
+    if (!name) { err.textContent = 'Please enter your name.'; err.hidden = false; f.name.setAttribute('aria-invalid', 'true'); f.name.focus(); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; err.hidden = false; f.email.setAttribute('aria-invalid', 'true'); f.email.focus(); return; }
+    const btn = $('button[type=submit]', f); btn.disabled = true; btn.textContent = 'Sending';
     try {
       await Store.enquire({ exhibitionId: enqWork.exId, exhibitionTitle: enqWork.exTitle, workId: String(enqWork.id), workTitle: enqWork.t, name, email, message: f.message.value.trim() });
       closeOv($('#enquiry')); toast(Store.demo ? 'Demo mode: request saved on this device' : 'Your request has been sent');
     } catch (x) { err.textContent = 'Sorry, the request could not be sent. Please try again.'; err.hidden = false; }
-    btn.disabled = false;
+    btn.disabled = false; btn.textContent = 'Send request';
   });
 
 
+  function setCreditLine(node, p) {
+    if (!node) return;
+    const mi = MANI && !p.custom && MANI['p:' + p.t];
+    if (!mi || !mi.lic) { node.textContent = ''; return; }
+    const c = window.SrjanCredit('p:' + p.t, mi, p.artist && p.artist.n);
+    node.innerHTML = `Credit: ${esc(c.by)}. Licence: ${esc(c.lic)}. <a href="legal.html#credits" target="_blank" rel="noopener">Image credits</a>`;
+  }
   /* ───────── 3D gallery walk: paintings hang on one endless curved wall; swipe or drag to walk along it ───────── */
   const G = { list: [], pos: 0, target: 0, raf: 0, imgs: [], ex: null };
   const WALLS = [['Stone', '#d9d2c3', '#bdb4a2'], ['Sage', '#b9c4ad', '#97a58b'], ['Ink blue', '#2f3f57', '#1f2b3e'], ['Charcoal', '#3a3835', '#262523'], ['Terracotta', '#c98f73', '#a8715a']];
@@ -512,7 +544,7 @@
   }
   function g3Info() {
     const n = G.list.length, p = G.list[((Math.round(G.pos) % n) + n) % n];
-    $('#g3Title').textContent = p.t; $('#g3Meta').textContent = `${p.artist ? p.artist.n : ''}${p.y ? ', ' + p.y : ''}`;
+    setCreditLine($('#g3Credit'), p); $('#g3Title').textContent = p.t; $('#g3Meta').textContent = `${p.artist ? p.artist.n : ''}${p.y ? ', ' + p.y : ''}`;
     [...$('#g3Dots').children].forEach((d, k) => d.classList.toggle('on', k === ((Math.round(G.pos) % n) + n) % n % 3));
   }
   function g3Animate() {
@@ -555,7 +587,7 @@
   function showSlide() {
     const p = T.list[T.i], room = ROOMS.find(r => r.id === p.mv);
     $('.frame-tour').className = 'frame frame-tour ' + frameFor(p);
-    $('#tRoom').textContent = room ? `${wingOf(p)}: ${room.name}` : ''; $('#tTitle').textContent = p.t; $('#tMeta').textContent = `${p.artist.n}, ${p.y}`; $('#tStory').textContent = p.s;
+    $('#tRoom').textContent = room ? `${wingOf(p)}: ${room.name}` : ''; $('#tTitle').textContent = p.t; $('#tMeta').textContent = `${p.artist.n}, ${p.y}`; $('#tStory').textContent = p.s; setCreditLine($('#tCredit'), p);
     const img = $('#tImg'), fb = $('#tFallback'), art = $('.tour-art');
     if (art.offsetHeight) art.style.minHeight = art.offsetHeight + 'px'; /* hold the frame size until the next picture is ready */
     img.classList.remove('on'); fb.hidden = true; img.alt = p.t;
@@ -604,7 +636,7 @@
     const day = Math.floor(Date.now() / 864e5), all = PAINTINGS.filter(p => !p.custom);
     const pick = n => { const out = [], step = Math.max(1, Math.floor(all.length / n)); for (let i = 0; i < n && i * step < all.length; i++) out.push(all[(i * step + day * 3) % all.length]); return out; };
     const fill = (row, list) => {
-      const mk = () => list.map(p => { const f = document.createElement('figure'); const im = new Image(); im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; im.draggable = false; f.appendChild(im); resolvePainting(p).then(r => { if (r) im.src = sized(r.t0, 480); else f.remove(); }); return f; });
+      const mk = () => list.map(p => { const f = document.createElement('figure'); const im = new Image(); im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; im.draggable = false; { const mi = MANI['p:' + p.t]; if (mi && mi.w && mi.h) { im.width = mi.w; im.height = mi.h; } } f.appendChild(im); resolvePainting(p).then(r => { if (r) im.src = sized(r.t0, 480); else f.remove(); }); return f; });
       mk().forEach(f => row.appendChild(f)); mk().forEach(f => row.appendChild(f)); /* the list twice, so the loop has no seam */
     };
     const a = pick(9), b = pick(9).reverse();
@@ -615,10 +647,12 @@
   function buildFeatured() {
     const pool = PAINTINGS.filter(p => POOL.includes(p.t)), p = pool[Math.floor(Date.now() / 864e5) % pool.length];
     $('#featuredFrame').className = 'frame frame-lg ' + frameFor(p);
-    const art = $('#featuredImg'), img = new Image(); img.alt = p.t; img.decoding = 'async'; art.appendChild(img);
+    const art = $('#featuredImg'), img = new Image(); img.alt = p.t; img.decoding = 'async'; { const mi = MANI['p:' + p.t]; if (mi && mi.w && mi.h) { img.width = mi.w; img.height = mi.h; } } art.appendChild(img);
     paintInto(p, art, img, 1080);
     $('#featuredTitle').textContent = p.t; $('#featuredMeta').textContent = `${p.artist.n}, ${p.y}`;
-    $('#featured').onclick = () => openViewer(p, PAINTINGS);
+    const ft = $('#featured'); ft.onclick = () => openViewer(p, PAINTINGS);
+    ft.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openViewer(p, PAINTINGS); } };
+    const mi = MANI['p:' + p.t]; if (mi && mi.lic) { const c = window.SrjanCredit('p:' + p.t, mi, p.artist.n); const cl = $('#featuredCredit'); if (cl) cl.innerHTML = `Credit: ${esc(c.by)}. Licence: ${esc(c.lic)}. <a href="legal.html#credits">Image credits</a>`; }
   }
 
   /* ───────── navigation ───────── */
@@ -685,8 +719,10 @@
   function enter() { openGate(); if (deepLink) { deepLink = false; handleHash(); } }
 
   function handleHash() {
-    let m = /^#painting-(\d+)$/.exec(location.hash);
-    if (m && PAINTINGS[+m[1]]) { openGate(); openViewer(PAINTINGS[+m[1]], PAINTINGS); return true; }
+    let m = /^#painting-([a-z0-9-]+)$/.exec(location.hash);
+    /* a link carries the name of the work. Older links carried a list position, which still opens the work at that position. */
+    const hit = m && (PAINTINGS.find(x => x.slug === m[1]) || (/^\d+$/.test(m[1]) ? PAINTINGS[+m[1]] : null));
+    if (hit) { openGate(); openViewer(hit, PAINTINGS); return true; }
     m = /^#exhibition-(.+)$/.exec(location.hash);
     if (m) { const ex = EX.find(x => x.id === m[1]); if (ex) { openGate(); openExhibition(ex); return true; } }
     return false;
@@ -694,11 +730,16 @@
 
   /* ───────── init ───────── */
   async function init() {
+    window.__srjanReady = true;
+    $('#enter').onclick = enter;
     if (!MANI) { $('#enter').onclick = () => openGate(); return; } /* no saved picture list: show nothing rather than unchecked pictures */
     $('#yr').textContent = new Date().getFullYear();
     $('#statWorks').textContent = PAINTINGS.length;
     $('#statArtists').textContent = Object.keys(ARTISTS).filter(k => PAINTINGS.some(p => p.a === k)).length;
-    buildArtists(); buildFeatured(); buildReel(); saveFavs(); goto(parseRoute(), { noScroll: true });
+    buildArtists(); buildFeatured(); saveFavs(); goto(parseRoute(), { noScroll: true });
+    /* the self playing wall starts after the featured work has loaded, so the two do not compete for the network */
+    const fi = $('#featuredImg img'); let reelStarted = false; const startReel = () => { if (!reelStarted) { reelStarted = true; buildReel(); } };
+    if (fi && !fi.complete) { fi.addEventListener('load', startReel); fi.addEventListener('error', startReel); setTimeout(startReel, 4000); } else startReel();
     EX = curatedEx(); renderEx();
     if (applyClosed()) document.body.classList.add('no-apply');
     $('#enter').onclick = enter;
@@ -708,8 +749,8 @@
     try { const nv = performance.getEntriesByType('navigation')[0]; comeback = (nv && nv.type === 'back_forward') || (!!document.referrer && new URL(document.referrer).origin === location.origin); } catch (e) { }
     if (seen && comeback) { $('#intro').classList.add('gone'); document.body.classList.remove('locked'); if (/^#(painting|exhibition)-/.test(location.hash)) deepLink = true, handleHash(); }
     else { deepLink = /^#(painting|exhibition)-/.test(location.hash); dust(); }
-    try { const all = await Store.listApproved(); SHOW = showcaseWorks(all); if (SHOW.length && isWingRoute()) renderWingPage(); const community = communityEx(all); EX = community.concat(curatedEx()); renderEx(); } catch (e) { /* offline or not configured */ }
+    try { const all = await Store.listApproved(); SHOW = showcaseWorks(all); if (SHOW.length && isWingRoute()) renderWingPage(); const community = communityEx(all); EX = community.concat(curatedEx()); renderEx(); } catch (e) { exLoadFail = true; renderEx(); /* offline or not configured */ }
   }
   window.Srjan = { openOv, closeOv, toast, esc, safeUrl, el, $, $$ };
-  init();
+  init().catch(e => { console.error(e); const b = $('#enter'); if (b) b.onclick = openGate; });
 })();

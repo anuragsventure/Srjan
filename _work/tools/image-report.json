@@ -1,8 +1,8 @@
 {
  "total": {
-  "ok": 235,
+  "ok": 230,
   "failed": 15,
-  "skipped": 49,
+  "skipped": 54,
   "pending": 0
  },
  "results": [
@@ -1404,12 +1404,13 @@
   },
   {
    "key": "p:Jaipur Blue Pottery",
-   "status": "ok",
+   "status": "skipped",
    "via": "previous",
    "file": "Dr. Bhau Daji Lad Museum JEG1715.JPG",
    "cached": true,
    "by": "PJeganathan",
-   "lic": "CC BY-SA 3.0"
+   "lic": "CC BY-SA 3.0",
+   "reason": "Removed to avoid any rights risk"
   },
   {
    "key": "p:Jaisalmer Fort",
@@ -1458,12 +1459,13 @@
   },
   {
    "key": "p:Kalamkari",
-   "status": "ok",
+   "status": "skipped",
    "via": "previous",
    "file": "Kalamkari painting of Lord Vishnu on serpent Ananta.jpg",
    "cached": true,
    "by": "The British Museum",
-   "lic": "CC BY-SA 4.0"
+   "lic": "CC BY-SA 4.0",
+   "reason": "Removed to avoid any rights risk"
   },
   {
    "key": "p:Kalighat Painting",
@@ -1726,12 +1728,13 @@
   },
   {
    "key": "p:Nalukettu",
-   "status": "ok",
+   "status": "skipped",
    "via": "previous",
    "file": "KeralaHouse.jpg",
    "cached": true,
    "by": "Higopika",
-   "lic": "CC0"
+   "lic": "CC0",
+   "reason": "Removed to avoid any rights risk"
   },
   {
    "key": "p:Napoleon Crossing the Alps",
@@ -1831,12 +1834,13 @@
   },
   {
    "key": "p:Pashmina",
-   "status": "ok",
+   "status": "skipped",
    "via": "wikipedia",
    "file": "Mandala Chandar, Kashmir 1840.jpg",
    "cached": true,
    "by": "Unknown Kashmiri weaver. Photo by gallery?",
-   "lic": "Public domain"
+   "lic": "Public domain",
+   "reason": "Removed to avoid any rights risk"
   },
   {
    "key": "p:Patola",
@@ -1878,12 +1882,13 @@
   },
   {
    "key": "p:Pichwai",
-   "status": "ok",
+   "status": "skipped",
    "via": "previous",
    "file": "MET DP156677.jpg",
    "cached": true,
    "by": "",
-   "lic": "CC0"
+   "lic": "CC0",
+   "reason": "Removed to avoid any rights risk"
   },
   {
    "key": "p:Pochampally Ikat",

@@ -1,6 +1,8 @@
 name: Build gallery images
 
 # Run by hand only (Actions tab, Run workflow). It saves pictures from Wikimedia Commons.
+# The bot never writes to main. It pushes to the branch bot/gallery-images. A person reviews the result and merges it
+# with a pull request. The bot never resolves conflicts for itself and never commits a failed build.
 on:
   workflow_dispatch:
 
@@ -17,22 +19,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v4.2.2
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4.1.0
         with:
           node-version: 20
-      - name: Install image library
-        run: npm install --no-save --no-package-lock sharp
-      - name: Build images
-        run: node _work/tools/build-images.mjs
-      - name: Commit results
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Continue the earlier bot branch, if there is one
         run: |
           git config user.name "gallery-bot"
           git config user.email "gallery-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin bot/gallery-images >/dev/null 2>&1; then
+            git fetch origin bot/gallery-images
+            git checkout -B bot/gallery-images origin/bot/gallery-images
+            git merge --no-edit origin/main || { echo "The bot branch conflicts with main. A person must resolve this."; exit 1; }
+          else
+            git checkout -b bot/gallery-images
+          fi
+      - name: Install the image library (exact version from package-lock.json)
+        run: npm ci
+      - name: Build images
+        run: node _work/tools/build-images.mjs
+      - name: Check the result
+        run: node _work/tools/check-site.mjs
+      - name: Commit to the bot branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           git add img/w js/images.js _work/tools/image-report.json
-          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Update gallery images"; for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done; fi
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Update gallery images"; git push origin bot/gallery-images; fi
           if grep -q '"pending": [1-9]' _work/tools/image-report.json; then echo "More images remain, starting another run"; gh workflow run images.yml; fi
-          gh workflow run pages.yml || true

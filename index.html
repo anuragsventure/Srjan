@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Srjan | Art, spaces and design</title>
-<meta name="description" content="Srjan is a place to walk through creation. Begin with art: famous paintings, the artists behind them and the story of each, plus exhibitions from our curators and from artists around the world.">
+<meta name="description" content="Srjan is a place to walk through art, spaces and design: 171 works by 124 creators, ten curated exhibitions, and the story behind each work.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,16 +15,27 @@
 <meta property="og:title" content="Srjan | The act of creation">
 <meta property="og:description" content="A place to walk through art, spaces and design.">
 <meta property="og:type" content="website">
-<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:url" content="https://anuragsventure.github.io/Srjan/">
+<meta property="og:image" content="https://anuragsventure.github.io/Srjan/img/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A detail of a public domain painting in a gilt frame">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Srjan | The act of creation">
+<meta name="twitter:description" content="A place to walk through art, spaces and design.">
+<meta name="twitter:image" content="https://anuragsventure.github.io/Srjan/img/og-share.jpg">
+<link rel="canonical" href="https://anuragsventure.github.io/Srjan/">
+<link rel="manifest" href="manifest.webmanifest?v=202612170916">
 <link rel="icon" href="img/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=202612170857">
+<link rel="stylesheet" href="css/fonts.css?v=202612170916">
+<link rel="stylesheet" href="css/style.css?v=202612170916">
 </head>
 <body class="locked">
+<noscript><div class="noscript-box" style="position:relative;z-index:9999;background:#fff"><h1 style="font-weight:500">Srjan</h1><p>Srjan is a gallery of 171 works by 124 creators across art, spaces and design. It needs JavaScript to show the works. Please turn JavaScript on in your browser and reload this page.</p><p>Questions: see the contact details on the <a href="legal.html">Privacy and disclaimers</a> page.</p></div><style>#intro{display:none!important}body.locked{overflow:auto!important}</style></noscript>
 
 <!-- Entrance -->
 <div id="intro" role="dialog" aria-label="Welcome to Srjan">
@@ -37,10 +48,17 @@
       <span class="intro-rule"></span>
       <p class="intro-sub">The act of creation</p>
       <button id="enter" class="btn btn-light">Enter</button>
+      <p id="loadFail" class="enter-note" role="alert" hidden>The gallery is still loading or could not load. You can press Enter and reload the page if works do not appear.</p>
       <p class="enter-note">By clicking Enter, you accept the <a href="legal.html" target="_blank" rel="noopener">Terms, Disclaimers and Privacy Policy</a> of Srjan.</p>
     </div>
   </div>
 </div>
+
+<script>
+/* If the gallery scripts fail, the Enter button still opens the page. The gallery script replaces this handler. */
+(function(){var b=document.getElementById('enter');if(!b)return;b.onclick=function(){var i=document.getElementById('intro');if(i)i.classList.add('gone');document.body.classList.remove('locked')};
+setTimeout(function(){if(!window.__srjanReady){var n=document.getElementById('loadFail');if(n)n.hidden=false}},6000)})();
+</script>
 
 <!-- Navigation -->
 <header id="nav">
@@ -72,21 +90,23 @@
     <div class="reel-row r1" id="reelA"></div>
     <div class="reel-row r2" id="reelB"></div>
   </div>
+  <a class="hero-credit" href="legal.html#credits">Image credits</a>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">The act of creation</p>
       <h2 class="hero-title">A place to walk through <em>creation.</em></h2>
-      <p class="hero-lede">Wander through <b id="statWorks">176</b> works by <b id="statArtists">129</b> creators across art, spaces and design, with the story behind each one.</p>
+      <p class="hero-lede">Wander through <b id="statWorks">171</b> works by <b id="statArtists">124</b> creators across art, spaces and design, with the story behind each one.</p>
     </div>
-    <figure class="hero-feature" id="featured">
+    <figure class="hero-feature" id="featured" role="button" tabindex="0" aria-label="Open the work of the day">
       <div class="hero-art">
         <div class="plight" aria-hidden="true"></div>
         <div class="frame f-gilt frame-lg" id="featuredFrame"><div class="mat"><div class="art" id="featuredImg"></div></div></div>
       </div>
       <figcaption>
-        <span class="eyebrow">Painting of the day</span>
+        <span class="eyebrow">Work of the day</span>
         <strong id="featuredTitle">&nbsp;</strong>
         <span id="featuredMeta">&nbsp;</span>
+        <span class="credit-line" id="featuredCredit"></span>
       </figcaption>
     </figure>
   </div>
@@ -102,10 +122,11 @@
       <p class="section-lede">There are two kinds of exhibitions. Ten are put together by our curators. Every work belongs to exactly one of them, and each brings art, spaces and design together around one theme. Others are hosted by the creators themselves.</p>
     </header>
     <div class="seg" id="exTabs" role="tablist" aria-label="Exhibition type">
-      <button class="on" data-k="curated" role="tab" aria-selected="true">Curated by Srjan <i id="nCurated">0</i></button>
-      <button data-k="artist" role="tab" aria-selected="false">Hosted by creators <i id="nArtist">0</i></button>
+      <button class="on" id="tabCurated" data-k="curated" role="tab" aria-selected="true" aria-controls="exGrid" tabindex="0">Curated by Srjan <i id="nCurated">0</i></button>
+      <button id="tabArtist" data-k="artist" role="tab" aria-selected="false" aria-controls="exGrid" tabindex="-1">Hosted by creators <i id="nArtist">0</i></button>
     </div>
-    <div class="grid ex-grid" id="exGrid"></div>
+    <div class="grid ex-grid" id="exGrid" role="tabpanel" aria-labelledby="tabCurated"></div>
+    <p class="credit-line cr-note">Every picture is credited with its author and licence when it is opened, and in the full schedule of <a href="legal.html#credits">image credits</a>.</p>
   </div>
 </section>
 
@@ -123,6 +144,7 @@
     </header>
     <div class="grid rooms-grid" id="roomsGrid"></div>
     <div class="center"><button class="btn btn-ghost" id="allWorksBtn">Browse all works</button></div>
+    <p class="credit-line cr-note">Every picture is credited with its author and licence when it is opened, and in the full schedule of <a href="legal.html#credits">image credits</a>.</p>
   </div>
 </section>
 </div>
@@ -178,17 +200,18 @@
     </div>
     <p class="result-line" id="rmCount" aria-live="polite"></p>
     <div class="grid works-grid" id="rmGrid"></div>
-    <div class="empty" id="rmEmpty" hidden><p id="rmEmptyText">No paintings match your search.</p><button class="btn btn-ghost" id="rmReset">Clear filters</button><button class="btn btn-gold" id="rmApply" hidden>Apply to feature your work</button></div>
+    <p class="credit-line cr-note">Every picture is credited with its author and licence when it is opened, and in the full schedule of <a href="legal.html#credits">image credits</a>.</p>
+    <div class="empty" id="rmEmpty" hidden><p id="rmEmptyText">No works match your search.</p><button class="btn btn-ghost" id="rmReset">Clear filters</button><button class="btn btn-gold" id="rmApply" hidden>Apply to feature your work</button></div>
   </div>
 </div>
 
 <!-- Artists index -->
-<div id="artistsIdx" class="overlay" hidden role="dialog" aria-modal="true" aria-label="The masters">
+<div id="artistsIdx" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Creators">
   <button class="close" data-close>Close</button>
   <div class="page">
     <header class="room-head">
-      <p class="eyebrow">The masters</p>
-      <h2>The Masters</h2>
+      <p class="eyebrow">The creators</p>
+      <h2>The Creators</h2>
       <p class="room-blurb">Who they were, where they came from and what to look for. Select a name to read their story and see their works.</p>
     </header>
     <div class="grid artists-grid" id="artistsGrid"></div>
@@ -196,7 +219,7 @@
 </div>
 
 <!-- Painting viewer -->
-<div id="viewer" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Painting viewer">
+<div id="viewer" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Work viewer">
   <button class="close" data-close>Close</button>
   <div class="viewer-body">
     <div class="viewer-stage" id="vStage">
@@ -285,6 +308,7 @@
     <div id="exCredits" class="credits-box" hidden><h4 class="label">In this space</h4><p id="exCreditsText"></p></div>
     <h4 class="label">The works</h4>
     <div class="grid works-grid" id="exWorks"></div>
+    <p class="credit-line cr-note">Every picture is credited with its author and licence when it is opened, and in the full schedule of <a href="legal.html#credits">image credits</a>.</p>
     <p class="rights-note" id="exRights" hidden></p>
   </div>
 </div>
@@ -295,7 +319,7 @@
   <div class="g3-room" id="g3Room">
     <div class="g3-wall" id="g3Wall"></div>
   </div>
-  <div class="g3-info"><p class="eyebrow" id="g3Ex"></p><h3 id="g3Title"></h3><p class="g3-meta" id="g3Meta"></p></div>
+  <div class="g3-info"><p class="eyebrow" id="g3Ex"></p><h3 id="g3Title"></h3><p class="g3-meta" id="g3Meta"></p><p class="credit-line" id="g3Credit"></p></div>
   <div class="g3-foot">
     <div class="g3-dots" id="g3Dots" aria-hidden="true"><i></i><i></i><i></i></div>
     <p class="g3-hint">Swipe or drag along the wall. It never ends.</p>
@@ -315,6 +339,7 @@
     <h3 id="tTitle"></h3>
     <p class="tour-meta" id="tMeta"></p>
     <p class="tour-story" id="tStory"></p>
+    <p class="credit-line tour-credit" id="tCredit"></p>
     <div class="tour-dots" id="tDots" aria-hidden="true"><i></i><i></i><i></i></div>
     <p class="tour-hint" id="tHint">Swipe to move through the pictures</p>
   </div>
@@ -378,7 +403,7 @@
         <div class="fld">
           <span>Portrait <i>optional</i></span>
           <div class="portrait-pick"><div class="portrait" id="hfPortrait"><span class="mono">+</span></div>
-            <label class="btn btn-ghost small">Choose a photo<input type="file" id="hfPortraitFile" accept="image/jpeg,image/png,image/webp" hidden></label></div>
+            <label class="btn btn-ghost small">Choose a photo<input type="file" id="hfPortraitFile" accept="image/jpeg,image/png,image/webp" class="sr-input"></label></div>
         </div>
       </section>
 
@@ -398,7 +423,7 @@
         <div class="dropzone" id="drop">
           <p><strong>Add your artworks</strong></p>
           <p class="muted">JPG, PNG or WebP. Up to <span id="maxWorks">12</span> works. We resize images for the web and keep your originals private.</p>
-          <label class="btn btn-gold small">Choose images<input type="file" id="hfFiles" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+          <label class="btn btn-gold small">Choose images<input type="file" id="hfFiles" accept="image/jpeg,image/png,image/webp" multiple class="sr-input"></label>
         </div>
         <div id="worksList" class="works-list"></div>
       </section>
@@ -414,7 +439,7 @@
           <label class="check"><input type="checkbox" name="promo"><span>Optional: Srjan may feature me and my work in its newsletter and social media.</span></label>
         </fieldset>
         <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-        <div class="upload-progress" id="progress" hidden><span id="progressBar"></span></div>
+        <div class="upload-progress" id="progress" hidden role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressBar"></span></div>
       </section>
 
       <p class="form-error" id="formError" role="alert" hidden></p>
@@ -454,16 +479,15 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/config.js?v=202612170857"></script>
-<script>if(window.SRJAN_CONFIG.supabaseUrl){document.write('<script src="js/vendor/supabase.js"><\/script>')}</script>
-<script src="js/credits.js"></script>
-<script src="js/data.js?v=202612170857"></script>
-<script src="js/data-wings.js?v=202612170857"></script>
-<script src="js/data-more.js?v=202612170857"></script>
-<script src="js/images.js?v=202612170857" onerror="void 0"></script>
-<script src="js/store.js?v=202612170857"></script>
-<script src="js/app.js?v=202612170857"></script>
-<script src="js/host.js?v=202612170857"></script>
+<script defer src="js/config.js?v=202612170916"></script>
+<script defer src="js/credits.js"></script>
+<script defer src="js/data.js?v=202612170916"></script>
+<script defer src="js/data-wings.js?v=202612170916"></script>
+<script defer src="js/data-more.js?v=202612170916"></script>
+<script defer src="js/images.js?v=202612170916" onerror="void 0"></script>
+<script defer src="js/store.js?v=202612170916"></script>
+<script defer src="js/app.js?v=202612170916"></script>
+<script defer src="js/host.js?v=202612170916"></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
 </body>
 </html>

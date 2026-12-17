@@ -1,7 +1,8 @@
 name: Deploy site to GitHub Pages
 
 # Publishes only the website files. The folders _work, supabase and .github are not published.
-# This takes effect after Settings, Pages, Source is set to "GitHub Actions" (see GO-LIVE.md).
+# Settings, Pages, Source must be "GitHub Actions" (see GO-LIVE.md). With branch publishing, _work and supabase would be public.
+# The checks must pass before anything is deployed.
 
 on:
   push:
@@ -24,15 +25,20 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4.1.0
+        with:
+          node-version: 20
+      - name: Check the site (counts, pictures, licences, links)
+        run: node _work/tools/check-site.mjs
       - name: Assemble the site
         run: |
           mkdir _site
           cp -r index.html legal.html admin.html manifest.webmanifest sw.js NOTICE.md css js img fonts _site/
           touch _site/.nojekyll
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v5.0.0
+      - uses: actions/upload-pages-artifact@v3.0.1
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v4.0.5

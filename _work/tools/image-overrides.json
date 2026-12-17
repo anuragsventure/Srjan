@@ -218,5 +218,25 @@
  "a:Frank Lloyd Wright": {
   "skip": true,
   "reason": "Removed with its works"
+ },
+ "p:Nalukettu": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture shows an unnamed Kerala house with no date, so the object cannot be documented"
+ },
+ "p:Jaipur Blue Pottery": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The museum photograph shows an undated piece with no named maker, so the object cannot be documented"
+ },
+ "p:Kalamkari": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture shows a painting recorded as made in 1991 by an unnamed maker, who may be living"
+ },
+ "p:Pashmina": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture is a gallery photograph by an unnamed photographer of a dealer's shawl, so its rights cannot be shown"
+ },
+ "p:Pichwai": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture shows a late eighteenth century Deccan ceremonial cloth, not a work of Nathdwara as the entry stated"
  }
 }

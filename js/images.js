@@ -1220,16 +1220,6 @@ window.IMGS = {
   "lic": "Public domain",
   "licUrl": ""
  },
- "p:Jaipur Blue Pottery": {
-  "s": "img/w/jaipur-blue-pottery",
-  "w": 1600,
-  "h": 2416,
-  "file": "Dr. Bhau Daji Lad Museum JEG1715.JPG",
-  "page": "https://commons.wikimedia.org/wiki/File%3ADr._Bhau_Daji_Lad_Museum_JEG1715.JPG",
-  "by": "PJeganathan",
-  "lic": "CC BY-SA 3.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0"
- },
  "p:Jaisalmer Fort": {
   "s": "img/w/jaisalmer-fort",
   "w": 1600,
@@ -1269,16 +1259,6 @@ window.IMGS = {
   "by": "Raja Ravi Varma",
   "lic": "Public domain",
   "licUrl": ""
- },
- "p:Kalamkari": {
-  "s": "img/w/kalamkari",
-  "w": 1000,
-  "h": 879,
-  "file": "Kalamkari painting of Lord Vishnu on serpent Ananta.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AKalamkari_painting_of_Lord_Vishnu_on_serpent_Ananta.jpg",
-  "by": "The British Museum",
-  "lic": "CC BY-SA 4.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "p:Kalighat Painting": {
   "s": "img/w/kalighat-painting",
@@ -1490,16 +1470,6 @@ window.IMGS = {
   "lic": "Public domain",
   "licUrl": ""
  },
- "p:Nalukettu": {
-  "s": "img/w/nalukettu",
-  "w": 1600,
-  "h": 1200,
-  "file": "KeralaHouse.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AKeralaHouse.jpg",
-  "by": "Higopika",
-  "lic": "CC0",
-  "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
- },
  "p:Napoleon Crossing the Alps": {
   "s": "img/w/napoleon-crossing-the-alps",
   "w": 1600,
@@ -1590,16 +1560,6 @@ window.IMGS = {
   "lic": "Public domain",
   "licUrl": ""
  },
- "p:Pashmina": {
-  "s": "img/w/pashmina",
-  "w": 1000,
-  "h": 600,
-  "file": "Mandala Chandar, Kashmir 1840.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AMandala_Chandar%2C_Kashmir_1840.jpg",
-  "by": "Unknown Kashmiri weaver. Photo by gallery?",
-  "lic": "Public domain",
-  "licUrl": ""
- },
  "p:Patola": {
   "s": "img/w/patola",
   "w": 1600,
@@ -1619,16 +1579,6 @@ window.IMGS = {
   "by": "Ashwin Kumar",
   "lic": "CC BY-SA 2.0",
   "licUrl": "https://creativecommons.org/licenses/by-sa/2.0"
- },
- "p:Pichwai": {
-  "s": "img/w/pichwai",
-  "w": 1600,
-  "h": 1541,
-  "file": "MET DP156677.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AMET_DP156677.jpg",
-  "by": "",
-  "lic": "CC0",
-  "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
  "p:Portland Vase": {
   "s": "img/w/portland-vase",

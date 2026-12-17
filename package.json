@@ -1,0 +1,8 @@
+{
+  "name": "srjan-tools",
+  "private": true,
+  "description": "Tools for building the Srjan gallery images. The website itself needs no build step.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "devDependencies": { "sharp": "0.33.5" }
+}

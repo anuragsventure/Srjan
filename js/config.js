@@ -4,9 +4,8 @@
 window.SRJAN_CONFIG = {
   supabaseUrl: "",
   supabaseKey: "",
-  adminEmail: "",
+  /* Addresses that may open the admin page. The database enforces the real list (see supabase/README.md). */
+  adminEmails: [],
   contactEmail: "",
-  maxWorks: 12,
-  /* Demo mode only: SHA 256 of the admin passcode. Once the database is connected, sign in by email link replaces it. */
-  demoAdminHash: "0c014d6b1854062ec7ae07fbba7104eec21608ba2d93c26b234e98eaadbe6459"
+  maxWorks: 12
 };
