@@ -127,7 +127,7 @@ window.PAINTINGS.push(
     s: "Painters near the Kalighat temple in Kolkata made bold, quick pictures to sell to pilgrims. Their smooth curved outlines and strong colours influenced later modern artists. Some Kalighat pictures also poked fun at city life." },
   { t: "Cheriyal Scroll Painting", a: "cheriyal", y: "traditional art", med: "Painting on cloth scroll", loc: "Telangana, India", mv: "Indian Masters", w: "Cheriyal scroll painting",
     s: "Long vertical scrolls are painted on a bright red ground, in panels that read like a comic strip. Storytellers once unrolled them as they sang the tales, and the craft is passed down in families." },
-  { t: "Mysore Painting", a: "mysorep", y: "18th to 19th century onward", med: "Gesso and gold leaf on cloth or wood", loc: "Karnataka, India", mv: "Indian Masters", w: "Mysore painting",
+  { t: "Mysore Painting", a: "mysorep", y: "19th century (shown example)", med: "Gesso and gold leaf on cloth or wood", loc: "Karnataka, India", mv: "Indian Masters", w: "Mysore painting",
     s: "Delicate lines, soft colour and raised gesso work covered in gold leaf. The tradition was supported by the Wodeyar rulers and is known for calm, graceful gods and goddesses." }
 );
 
@@ -452,11 +452,11 @@ window.PAINTINGS.push(
   { t: "Fallingwater", a: "wright", y: "1935 to 1937", med: "Reinforced concrete and stone", loc: "Pennsylvania, USA", mv: "Buildings of the World", w: "Fallingwater",
     s: "Frank Lloyd Wright built this country house for the Kaufmann family over a waterfall, so that the stream runs beneath the living room. Its terraces of concrete reach out over the rocks, in the same lines as the layers of stone beside the water." },
   /* ---- Design: textiles of India ---- */
-  { t: "Banarasi Sari", a: "banaras", y: "traditional craft", med: "Silk with gold and silver thread", loc: "Varanasi, Uttar Pradesh", mv: "Textiles of India", w: "Banarasi sari",
+  { t: "Banarasi Sari", a: "banaras", y: "early 20th century (shown example)", med: "Silk with gold and silver thread", loc: "Varanasi, Uttar Pradesh", mv: "Textiles of India", w: "Banarasi sari",
     s: "The weavers of Varanasi make silk saris with patterns of flowers, leaves and vines worked in gold and silver thread. A fine sari can take weeks or months to weave, and its designs were enriched by the taste of the Mughal court." },
-  { t: "Paithani Sari", a: "paithan", y: "traditional craft", med: "Silk with gold thread", loc: "Paithan, Maharashtra", mv: "Textiles of India", w: "Paithani",
+  { t: "Paithani Sari", a: "paithan", y: "19th century (shown example)", med: "Silk with gold thread", loc: "Paithan, Maharashtra", mv: "Textiles of India", w: "Paithani",
     s: "Paithani saris are woven in silk with borders and end pieces of gold thread, using a tapestry technique. Peacocks, lotuses and parrots are woven into the cloth, which can take months to finish." },
-  { t: "Patola", a: "patan", y: "traditional craft", med: "Double ikat silk", loc: "Patan, Gujarat", mv: "Textiles of India", w: "Patola sari",
+  { t: "Patola", a: "patan", y: "19th century or earlier (shown example)", med: "Double ikat silk", loc: "Patan, Gujarat", mv: "Textiles of India", w: "Patola sari",
     s: "In a patola both the warp and the weft threads are tied and dyed before weaving, and they must be aligned so exactly that the pattern shows clearly on both sides. A single sari takes many months of work." },
   { t: "Pashmina", a: "changthang", y: "traditional craft", med: "Fine goat wool", loc: "Ladakh and Kashmir", mv: "Textiles of India", w: "Pashmina (material)",
     s: "Pashmina is the soft undercoat of the Changthangi goat, which lives on the high plateau of Ladakh in great cold. The wool is gathered by hand, spun by hand and woven in Kashmir into shawls so fine that a large one can pass through a ring." },
@@ -465,13 +465,13 @@ window.PAINTINGS.push(
   { t: "Kasuti Embroidery", a: "kasuti", y: "traditional craft", med: "Cotton and silk thread", loc: "Karnataka, India", mv: "Textiles of India", w: "Kasuti",
     s: "The embroiderers of northern Karnataka count the threads of the cloth and make tiny stitches, so that the design is the same on both sides. Their patterns of palanquins, lamps, chariots and temple towers are stitched on saris." },
   /* ---- Design: handmade India ---- */
-  { t: "Kundan Jewellery", a: "kundan", y: "traditional craft", med: "Gold and uncut stones", loc: "Rajasthan, India", mv: "Handmade India", w: "Kundan",
+  { t: "Kundan Jewellery", a: "kundan", y: "1800 to 1950 (shown example)", med: "Gold and uncut stones", loc: "Rajasthan, India", mv: "Handmade India", w: "Kundan",
     s: "In kundan work, a stone is set in a thin layer of pure gold foil that is pressed around it, without claws. The method was brought to its height at the Mughal and Rajput courts, and the back of a fine piece is often decorated with enamel." },
   { t: "Aranmula Mirror", a: "aranmula", y: "traditional craft", med: "Cast metal alloy", loc: "Aranmula, Kerala", mv: "Handmade India", w: "Aranmula kannadi",
     s: "This mirror is made from a metal alloy, not glass. The maker casts it, grinds it and polishes it by hand until the surface gives a clear reflection, and it has no glass in front of it. The craft is kept by a small number of families in Aranmula." },
   { t: "Rogan Painting", a: "rogan", y: "traditional craft", med: "Castor oil paste and pigment on cloth", loc: "Nirona, Kutch", mv: "Handmade India", w: "Rogan painting",
     s: "The artist boils castor oil into a thick paste, mixes it with colour and draws it into fine lines with a metal rod, without touching the cloth. The cloth is then folded so that the pattern prints in mirror image. The craft is now kept by a very few families in Kutch." },
-  { t: "Kolhapuri Chappal", a: "kolhap", y: "traditional craft", med: "Vegetable tanned leather", loc: "Kolhapur, Maharashtra", mv: "Handmade India", w: "Kolhapuri chappal",
+  { t: "Kolhapuri Chappal", a: "kolhap", y: "late 20th century (shown example)", med: "Vegetable tanned leather", loc: "Kolhapur, Maharashtra", mv: "Handmade India", w: "Kolhapuri chappal",
     s: "The sandal is cut and stitched by hand from leather tanned with natural materials, and the straps are braided. The craft has been practised in and around Kolhapur for centuries, and it has protection as a Geographical Indication." },
   /* ---- Design: craft treasures of the world ---- */
   { t: "Ardabil Carpet", a: "ardabil", y: "1539 to 1540", med: "Wool on silk", loc: "Victoria and Albert Museum, London", mv: "Craft Treasures", w: "Ardabil Carpet",
@@ -480,7 +480,7 @@ window.PAINTINGS.push(
     s: "A Roman vase of dark blue glass overlaid with white, which the maker carved like a cameo into figures. It was smashed by a visitor in 1845 and carefully mended. Josiah Wedgwood copied it in his pottery from 1790." },
   { t: "Bayeux Tapestry", a: "bayeuxs", y: "about 1070s", med: "Wool embroidery on linen", loc: "Bayeux, France", mv: "Craft Treasures", w: "Bayeux Tapestry",
     s: "A strip of linen about seventy metres long is embroidered with wool to tell the story of the Norman conquest of England in 1066. It is thought to have been made in England and was probably ordered by Bishop Odo, the half brother of William the Conqueror." },
-  { t: "Meissen Porcelain", a: "meissen", y: "from 1710", med: "Hard paste porcelain", loc: "Meissen, Germany", mv: "Craft Treasures", w: "Meissen porcelain",
+  { t: "Meissen Porcelain", a: "meissen", y: "about 1735 to 1744 (shown examples)", med: "Hard paste porcelain", loc: "Meissen, Germany", mv: "Craft Treasures", w: "Meissen porcelain",
     s: "In 1708 the experiments of Ehrenfried Walther von Tschirnhaus and then Johann Friedrich Böttger produced the first hard paste porcelain in Europe, and in 1710 Augustus the Strong began its production at Meissen. Its figures, vases and tableware, marked with crossed swords, set the fashion for porcelain across Europe." },
   { t: "Kimono", a: "kimonomakers", y: "traditional craft", med: "Silk", loc: "Japan", mv: "Craft Treasures", w: "Kimono",
     s: "The kimono is a robe cut from straight pieces of cloth and wrapped across the body and tied with a sash called an obi. The patterns of its silk, woven, dyed or embroidered, tell the season, the occasion and the age of the person who wears it." },
