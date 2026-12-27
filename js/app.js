@@ -156,7 +156,6 @@
     const saved = !p.custom && favs.has(p.t);
     c.innerHTML = `<div class="frame ${frameFor(p)}"><div class="mat"><div class="art"><img alt="" decoding="async" draggable="false"></div></div></div>
       ${p.custom && p.introOk ? '<span class="tag">Open to introductions</span>' : ''}
-      ${p.custom ? '' : `<button type="button" class="save ${saved ? 'on' : ''}" aria-pressed="${saved}" aria-label="Save ${esc(p.t)}">${saved ? 'Saved' : 'Save'}</button>`}
       <button type="button" class="plaque" aria-label="${esc('Open ' + p.t + ' by ' + p.artist.n)}"><strong>${esc(p.t)}</strong><span>${esc(p.artist.n)}</span><small>${esc(p.y)}</small></button>`;
     const art = $('.art', c), img = $('img', c);
     img.alt = p.t + ' by ' + p.artist.n;
