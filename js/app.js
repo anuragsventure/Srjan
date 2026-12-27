@@ -39,7 +39,7 @@
   const WALKLIST = (window.WALK || []).map(t => PAINTINGS.find(p => p.t === t)).filter(Boolean);
   const FEAT = {
     Art: ['Featured Artists', 'Artists of today', 'Contemporary paintings by living artists, reviewed by our curators.'],
-    Spaces: ['Living Spaces', 'Modern featured homes', 'Modern homes and interiors by living designers, featured only with permission and reviewed by our curators.'],
+    Spaces: ['Living Spaces', 'Modern featured homes', 'Modern homes and interiors by living designers.'],
     Design: ['Featured Designers', 'Makers of today', 'Furniture, objects and textiles by living designers and makers.']
   };
 
@@ -310,8 +310,8 @@
     const frag = document.createDocumentFragment(); list.forEach((p, i) => frag.appendChild(makeCard(p, i, { list }))); grid.appendChild(frag);
     $('#rmEmpty').hidden = list.length > 0;
     const openCall = !!(R.spec.featured && !base.length), noSaved = !!(R.spec.saved && !base.length);
-    $('#rmEmptyText').textContent = openCall ? R.spec.space === 'living' ? 'This room is waiting for its first featured home. Modern spaces will appear here only with designer, photographer or owner permission.' : `No featured work yet. This room is for living creators in the ${R.spec.wing || 'Art'} wing. Apply to be the first to appear here.` : noSaved ? 'You have not saved any works yet. Use Save on any work.' : 'No works match your search.';
-    $('#rmReset').hidden = openCall || noSaved; $('#rmApply').hidden = !openCall; $('#room .toolbar').hidden = openCall;
+    $('#rmEmptyText').textContent = openCall ? R.spec.space === 'living' ? 'The first featured home is coming soon.' : `No featured work yet. This room is for living creators in the ${R.spec.wing || 'Art'} wing. Apply to be the first to appear here.` : noSaved ? 'You have not saved any works yet. Use Save on any work.' : 'No works match your search.';
+    $('#rmReset').hidden = openCall || noSaved; $('#rmApply').hidden = !openCall; $('#room .toolbar').hidden = openCall; const cr = $('#room .cr-note'); if (cr) cr.hidden = openCall;
     $('#rmCount').textContent = list.length ? `${list.length} ${list.length === 1 ? 'work' : 'works'}` : '';
     $('#rmTour').hidden = list.length < 2;
     $('#favCount').textContent = favs.size;
