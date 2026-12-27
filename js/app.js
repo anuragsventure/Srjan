@@ -452,7 +452,7 @@
       });
       b.addEventListener('click', () => openExhibition(ex)); g.appendChild(b); reveal(b, (i % 3) * 70);
     });
-    if (exFilter === 'artist' && !list.length) g.appendChild(el('p', 'ex-empty', exLoadFail ? 'Exhibitions hosted by creators could not be loaded. Please check your connection and try again later.' : 'Exhibitions hosted by creators will appear here.'));
+    if (exFilter === 'artist' && !list.length) g.appendChild(el('p', 'ex-empty', exLoadFail ? 'Exhibitions hosted by creators could not be loaded. Please check your connection and try again later.' : 'This room is waiting for its first artist.<br><em>Artist exhibitions will open here soon.</em>'));
   }
   $('#exTabs').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; exFilter = b.dataset.k;
