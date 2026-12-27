@@ -188,6 +188,7 @@
     const info = WING_PAGE[wing];
     $('#wpTitle').textContent = info.title; $('#wpLede').textContent = info.lede;
     $('#allWorksBtn').textContent = `Browse all ${info.title} works`;
+    $('#allWorksBtn').hidden = wing === 'Spaces';
     buildRooms();
   }
   function buildRooms() {
@@ -206,6 +207,7 @@
         lazy(b, async () => { for (const p of d.list.slice(0, 4)) { const rec = await resolvePainting(p); if (rec) { $('.room-bg', b).style.backgroundImage = `url("${sized(rec.t0, 700)}")`; break; } } });
       });
     }
+    if (wing === 'Spaces') return;
     const order = ROOMS.filter(r => !r.hidden && (r.wing || 'Art') === wing).filter(r => byRoom(r.id).length > 0).sort((a, b) => { const k = r => r.id === 'Indian Masters' ? 0 : /^Bharat/.test(r.id) ? 1 : 2; return k(a) - k(b); });
     order.forEach((r, i) => {
       const list = byRoom(r.id), b = el('button', 'room' + (r.id === 'Indian Masters' ? ' feature' : ''));
