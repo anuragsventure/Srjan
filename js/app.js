@@ -38,7 +38,7 @@
   (window.LINKS || []).forEach(([x, y, why]) => { (LINKMAP[x] = LINKMAP[x] || []).push({ t: y, why }); (LINKMAP[y] = LINKMAP[y] || []).push({ t: x, why }); });
   const WALKLIST = (window.WALK || []).map(t => PAINTINGS.find(p => p.t === t)).filter(Boolean);
   const FEAT = {
-    Art: ['Featured Artists', 'Artists of today', 'Contemporary paintings reviewed by our curators and hung beside the masters.'],
+    Art: ['Featured Artists', 'Artists of today', 'Contemporary paintings by living artists, reviewed by our curators.'],
     Spaces: ['Living Spaces', 'Modern featured homes', 'Modern homes and interiors by living designers, featured only with permission and reviewed by our curators.'],
     Design: ['Featured Designers', 'Makers of today', 'Furniture, objects and textiles by living designers and makers.']
   };
@@ -248,6 +248,14 @@
       fillExtra('rf1', 'Room', R.base.map(roomOf), 'All rooms');
       fillExtra('rf2', 'City', R.base.map(cityOf), 'All cities');
       fillExtra('rf3', 'Style', R.base.map(styleOf), 'All styles');
+    } else if (R.wing === 'Art') {
+      fillExtra('rf1', 'Period', R.base.map(eraOf), 'All periods');
+      fillExtra('rf2', 'Region', R.base.map(regionOf), 'All regions');
+      fillExtra('rf3', 'Medium', R.base.map(x => x.med), 'All mediums');
+    } else if (R.wing === 'Design') {
+      fillExtra('rf1', 'Category', R.base.map(x => x.mv), 'All categories');
+      fillExtra('rf2', 'Material', R.base.map(x => x.med), 'All materials');
+      fillExtra('rf3', 'Region', R.base.map(regionOf), 'All regions');
     }
   }
   function fillArtistSelect(base) {
@@ -256,11 +264,11 @@
     sel.innerHTML = '<option value="">All creators</option>' + keys.map(k => `<option value="${esc(k)}">${esc(names[k])}</option>`).join('');
   }
   function openRoom(spec) {
-    R.spec = spec; R.q = ''; R.artist = ''; R.sort = 'curated'; R.f1 = R.f2 = R.f3 = '';
+    R.spec = spec; R.q = ''; R.artist = ''; R.sort = 'curated'; R.f1 = R.f2 = R.f3 = ''; R.wing = spec.wing || (spec.space ? 'Spaces' : '');
     $('#rq').value = ''; $('#rsort').value = 'curated';
     const note = $('#rmNote'); note.hidden = true;
     if (spec.id) {
-      const r = ROOMS.find(x => x.id === spec.id); R.base = byRoom(r.id);
+      const r = ROOMS.find(x => x.id === spec.id); R.base = byRoom(r.id); R.wing = r.wing || 'Art';
       $('#rmEyebrow').textContent = (r.wing || 'Art') + ' room'; $('#rmTitle').textContent = r.name; $('#rmYears').textContent = r.years; $('#rmBlurb').textContent = r.blurb;
       if (r.note) { note.innerHTML = r.note.split('\n\n').map(t => `<p>${esc(t)}</p>`).join(''); note.hidden = false; }
     } else if (spec.space === 'architecture') {
@@ -275,7 +283,7 @@
       $('#rmEyebrow').textContent = 'My collection'; $('#rmTitle').textContent = 'Saved works'; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = 'Paintings you have saved on this device.';
     } else {
       R.base = spec.wing ? PAINTINGS.filter(p => wingOf(p) === spec.wing) : PAINTINGS.slice();
-      $('#rmEyebrow').textContent = spec.search ? 'Search' : 'The permanent collection'; $('#rmTitle').textContent = spec.wing ? `All ${spec.wing} works` : 'All works'; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = spec.wing ? `Every work in the ${spec.wing} wing, ${R.base.length} in all.` : `Every work in the collection, ${PAINTINGS.length} in all.`;
+      $('#rmEyebrow').textContent = spec.search ? 'Search' : 'Srjan'; $('#rmTitle').textContent = spec.wing ? `All ${spec.wing} works` : 'All works'; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = spec.wing ? `Every ${spec.wing} work on Srjan, ${R.base.length} in all.` : `Every work on Srjan, ${PAINTINGS.length} in all.`;
     }
     $('#rmYears').hidden = !$('#rmYears').textContent;
     fillArtistSelect(R.spec.saved ? PAINTINGS : R.base); setupSpaceFilters();
@@ -289,7 +297,11 @@
       ? (!R.f1 || regionOf(p) === R.f1) && (!R.f2 || typeOf(p) === R.f2) && (!R.f3 || eraOf(p) === R.f3)
       : R.spec.space === 'living'
         ? (!R.f1 || roomOf(p) === R.f1) && (!R.f2 || cityOf(p) === R.f2) && (!R.f3 || styleOf(p) === R.f3)
-        : true;
+        : R.wing === 'Art'
+          ? (!R.f1 || eraOf(p) === R.f1) && (!R.f2 || regionOf(p) === R.f2) && (!R.f3 || p.med === R.f3)
+          : R.wing === 'Design'
+            ? (!R.f1 || p.mv === R.f1) && (!R.f2 || p.med === R.f2) && (!R.f3 || regionOf(p) === R.f3)
+            : true;
     const list = base.filter(p => (!R.artist || akey(p) === R.artist) && extraOk(p) && (!q || q.split(/\s+/).every(w => norm([p.hay, p.loc, p.med, regionOf(p), typeOf(p)].join(' ')).includes(w))));
     const s = R.sort;
     if (s === 'old') list.sort((a, b) => a.yr - b.yr); else if (s === 'new') list.sort((a, b) => b.yr - a.yr);
