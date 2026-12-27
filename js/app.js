@@ -181,7 +181,7 @@
   let SHOW = [], wing = 'Art';
   const WING_PAGE = {
     Art: { route: 'art', title: 'Art', lede: 'Rooms of paintings, drawings and folk art, arranged by period and tradition. Step into a room to see its works and read their stories.' },
-    Spaces: { route: 'spaces', title: 'Spaces', lede: 'Living Spaces first: modern featured homes. Architecture behind it: historic and famous buildings from India and the world.' },
+    Spaces: { route: 'spaces', title: 'Spaces', lede: 'Architecture from India and the world, and Living Spaces for modern featured homes.' },
     Design: { route: 'design', title: 'Design', lede: 'Rooms of furniture, objects and craft, arranged by period and tradition. Step into a room to see its works and read their stories.' }
   };
   function renderWingPage() {
@@ -197,12 +197,12 @@
       const living = SHOW.filter(p => p.wing === 'Spaces');
       const arch = PAINTINGS.filter(p => wingOf(p) === 'Spaces');
       const doors = [
-        { title: 'Living Spaces', yrs: 'Modern featured homes', blurb: 'Modern homes and interiors by living designers, featured only with permission.', count: living.length ? living.length + (living.length === 1 ? ' space' : ' spaces') : 'Waiting for its first featured home', spec: { featured: true, wing: 'Spaces', space: 'living' }, list: living },
-        { title: 'Architecture', yrs: 'India and the world', blurb: 'Historic and famous buildings: palaces, temples, havelis, forts, houses and landmarks.', count: arch.length + ' buildings', spec: { space: 'architecture' }, list: arch }
+        { title: 'Architecture', yrs: 'India and the world', blurb: 'Historic and famous buildings: palaces, temples, havelis, forts, houses and landmarks.', count: arch.length + ' buildings', spec: { space: 'architecture' }, list: arch },
+        { title: 'Living Spaces', yrs: 'Modern featured homes', blurb: 'Modern homes and interiors by living designers, featured only with permission.', count: living.length ? living.length + (living.length === 1 ? ' space' : ' spaces') : 'Waiting for its first featured home', spec: { featured: true, wing: 'Spaces', space: 'living' }, list: living }
       ];
       doors.forEach((d, i) => {
         const b = el('button', 'room feature');
-        b.innerHTML = `<div class="room-bg"></div><span class="flag">${i === 0 ? 'Featured first' : 'Foundation'}</span><span class="yrs">${esc(d.yrs)}</span><h3>${esc(d.title)}</h3><p>${esc(d.blurb)}</p><span class="count">${esc(d.count)}</span>`;
+        b.innerHTML = `<div class="room-bg"></div><span class="yrs">${esc(d.yrs)}</span><h3>${esc(d.title)}</h3><p>${esc(d.blurb)}</p><span class="count">${esc(d.count)}</span>`;
         b.addEventListener('click', () => openRoom(d.spec)); g.appendChild(b); reveal(b, i * 70);
         lazy(b, async () => { for (const p of d.list.slice(0, 4)) { const rec = await resolvePainting(p); if (rec) { $('.room-bg', b).style.backgroundImage = `url("${sized(rec.t0, 700)}")`; break; } } });
       });
