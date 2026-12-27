@@ -2,7 +2,8 @@
    The author field of an image record is copied from Wikimedia Commons. It is tidied here, and a few known problems are corrected by hand. */
 (function () {
   var FIX = {
-    'p:Meissen Porcelain': 'Baltimore Museum of Art (photograph); Johann Joachim K\u00e4ndler (modeller)',
+    'p:Meissen Porcelain': 'Sean Pathasema (photograph), Birmingham Museum of Art; Johann Joachim K\u00e4ndler (modeller)',
+    'p:Mysore Painting': 'Durgada Krishnappa; source: National Gallery of Modern Art, New Delhi',
     'p:The Third of May 1808': 'Francisco de Goya (painting); image of the Prado painting from Wikimedia Commons',
     'p:Baburnama': 'Illustrated manuscript of the Baburnama; image from Wikimedia Commons',
     'p:Brihadisvara Temple': 'Rainer Halama, edited by UnpetitproleX',
