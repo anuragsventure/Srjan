@@ -39,7 +39,7 @@
   const WALKLIST = (window.WALK || []).map(t => PAINTINGS.find(p => p.t === t)).filter(Boolean);
   const FEAT = {
     Art: ['Featured Artists', 'Artists of today', 'Contemporary paintings reviewed by our curators and hung beside the masters.'],
-    Spaces: ['Featured Spaces', 'Studios of today', 'Interiors and architecture by living designers, reviewed by our curators.'],
+    Spaces: ['Living Spaces', 'Modern featured homes', 'Modern homes and interiors by living designers, featured only with permission and reviewed by our curators.'],
     Design: ['Featured Designers', 'Makers of today', 'Furniture, objects and textiles by living designers and makers.']
   };
 
@@ -181,7 +181,7 @@
   let SHOW = [], wing = 'Art';
   const WING_PAGE = {
     Art: { route: 'art', title: 'Art', lede: 'Rooms of paintings, drawings and folk art, arranged by period and tradition. Step into a room to see its works and read their stories.' },
-    Spaces: { route: 'spaces', title: 'Spaces', lede: 'Rooms of interiors, homes and landmarks, arranged by period and tradition. Step into a room to see its works and read their stories.' },
+    Spaces: { route: 'spaces', title: 'Spaces', lede: 'Living Spaces first: modern featured homes. Architecture behind it: historic and famous buildings from India and the world.' },
     Design: { route: 'design', title: 'Design', lede: 'Rooms of furniture, objects and craft, arranged by period and tradition. Step into a room to see its works and read their stories.' }
   };
   function renderWingPage() {
@@ -192,6 +192,20 @@
   }
   function buildRooms() {
     const g = $('#roomsGrid'); g.innerHTML = '';
+    if (wing === 'Spaces') {
+      const living = SHOW.filter(p => p.wing === 'Spaces');
+      const arch = PAINTINGS.filter(p => wingOf(p) === 'Spaces');
+      const doors = [
+        { title: 'Living Spaces', yrs: 'Modern featured homes', blurb: 'Modern homes and interiors by living designers, featured only with permission.', count: living.length ? living.length + (living.length === 1 ? ' space' : ' spaces') : 'Waiting for its first featured home', spec: { featured: true, wing: 'Spaces', space: 'living' }, list: living },
+        { title: 'Architecture', yrs: 'India and the world', blurb: 'Historic and famous buildings: palaces, temples, havelis, forts, houses and landmarks.', count: arch.length + ' buildings', spec: { space: 'architecture' }, list: arch }
+      ];
+      doors.forEach((d, i) => {
+        const b = el('button', 'room feature');
+        b.innerHTML = `<div class="room-bg"></div><span class="flag">${i === 0 ? 'Featured first' : 'Foundation'}</span><span class="yrs">${esc(d.yrs)}</span><h3>${esc(d.title)}</h3><p>${esc(d.blurb)}</p><span class="count">${esc(d.count)}</span>`;
+        b.addEventListener('click', () => openRoom(d.spec)); g.appendChild(b); reveal(b, i * 70);
+        lazy(b, async () => { for (const p of d.list.slice(0, 4)) { const rec = await resolvePainting(p); if (rec) { $('.room-bg', b).style.backgroundImage = `url("${sized(rec.t0, 700)}")`; break; } } });
+      });
+    }
     const order = ROOMS.filter(r => !r.hidden && (r.wing || 'Art') === wing).filter(r => byRoom(r.id).length > 0).sort((a, b) => { const k = r => r.id === 'Indian Masters' ? 0 : /^Bharat/.test(r.id) ? 1 : 2; return k(a) - k(b); });
     order.forEach((r, i) => {
       const list = byRoom(r.id), b = el('button', 'room' + (r.id === 'Indian Masters' ? ' feature' : ''));
@@ -201,27 +215,56 @@
       lazy(b, async () => { for (const p of list.slice(0, 4)) { const rec = await resolvePainting(p); if (rec) { $('.room-bg', b).style.backgroundImage = `url("${sized(rec.t0, 700)}")`; break; } } });
     });
     const mine = SHOW.filter(p => p.wing === wing);
-    {
+    if (wing !== 'Spaces') {
       const f = FEAT[wing], b = el('button', 'room' + (mine.length ? '' : ' opencall'));
       b.innerHTML = `<div class="room-bg"></div>${mine.length ? '' : '<span class="flag">Open call</span>'}<span class="yrs">${esc(f[1])}</span><h3>${esc(f[0])}</h3><p>${esc(f[2])}</p><span class="count">${mine.length ? mine.length + (mine.length === 1 ? ' work' : ' works') : 'Be the first to appear'}</span>`;
       b.addEventListener('click', () => openRoom({ featured: true, wing })); g.appendChild(b); reveal(b, 0);
       const t = mine.length && (mine[0].thumb || mine[0].img); if (t) $('.room-bg', b).style.backgroundImage = `url("${t}")`;
     }
   }
-  const R = { spec: null, base: [], q: '', artist: '', sort: 'curated' };
+  const R = { spec: null, base: [], q: '', artist: '', sort: 'curated', f1: '', f2: '', f3: '' };
+  const regionOf = p => { const s = norm([p.loc, p.t, p.artist && p.artist.from].join(' ')); if (/india|delhi|jaipur|rajasthan|kerala|tamil|gujarat|maharashtra|uttar|madhya|odisha|karnataka|telangana|west bengal|punjab|haryana|assam|goa|kashmir|ladakh|bihar|jharkhand|chhattisgarh|uttarakhand|himachal|andhra|mumbai|kolkata|chennai|hyderabad|ahmedabad|varanasi|lucknow|agra|mysore|udaipur|jodhpur|jaisalmer|bikaner|amer|chettinad|hampi|khajuraho|konark|puri|madurai|thanjavur|sanchi|ellora|ajanta|fatehpur|golconda|bijapur|mandu|orchha|gwalior|kutch|paithan|patan|kolhapur/.test(s)) return 'India'; if (/france|paris|spain|italy|rome|germany|england|london|britain|netherlands|dutch|austria|vienna|portugal|greece|turkey|istanbul|czech|poland|hungary|belgium|switzerland|denmark|sweden|norway|finland|ireland|scotland|wales|europe/.test(s)) return 'Europe'; if (/america|united states|usa|new york|chicago|california|mexico|peru|brazil|canada|argentina|chile/.test(s)) return 'Americas'; if (/china|japan|korea|thailand|cambodia|indonesia|java|bali|vietnam|myanmar|nepal|bhutan|sri lanka|iran|persia|iraq|egypt|morocco|uzbekistan|samarkand|asia/.test(s)) return 'Asia and beyond'; return 'World'; };
+  const typeOf = p => { const s = norm([p.t, p.mv, p.med].join(' ')); if (/temple|stupa|mosque|church|cathedral|monastery|shrine/.test(s)) return 'Temples and sacred places'; if (/fort|palace|mahal|haveli|mansion|castle/.test(s)) return 'Palaces, forts and havelis'; if (/stepwell|observator|bridge|station|tomb|mausoleum/.test(s)) return 'Stepwells, tombs and landmarks'; if (/house|home|bungalow|villa|interior|room|hall|courtyard/.test(s)) return 'Homes and interiors'; return 'Great buildings'; };
+  const eraOf = p => p.yr < 1500 ? 'Before 1500' : p.yr < 1800 ? '1500 to 1799' : p.yr < 1900 ? '1800 to 1899' : '1900 onward';
+  const roomOf = p => { const s = norm([p.t, p.med, p.s].join(' ')); if (/living|drawing|lounge/.test(s)) return 'Living room'; if (/bedroom/.test(s)) return 'Bedroom'; if (/kitchen|dining/.test(s)) return 'Kitchen and dining'; if (/courtyard|terrace|balcony|garden/.test(s)) return 'Courtyard and outdoors'; return 'Whole home'; };
+  const cityOf = p => (p.loc || '').split(',')[0].trim() || 'Not stated';
+  const styleOf = p => p.med || p.mv || 'Featured';
+  function fillExtra(id, label, values, allLabel) {
+    const wrap = $('#' + id + 'wrap'), sel = $('#' + id);
+    const uniq = [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    wrap.hidden = !uniq.length; $('#' + id + 'label').textContent = label;
+    sel.innerHTML = `<option value="">${esc(allLabel)}</option>` + uniq.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+  }
+  function setupSpaceFilters() {
+    ['rf1','rf2','rf3'].forEach(id => { $('#' + id + 'wrap').hidden = true; $('#' + id).value = ''; });
+    R.f1 = R.f2 = R.f3 = '';
+    if (R.spec.space === 'architecture') {
+      fillExtra('rf1', 'Region', R.base.map(regionOf), 'All regions');
+      fillExtra('rf2', 'Building type', R.base.map(typeOf), 'All building types');
+      fillExtra('rf3', 'Era', R.base.map(eraOf), 'All eras');
+    } else if (R.spec.space === 'living') {
+      fillExtra('rf1', 'Room', R.base.map(roomOf), 'All rooms');
+      fillExtra('rf2', 'City', R.base.map(cityOf), 'All cities');
+      fillExtra('rf3', 'Style', R.base.map(styleOf), 'All styles');
+    }
+  }
   function fillArtistSelect(base) {
     const sel = $('#rartist'), names = {}; base.forEach(p => { names[akey(p)] = p.artist.n; });
     const keys = Object.keys(names).sort((x, y) => names[x].localeCompare(names[y]));
     sel.innerHTML = '<option value="">All creators</option>' + keys.map(k => `<option value="${esc(k)}">${esc(names[k])}</option>`).join('');
   }
   function openRoom(spec) {
-    R.spec = spec; R.q = ''; R.artist = ''; R.sort = 'curated';
+    R.spec = spec; R.q = ''; R.artist = ''; R.sort = 'curated'; R.f1 = R.f2 = R.f3 = '';
     $('#rq').value = ''; $('#rsort').value = 'curated';
     const note = $('#rmNote'); note.hidden = true;
     if (spec.id) {
       const r = ROOMS.find(x => x.id === spec.id); R.base = byRoom(r.id);
       $('#rmEyebrow').textContent = (r.wing || 'Art') + ' room'; $('#rmTitle').textContent = r.name; $('#rmYears').textContent = r.years; $('#rmBlurb').textContent = r.blurb;
       if (r.note) { note.innerHTML = r.note.split('\n\n').map(t => `<p>${esc(t)}</p>`).join(''); note.hidden = false; }
+    } else if (spec.space === 'architecture') {
+      const rank = { 'Buildings of the World': 0, 'Indian Heritage': 1, 'Homes of India': 2, 'Temples of India': 3, 'Forts and Tombs': 4, 'Stepwells and Observatories': 5, 'Historic Interiors': 6 };
+      R.base = PAINTINGS.filter(p => wingOf(p) === 'Spaces').slice().sort((a, b) => (rank[a.mv] ?? 9) - (rank[b.mv] ?? 9) || a.id - b.id);
+      $('#rmEyebrow').textContent = 'Spaces'; $('#rmTitle').textContent = 'Architecture'; $('#rmYears').textContent = 'India and the world'; $('#rmBlurb').textContent = 'Historic and famous buildings from India, Europe, the Americas, Asia and beyond. Filter by region, building type or era.';
     } else if (spec.featured) {
       const f = FEAT[spec.wing || 'Art']; R.base = SHOW.filter(p => p.wing === (spec.wing || 'Art'));
       $('#rmEyebrow').textContent = f[1]; $('#rmTitle').textContent = f[0]; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = f[2];
@@ -233,14 +276,19 @@
       $('#rmEyebrow').textContent = spec.search ? 'Search' : 'The permanent collection'; $('#rmTitle').textContent = spec.wing ? `All ${spec.wing} works` : 'All works'; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = spec.wing ? `Every work in the ${spec.wing} wing, ${R.base.length} in all.` : `Every work in the collection, ${PAINTINGS.length} in all.`;
     }
     $('#rmYears').hidden = !$('#rmYears').textContent;
-    fillArtistSelect(R.spec.saved ? PAINTINGS : R.base);
+    fillArtistSelect(R.spec.saved ? PAINTINGS : R.base); setupSpaceFilters();
     applyRoom();
     if ($('#room').hidden) openOv($('#room')); else $('#room').scrollTop = 0;
     if (spec.search) setTimeout(() => $('#rq').focus(), 350);
   }
   function applyRoom() {
     const base = R.spec.saved ? PAINTINGS.filter(p => favs.has(p.t)) : R.base, q = norm(R.q.trim());
-    const list = base.filter(p => (!R.artist || akey(p) === R.artist) && (!q || q.split(/\s+/).every(w => p.hay.includes(w))));
+    const extraOk = p => R.spec.space === 'architecture'
+      ? (!R.f1 || regionOf(p) === R.f1) && (!R.f2 || typeOf(p) === R.f2) && (!R.f3 || eraOf(p) === R.f3)
+      : R.spec.space === 'living'
+        ? (!R.f1 || roomOf(p) === R.f1) && (!R.f2 || cityOf(p) === R.f2) && (!R.f3 || styleOf(p) === R.f3)
+        : true;
+    const list = base.filter(p => (!R.artist || akey(p) === R.artist) && extraOk(p) && (!q || q.split(/\s+/).every(w => norm([p.hay, p.loc, p.med, regionOf(p), typeOf(p)].join(' ')).includes(w))));
     const s = R.sort;
     if (s === 'old') list.sort((a, b) => a.yr - b.yr); else if (s === 'new') list.sort((a, b) => b.yr - a.yr);
     else if (s === 'artist') list.sort((a, b) => a.artist.n.localeCompare(b.artist.n) || a.yr - b.yr); else if (s === 'title') list.sort((a, b) => a.t.localeCompare(b.t));
@@ -249,7 +297,7 @@
     const frag = document.createDocumentFragment(); list.forEach((p, i) => frag.appendChild(makeCard(p, i, { list }))); grid.appendChild(frag);
     $('#rmEmpty').hidden = list.length > 0;
     const openCall = !!(R.spec.featured && !base.length), noSaved = !!(R.spec.saved && !base.length);
-    $('#rmEmptyText').textContent = openCall ? `No featured work yet. This room is for living creators in the ${R.spec.wing || 'Art'} wing. Apply to be the first to appear here.` : noSaved ? 'You have not saved any works yet. Use Save on any work.' : 'No works match your search.';
+    $('#rmEmptyText').textContent = openCall ? R.spec.space === 'living' ? 'This room is waiting for its first featured home. Modern spaces will appear here only with designer, photographer or owner permission.' : `No featured work yet. This room is for living creators in the ${R.spec.wing || 'Art'} wing. Apply to be the first to appear here.` : noSaved ? 'You have not saved any works yet. Use Save on any work.' : 'No works match your search.';
     $('#rmReset').hidden = openCall || noSaved; $('#rmApply').hidden = !openCall; $('#room .toolbar').hidden = openCall;
     $('#rmCount').textContent = list.length ? `${list.length} ${list.length === 1 ? 'work' : 'works'}` : '';
     $('#rmTour').hidden = list.length < 2;
@@ -259,8 +307,11 @@
   let rqt;
   $('#rartist').onchange = e => { R.artist = e.target.value; applyRoom(); };
   $('#rsort').onchange = e => { R.sort = e.target.value; applyRoom(); };
+  $('#rf1').onchange = e => { R.f1 = e.target.value; applyRoom(); };
+  $('#rf2').onchange = e => { R.f2 = e.target.value; applyRoom(); };
+  $('#rf3').onchange = e => { R.f3 = e.target.value; applyRoom(); };
   $('#rmApply').onclick = () => openHub();
-  $('#rmReset').onclick = () => { R.q = R.artist = ''; $('#rq').value = ''; $('#rartist').value = ''; applyRoom(); };
+  $('#rmReset').onclick = () => { R.q = R.artist = R.f1 = R.f2 = R.f3 = ''; $('#rq').value = ''; $('#rartist').value = ''; ['rf1','rf2','rf3'].forEach(id => $('#' + id).value = ''); applyRoom(); };
   $('#rmTour').onclick = () => startGallery({ title: $('#rmTitle').textContent, works: view });
 
   /* ───────── masters ───────── */
