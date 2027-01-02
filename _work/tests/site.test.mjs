@@ -94,6 +94,17 @@ test('the site', together, async t => { await Promise.all([
     await p.click('#searchBtn'); assert.equal(await p.locator('#rartist option').count() - 1, await p.locator('#artistsGrid > button').count());
     const d = await s.open('index.html?demo=1'); await wing(d, 'design'); assert.equal(await d.locator('.room.opencall').count(), 1, 'the open call returns once creators can apply');
   }),
+  t.test('every work of the day has a frame of its own shape, on a phone and on a desktop', async () => {
+    await Promise.all([[390, 844], [1280, 900]].map(async ([width, height]) => {
+      const p = await s.open('index.html', { viewport: { width, height } }), seen = new Set();
+      for (let d = 0; d < 19; d++) {
+        await p.clock.setFixedTime(new Date(Date.UTC(2027, 0, 2 + d, 12))); await p.reload(); await p.waitForFunction(() => { const i = document.querySelector('#featuredImg img'); const a = document.querySelector('#featuredImg').getBoundingClientRect(); return i && i.naturalWidth && Math.abs(a.width / a.height / (i.naturalWidth / i.naturalHeight) - 1) < .01; });
+        const r = await p.evaluate(() => { const i = document.querySelector('#featuredImg img'), a = document.querySelector('#featuredImg').getBoundingClientRect(), f = document.querySelector('#featuredFrame').getBoundingClientRect(), c = document.querySelector('.hero-feature figcaption').getBoundingClientRect(), row = document.querySelector('#reelB').getBoundingClientRect(); return { t: i.alt, off: Math.abs(a.width / a.height / (i.naturalWidth / i.naturalHeight) - 1), sides: f.width - a.width - (f.height - a.height), w: f.width, h: f.height, over: f.right > innerWidth || f.left < 0, words: c.top - row.bottom, y: scrollY, wide: document.documentElement.scrollWidth > innerWidth }; });
+        seen.add(r.t); assert.ok(r.off < .01 && Math.abs(r.sides) < 1 && !r.over && !r.wide && r.y === 0 && r.w > 120 && r.h < height * .7, JSON.stringify(r)); if (width < 640) assert.ok(r.words > -1, JSON.stringify(r));
+      }
+      assert.ok(seen.size > 10, [...seen].join());
+    }));
+  }),
   t.test('the Legal page lists a credit for every picture', async () => {
     const p = await s.open('legal.html'); await p.locator('.credit-table').first().waitFor({ state: 'attached' });
     const [rows, pictures, empty] = await p.evaluate(() => [document.querySelectorAll('.credit-table tbody tr').length, Object.keys(window.IMGS).length, [...document.querySelectorAll('.credit-table td[data-l="Credit"], .credit-table td[data-l="Licence"]')].filter(x => !x.textContent.trim()).length]);

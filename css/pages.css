@@ -157,7 +157,7 @@ fieldset.consent legend{font-family:var(--f-ui);font-size:.62rem;font-weight:500
 @media (max-width:1060px){
   .hero-grid,.host-grid{grid-template-columns:1fr}
   .hero-feature{margin-top:8px}
-  .frame-lg{width:min(70vw,340px)}
+  .frame-lg{--maxw:min(78vw,440px)}
   #hero{min-height:0;padding-bottom:64px}
   .viewer-body{grid-template-columns:1fr}
   .viewer-stage{position:relative;height:auto;min-height:78vh;min-height:78dvh;padding:70px 22px 100px}
