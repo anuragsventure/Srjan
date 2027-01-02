@@ -1937,8 +1937,8 @@ window.IMGS = {
   "file": "Tour Eiffel Wikimedia Commons (cropped).jpg",
   "page": "https://commons.wikimedia.org/wiki/File%3ATour_Eiffel_Wikimedia_Commons_(cropped).jpg",
   "by": "Benh LIEU SONG",
-  "lic": "Public domain",
-  "licUrl": ""
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "p:The Fighting Temeraire": {
   "s": "img/w/the-fighting-temeraire",
@@ -2006,9 +2006,9 @@ window.IMGS = {
   "h": 800,
   "file": "The Last Supper - Leonardo Da Vinci - High Resolution 32x16.jpg",
   "page": "https://commons.wikimedia.org/wiki/File%3AThe_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
-  "by": "Leonardo da Vinci",
-  "lic": "Public domain",
-  "licUrl": ""
+  "by": "Binarystring",
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "p:The Laughing Cavalier": {
   "s": "img/w/the-laughing-cavalier",

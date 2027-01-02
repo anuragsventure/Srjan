@@ -1,6 +1,6 @@
 // The schedule of picture credits on the Legal page.
-import { esc } from './text.js?v=ddde269a17';
-import { ARTISTS as A, MANI, PAINTINGS as rows, wingOf } from './collection.js?v=ddde269a17';
+import { esc } from './text.js?v=eb5dd7d165';
+import { ARTISTS as A, MANI, PAINTINGS as rows, wingOf } from './collection.js?v=eb5dd7d165';
 
 const I = MANI || {};
 const note = document.getElementById('creditsNote'), box = document.getElementById('creditList');
@@ -9,7 +9,7 @@ else { note.hidden = true; fill(); }
 
 function fill() {
   const licLink = function (c) { return c.licUrl ? '<a href="' + esc(c.licUrl) + '" target="_blank" rel="noopener">' + esc(c.lic) + '</a>' : esc(c.lic); };
-  const srcLink = function (c) { return c.page ? '<a href="' + esc(c.page) + '" target="_blank" rel="noopener">Source</a>' : ''; };
+  const srcLink = function (c) { return c.page ? '<a href="' + esc(c.page) + '" target="_blank" rel="noopener">Source</a>' + (/BY/.test(c.lic) && c.title ? '<br><small>' + esc(c.title) + '</small>' : '') : ''; }; /* the older licences ask for the title the photographer gave */
   const head = '<thead><tr><th>Picture</th><th>Creator</th><th>Credit</th><th>Licence</th><th>Source</th></tr></thead>';
   ['Art', 'Spaces', 'Design'].forEach(function (w) {
     const list = rows.filter(function (p) { return wingOf(p) === w; }).sort(function (a, b) { return a.t.localeCompare(b.t); });

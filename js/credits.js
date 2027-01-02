@@ -9,8 +9,13 @@
     'p:Brihadisvara Temple': 'Rainer Halama, edited by UnpetitproleX',
     'p:Ajanta Caves': 'Soman (author assumed on Wikimedia Commons)',
     'a:Ajanta Masters': 'Soman (author assumed on Wikimedia Commons)',
-    'p:Portland Vase': 'Photograph of the Portland Vase in the British Museum; author not named on Wikimedia Commons',
-    'a:Edvard Munch': 'Photograph of Edvard Munch; author not named on Wikimedia Commons',
+    'p:Portland Vase': '\u00a9 Marie-Lan Nguyen / Wikimedia Commons',
+    'a:Edvard Munch': 'National Library of Norway; photographer not named',
+    'p:The Eiffel Tower': 'Benh Lieu Song',
+    'p:The Last Supper': 'Uploaded by Binarystring, photographer not named; Leonardo da Vinci (painting)',
+    'p:Strawberry Thief': 'Victoria and Albert Museum (picture), William Morris (design)',
+    'p:Taj Mahal': '\u00a9 Yann Forget / Wikimedia Commons, edited by Jim Carter',
+    'p:Hall of Mirrors': 'Myrabella / Wikimedia Commons',
     'p:Pashmina': 'Photograph of a Kashmir shawl, about 1840; author not named on Wikimedia Commons',
     'a:Katsushika Hokusai': 'Portrait of Katsushika Hokusai; author not named on Wikimedia Commons',
     'a:Wassily Kandinsky': 'Photograph of Wassily Kandinsky, Georges Meguerditchian, Centre Pompidou',
@@ -25,6 +30,6 @@
     if (unknown) by = creator ? creator + ' (the work); photographer not named on Wikimedia Commons' : 'Author not named on Wikimedia Commons';
     by = by.replace(/\.+$/, '');
     var lic = e.lic || '';
-    return { by: by, lic: lic, licUrl: e.licUrl || '', page: e.page || '' };
+    return { by: by, lic: lic, licUrl: e.licUrl || '', page: e.page || '', title: String(e.file || '').replace(/\.\w+$/, '') };
   };
 })();

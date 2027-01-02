@@ -1,15 +1,15 @@
 // Starts the site: the Enter page, shared links, and building the home page.
-import { $ } from './dom.js?v=ddde269a17';
-import { MANI, PAINTINGS } from './collection.js?v=ddde269a17';
-import { Store } from './backend.js?v=ddde269a17';
-import { releaseLazy } from './observers.js?v=ddde269a17';
-import { buildArtists } from './artists.js?v=ddde269a17';
-import { buildFeatured, buildReel } from './hero.js?v=ddde269a17';
-import { saveFavs } from './favourites.js?v=ddde269a17';
-import { openViewer } from './viewer.js?v=ddde269a17';
-import { communityEx, curatedEx, exhibitionById, openExhibition, showExhibitions, showcaseWorks } from './exhibitions.js?v=ddde269a17';
-import { goto, isWingRoute, parseRoute } from './navigation.js?v=ddde269a17';
-import { renderWingPage, setShowcase } from './wings.js?v=ddde269a17';
+import { $ } from './dom.js?v=eb5dd7d165';
+import { MANI, PAINTINGS } from './collection.js?v=eb5dd7d165';
+import { Store } from './backend.js?v=eb5dd7d165';
+import { releaseLazy } from './observers.js?v=eb5dd7d165';
+import { buildArtists } from './artists.js?v=eb5dd7d165';
+import { buildFeatured, buildReel } from './hero.js?v=eb5dd7d165';
+import { saveFavs } from './favourites.js?v=eb5dd7d165';
+import { openViewer } from './viewer.js?v=eb5dd7d165';
+import { communityEx, curatedEx, exhibitionById, openExhibition, showExhibitions, showcaseWorks } from './exhibitions.js?v=eb5dd7d165';
+import { goto, isWingRoute, parseRoute } from './navigation.js?v=eb5dd7d165';
+import { renderWingPage, setShowcase } from './wings.js?v=eb5dd7d165';
 
 function dust() {
   const cv = $('#dust'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
