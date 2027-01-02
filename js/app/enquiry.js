@@ -1,8 +1,8 @@
 // Asking Srjan for an introduction to the creator of a work.
-import { isEmail } from './text.js?v=1c15dbc8ee';
-import { $, $$, toast } from './dom.js?v=1c15dbc8ee';
-import { closeOv, openOv } from './overlays.js?v=1c15dbc8ee';
-import { Store } from './backend.js?v=1c15dbc8ee';
+import { isEmail } from './text.js?v=b628c4a747';
+import { $, $$, toast } from './dom.js?v=b628c4a747';
+import { closeOv, openOv } from './overlays.js?v=b628c4a747';
+import { Store } from './backend.js?v=b628c4a747';
 
 let enqWork = null;
 export function openEnquiry(p) {

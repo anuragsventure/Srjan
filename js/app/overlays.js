@@ -1,7 +1,7 @@
 // Pages that open over the site: focus, the Back button, and the address of what is open.
-import { $, $$ } from './dom.js?v=1c15dbc8ee';
+import { $, $$ } from './dom.js?v=b628c4a747';
 
-const stack = []; let lastFocus = null, hist = 0; const openers = new Map();
+const stack = []; let lastFocus = null, hist = 0; const openers = new Map(), hiding = new Map();
 /* a page can leave a function here to be run when it closes */
 export const whenClosed = {};
 export const topOverlay = () => stack[stack.length - 1];
@@ -10,6 +10,7 @@ export function openOv(node) {
   if (!openers.has(node)) openers.set(node, document.activeElement);
   if (!stack.includes(node)) stack.push(node);
   if (hist < stack.length) { try { history.pushState({ srjan: 1 }, ''); hist++; } catch (e) { } }
+  clearTimeout(hiding.get(node)); /* opened again while it was still closing: the old timer must not hide it */
   node.hidden = false; node.scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => { node.classList.add('open'); focusInside(node, 5); }));
   document.body.classList.add('locked');
@@ -43,7 +44,7 @@ export function doClose(node) {
   if (!stack.length) document.body.classList.remove('locked');
   const target = stack.length ? null : (back && document.contains(back) ? back : lastFocus);
   if (target && target.focus) { try { target.focus({ preventScroll: true }); } catch (e) { } }
-  setTimeout(() => { if (!node.classList.contains('open')) node.hidden = true; }, 520);
+  hiding.set(node, setTimeout(() => { if (!node.classList.contains('open')) node.hidden = true; }, 520));
 }
 /* closing from a button or Escape goes through history so the phone Back button stays in step */
 export function closeOv(node) {

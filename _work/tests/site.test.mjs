@@ -42,6 +42,14 @@ test('the site', together, async t => { await Promise.all([
     const p = await s.open('index.html', { viewport: { width: 1280, height: 500 } }); await wing(p, 'art'); const door = p.locator('#roomsGrid > button').nth(6); await door.click(); await p.locator('#rmGrid .plaque').first().click(); await p.locator('#vImg.on').waitFor();
     const y = await p.evaluate(() => scrollY); assert.ok(y > 100); for (const o of ['#viewer', '#room']) { await p.keyboard.press('Escape'); await p.locator(o).waitFor({ state: 'hidden' }); assert.equal(await p.evaluate(() => scrollY), y); }
   }),
+  t.test('a room opened again just after it was closed stays open', async () => {
+    const p = await s.open(); await wing(p, 'art');
+    for (const wait of [500, 510, 518]) {
+      await p.locator('#roomsGrid > button').first().click(); await p.locator('#room.open').waitFor(); await p.keyboard.press('Escape');
+      await p.evaluate(ms => new Promise(done => { const room = document.querySelector('#room'); const again = () => setTimeout(() => { document.querySelector('#roomsGrid > button').click(); setTimeout(done, 300); }, ms); if (!room.classList.contains('open')) again(); else new MutationObserver((m, o) => { if (!room.classList.contains('open')) { o.disconnect(); again(); } }).observe(room, { attributes: true, attributeFilter: ['class'] }); }), wait);
+      assert.ok(await p.evaluate(() => !document.querySelector('#room').hidden), 'hidden after ' + wait); await p.keyboard.press('Escape'); await p.waitForFunction(() => document.querySelector('#room').hidden);
+    }
+  }),
   t.test('the main painting loads before the pictures below it', async () => {
     const asked = []; let free; const wait = new Promise(r => free = r);
     const p = await s.open('index.html', { enter: false, setup: c => c.route('**/img/w/**', async r => { asked.push(r.request().url()); if (asked.length === 1) await wait; await r.continue(); }), waitUntil: 'commit' });

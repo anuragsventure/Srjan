@@ -1,14 +1,14 @@
 // The room page: a list of works with search, filters and sorting.
-import { esc, norm } from './text.js?v=1c15dbc8ee';
-import { $ } from './dom.js?v=1c15dbc8ee';
-import { PAINTINGS, FEAT, akey, byRoom, roomById, wingOf } from './collection.js?v=1c15dbc8ee';
-import { FILTERS, regionOf, typeOf } from './filters.js?v=1c15dbc8ee';
-import { openOv } from './overlays.js?v=1c15dbc8ee';
-import { favs } from './favourites.js?v=1c15dbc8ee';
-import { makeCard } from './cards.js?v=1c15dbc8ee';
-import { SHOW } from './wings.js?v=1c15dbc8ee';
-import { startGallery } from './gallery3d.js?v=1c15dbc8ee';
-import { openHub } from './navigation.js?v=1c15dbc8ee';
+import { esc, norm } from './text.js?v=b628c4a747';
+import { $ } from './dom.js?v=b628c4a747';
+import { PAINTINGS, FEAT, akey, byRoom, roomById, wingOf } from './collection.js?v=b628c4a747';
+import { FILTERS, regionOf, typeOf } from './filters.js?v=b628c4a747';
+import { openOv } from './overlays.js?v=b628c4a747';
+import { favs } from './favourites.js?v=b628c4a747';
+import { makeCard } from './cards.js?v=b628c4a747';
+import { SHOW } from './wings.js?v=b628c4a747';
+import { startGallery } from './gallery3d.js?v=b628c4a747';
+import { openHub } from './navigation.js?v=b628c4a747';
 
 let shown = [];
 const R = { spec: null, base: [], q: '', artist: '', sort: 'curated', f1: '', f2: '', f3: '' };
