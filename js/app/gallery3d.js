@@ -1,21 +1,27 @@
 // The 3D gallery walk: paintings hang on one endless curved wall; swipe or drag to walk along it.
-import { $ } from './dom.js?v=9108536e60';
-import { resolvePainting, setCreditLine, sized } from './pictures.js?v=9108536e60';
-import { openOv, whenClosed } from './overlays.js?v=9108536e60';
+import { $ } from './dom.js?v=97021ab28f';
+import { resolvePainting, setCreditLine, sized } from './pictures.js?v=97021ab28f';
+import { openOv, whenClosed } from './overlays.js?v=97021ab28f';
 
 const G = { list: [], pos: 0, target: 0, raf: 0, imgs: [] };
-whenClosed.g3 = () => cancelAnimationFrame(G.raf);
+whenClosed.g3 = () => { cancelAnimationFrame(G.raf); G.imgs.forEach(f => g3Load(f, false)); };
 const WALLS = [['Stone', '#d9d2c3', '#bdb4a2'], ['Sage', '#b9c4ad', '#97a58b'], ['Ink blue', '#2f3f57', '#1f2b3e'], ['Charcoal', '#3a3835', '#262523'], ['Terracotta', '#c98f73', '#a8715a']];
+/* Only the pictures near the visitor are kept. All of them at once can need more memory than a phone has, and the page then closes. */
+function g3Load(f, near) {
+  const im = f.firstChild;
+  if (near && !f._on) { f._on = true; resolvePainting(f._p).then(r => { if (r && f._on) im.src = sized(r.t0, innerWidth > 900 ? 1080 : 720); }); }
+  else if (!near && f._on) { f._on = false; im.removeAttribute('src'); }
+}
 function g3Draw() {
   const n = G.list.length, room = $('#g3Room'), cur = ((Math.round(G.pos) % n) + n) % n;
-  const w = G.imgs.map(f => Math.max(160, f.firstChild.offsetWidth || 240)), gap = Math.max(22, Math.min(90, room.clientWidth * 0.055));
+  const w = G.imgs.map(f => { const im = f.firstChild; if (im.naturalWidth) f._w = im.offsetWidth; return Math.max(160, f._w || 240); }), gap = Math.max(22, Math.min(90, room.clientWidth * 0.055));
   const step = k => (w[((k % n) + n) % n] + w[(((k + 1) % n) + n) % n]) / 2 + gap; /* distance from picture k to the next one, so no two pictures can touch */
   const a = Math.floor(G.pos), f = G.pos - a, lo = -Math.floor((n - 1) / 2), hi = Math.ceil((n - 1) / 2), avg = w.reduce((s, v) => s + v, 0) / n + gap;
   const x = {}; x[0] = -f * step(a); for (let m = 1; m <= hi; m++) x[m] = (m === 1 ? (1 - f) * step(a) : x[m - 1] + step(a + m - 1));
   for (let m = -1; m >= lo; m--) x[m] = x[m + 1] - step(a + m);
   const shown = new Set();
   for (let m = lo; m <= hi; m++) {
-    const i = (((a + m) % n) + n) % n, el = G.imgs[i], xx = x[m], d = xx / avg, ad = Math.abs(d); shown.add(i);
+    const i = (((a + m) % n) + n) % n, el = G.imgs[i], xx = x[m], d = xx / avg, ad = Math.abs(d); shown.add(i); g3Load(el, Math.abs(m) <= 4);
     if (ad > 3) { el.style.visibility = 'hidden'; continue; }
     el.style.visibility = 'visible';
     el.style.transform = `translate3d(${xx}px,0,${-ad * 120}px) rotateY(${Math.max(-1, Math.min(1, d)) * -26}deg) scale(${1 - Math.min(ad, 2) * 0.05})`;
@@ -42,7 +48,7 @@ export function startGallery(ex) {
   G.list.forEach(p => {
     const f = document.createElement('figure'); f.className = 'g3-art'; const im = document.createElement('img'); im.alt = p.t; im.draggable = false; im.onload = () => g3Draw(); f.appendChild(im);
     const sp = document.createElement('i'); sp.className = 'g3-spot'; f.appendChild(sp); wall.appendChild(f); G.imgs.push(f);
-    resolvePainting(p).then(r => { if (r) im.src = sized(r.t0, 1080); });
+    f._p = p;
   });
   const cc = $('#g3Colors'); cc.innerHTML = '';
   WALLS.forEach(([name, a, b], k) => { const bt = document.createElement('button'); bt.type = 'button'; bt.title = name; bt.setAttribute('aria-label', 'Wall colour ' + name); bt.style.background = a; bt.onclick = () => { $('#g3').style.setProperty('--wa', a); $('#g3').style.setProperty('--wb', b); $('#g3').classList.toggle('dark', k === 2 || k === 3); [...cc.children].forEach(x => x.classList.remove('on')); bt.classList.add('on'); }; cc.appendChild(bt); if (k === 0) bt.click(); });

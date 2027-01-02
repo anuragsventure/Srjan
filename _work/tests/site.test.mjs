@@ -78,6 +78,22 @@ test('the site', together, async t => { await Promise.all([
     const p = await s.open('index.html', { viewport: { width: 390, height: 844 } }); await p.click('#tabbar button[data-go=spaces]'); await p.locator('#page-wing').waitFor();
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }),
+  t.test('Enter is asked on a new visit only; a reload and a shared link in the same tab open at once', async () => {
+    const p = await s.open(); await p.reload(); await p.locator('#intro.gone').waitFor({ state: 'attached' }); await p.goto('about:blank'); await p.goto(s.url + '/index.html#painting-mona-lisa'); await p.locator('#viewer.open').waitFor();
+    const q = await s.open('index.html#painting-mona-lisa', { enter: false }); await q.waitForFunction(() => window.__srjanReady); assert.ok(await q.locator('#intro').isVisible()); assert.ok(await q.locator('#viewer').isHidden());
+  }),
+  t.test('the 3D walk of all works keeps only the near pictures', async () => {
+    const p = await s.open('index.html', { viewport: { width: 390, height: 844 } }); await p.evaluate(() => document.querySelector('#searchBtn').click()); await p.locator('#rmTour').click(); await p.locator('#g3.open').waitFor();
+    const held = () => p.evaluate(() => document.querySelectorAll('#g3Wall img[src]').length), here = () => p.waitForFunction(() => { const i = document.querySelector('#g3Wall .on img'); return i && i.naturalWidth > 0 && document.querySelector('#g3Title').textContent === i.alt; });
+    await here(); for (let i = 0; i < 12; i++) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(60); } await p.waitForTimeout(900); await here(); assert.ok(await held() <= 10, String(await held()));
+    await p.keyboard.press('Escape'); await p.locator('#g3').waitFor({ state: 'hidden' }); assert.equal(await held(), 0);
+  }),
+  t.test('no empty rooms or tabs, no admin link, and the same number of creators everywhere', async () => {
+    const p = await s.open(); assert.ok(await p.locator('#exTabs').isHidden()); assert.ok(await p.locator('#exGrid .ex-card').count() > 0); assert.equal(await p.locator('a[href*="admin"]').count(), 0);
+    for (const r of ['art', 'spaces', 'design']) { await wing(p, r); assert.ok(!/Open call|Waiting|Be the first|Living Spaces/i.test(await p.locator('#page-wing').innerText()), r); }
+    await p.click('#searchBtn'); assert.equal(await p.locator('#rartist option').count() - 1, await p.locator('#artistsGrid > button').count());
+    const d = await s.open('index.html?demo=1'); await wing(d, 'design'); assert.equal(await d.locator('.room.opencall').count(), 1, 'the open call returns once creators can apply');
+  }),
   t.test('the Legal page lists a credit for every picture', async () => {
     const p = await s.open('legal.html'); await p.locator('.credit-table').first().waitFor({ state: 'attached' });
     const [rows, pictures, empty] = await p.evaluate(() => [document.querySelectorAll('.credit-table tbody tr').length, Object.keys(window.IMGS).length, [...document.querySelectorAll('.credit-table td[data-l="Credit"], .credit-table td[data-l="Licence"]')].filter(x => !x.textContent.trim()).length]);
