@@ -1,13 +1,13 @@
 // The menu, the phone tab bar, keyboard shortcuts, and the pages: home, Art, Spaces and Design.
-import { $, $$ } from './dom.js?v=caea941b6a';
-import { applyClosed } from './backend.js?v=caea941b6a';
-import { closeOv, currentRoute, doClose, openOv, setRoute, topOverlay } from './overlays.js?v=caea941b6a';
-import { reveal } from './observers.js?v=caea941b6a';
-import { renderWingPage, setWing } from './wings.js?v=caea941b6a';
-import { openRoom } from './room.js?v=caea941b6a';
-import { viewerKey } from './viewer.js?v=caea941b6a';
-import { tourStep } from './tour.js?v=caea941b6a';
-import { openApplication } from './host.js?v=caea941b6a';
+import { $, $$ } from './dom.js?v=1c15dbc8ee';
+import { applyClosed } from './backend.js?v=1c15dbc8ee';
+import { closeOv, currentRoute, doClose, openOv, setRoute, topOverlay } from './overlays.js?v=1c15dbc8ee';
+import { reveal } from './observers.js?v=1c15dbc8ee';
+import { renderWingPage, setWing } from './wings.js?v=1c15dbc8ee';
+import { openRoom } from './room.js?v=1c15dbc8ee';
+import { viewerKey } from './viewer.js?v=1c15dbc8ee';
+import { tourStep } from './tour.js?v=1c15dbc8ee';
+import { openApplication } from './host.js?v=1c15dbc8ee';
 
 const openSearch = () => openRoom({ all: true, search: true });
 const nav = $('#nav'); let lastY = 0;
@@ -48,7 +48,12 @@ export function goto(r, opts) {
   if (!opts.noScroll) { if (r === 'exhibitions') requestAnimationFrame(() => $('#exhibitions').scrollIntoView()); else window.scrollTo({ top: 0, behavior: 'instant' }); }
 }
 export const parseRoute = () => { const h = location.hash.slice(1); return h in ROUTES ? h : 'home'; };
-addEventListener('hashchange', () => { if (/^#(painting|exhibition)-/.test(location.hash)) return; goto(parseRoute()); });
+const WORK_LINK = /#(painting|exhibition)-/;
+addEventListener('hashchange', e => {
+  if (WORK_LINK.test(location.hash)) return;
+  if (WORK_LINK.test(e.oldURL) && parseRoute() === currentRoute()) return; /* a work was closed: the page under it stays where it was */
+  goto(parseRoute());
+});
 $('#tabbar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const go = b.dataset.go, h = go === 'home' ? '' : '#' + go; if (location.hash === h || (!location.hash && go === 'home')) goto(go); else location.hash = h || '#home'; });
 $$('.section-head').forEach(n => reveal(n, 0));
 

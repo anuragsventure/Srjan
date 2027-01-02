@@ -1,5 +1,5 @@
 // Pages that open over the site: focus, the Back button, and the address of what is open.
-import { $, $$ } from './dom.js?v=caea941b6a';
+import { $, $$ } from './dom.js?v=1c15dbc8ee';
 
 const stack = []; let lastFocus = null, hist = 0; const openers = new Map();
 /* a page can leave a function here to be run when it closes */
@@ -11,9 +11,14 @@ export function openOv(node) {
   if (!stack.includes(node)) stack.push(node);
   if (hist < stack.length) { try { history.pushState({ srjan: 1 }, ''); hist++; } catch (e) { } }
   node.hidden = false; node.scrollTop = 0;
-  requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('open')));
+  requestAnimationFrame(() => requestAnimationFrame(() => { node.classList.add('open'); focusInside(node, 5); }));
   document.body.classList.add('locked');
-  const c = $('.close', node); if (c) c.focus({ preventScroll: true });
+}
+/* a page cannot take the focus while it is still invisible, so this tries for a few frames after it starts to open */
+function focusInside(node, tries) {
+  const c = $('.close', node); if (!c || topOverlay() !== node || node.contains(document.activeElement)) return;
+  c.focus({ preventScroll: true });
+  if (document.activeElement !== c && tries) requestAnimationFrame(() => focusInside(node, tries - 1));
 }
 const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 /* keep Tab inside the open page, and inside the Enter page before it is dismissed */

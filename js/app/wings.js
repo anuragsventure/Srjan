@@ -1,10 +1,10 @@
 // The Art, Spaces and Design pages: one door for each room.
-import { esc } from './text.js?v=caea941b6a';
-import { $, el } from './dom.js?v=caea941b6a';
-import { PAINTINGS, ROOMS, FEAT, byRoom, wingOf } from './collection.js?v=caea941b6a';
-import { resolvePainting, sized } from './pictures.js?v=caea941b6a';
-import { lazy, reveal } from './observers.js?v=caea941b6a';
-import { openRoom } from './room.js?v=caea941b6a';
+import { esc } from './text.js?v=1c15dbc8ee';
+import { $, el } from './dom.js?v=1c15dbc8ee';
+import { PAINTINGS, ROOMS, FEAT, byRoom, wingOf } from './collection.js?v=1c15dbc8ee';
+import { resolvePainting, sized } from './pictures.js?v=1c15dbc8ee';
+import { lazy, reveal } from './observers.js?v=1c15dbc8ee';
+import { openRoom } from './room.js?v=1c15dbc8ee';
 
 /* works by living creators, set once they have loaded */
 export let SHOW = [];

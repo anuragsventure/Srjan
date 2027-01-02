@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { site } from './lib.mjs';
 let s; before(async () => { s = await site(); }); after(() => s.close());
 const title = p => p.locator('#vTitle').textContent();
+/* opens Art, Spaces or Design and waits until its rooms are on the page */
+const wing = async (p, r) => { await p.click(`#navlinks a[data-route=${r}]`); await p.locator(`#navlinks a[data-route=${r}].on`).waitFor(); };
 const together = { concurrency: 4 };
 
 test('the site', together, async t => { await Promise.all([
@@ -17,7 +19,7 @@ test('the site', together, async t => { await Promise.all([
   }),
   t.test('each page lists rooms, and a room opens with works', async () => {
     const p = await s.open();
-    for (const r of ['art', 'spaces', 'design']) { await p.click(`#navlinks a[data-route=${r}]`); await p.locator('#page-wing').waitFor(); await p.locator('#roomsGrid > button').first().click(); await p.locator('#rmGrid .card').first().waitFor(); await p.keyboard.press('Escape'); await p.locator('#room').waitFor({ state: 'hidden' }); }
+    for (const r of ['art', 'spaces', 'design']) { await wing(p, r); await p.locator('#roomsGrid > button').first().click(); await p.locator('#rmGrid .card').first().waitFor(); await p.keyboard.press('Escape'); await p.locator('#room').waitFor({ state: 'hidden' }); }
   }),
   t.test('every exhibition opens with at least three works', async () => {
     const p = await s.open(); await p.locator('#exGrid .ex-card').first().waitFor();
@@ -29,12 +31,21 @@ test('the site', together, async t => { await Promise.all([
     await p.fill('#rq', 'monet'); await p.waitForFunction(n => document.querySelectorAll('#rmGrid .card').length < n, all); assert.ok(await cards.count() > 0);
     await p.fill('#rq', 'zzzz'); await p.locator('#rmEmpty').waitFor(); await p.click('#rmReset'); assert.equal(await cards.count(), all);
   }),
-  t.test('a work opens with its picture and credit; arrows and Escape work; focus returns to the button', async () => {
-    const p = await s.open(); await p.click('#navlinks a[data-route=art]'); const door = p.locator('#roomsGrid > button').first(); await door.click(); await p.locator('#rmGrid .plaque').first().waitFor(); const first = p.locator('#rmGrid .plaque').first(); await first.focus(); await p.keyboard.press('Enter');
-    await p.locator('#vImg.on').waitFor(); assert.match(await p.locator('#vCredit').innerText(), /Credit: .+ Licence: .+/); const a = await title(p);
+  t.test('a work opens with its picture and credit; arrows and Escape work; the visitor returns to the same place', async () => {
+    const p = await s.open(); await wing(p, 'art'); const door = p.locator('#roomsGrid > button').first(); await door.click(); await p.locator('#rmGrid .plaque').first().waitFor(); const first = p.locator('#rmGrid .plaque').first(); await first.focus(); await p.keyboard.press('Enter');
+    await p.locator('#vImg.on').waitFor(); await p.waitForFunction(() => document.activeElement.closest('#viewer')); assert.match(await p.locator('#vCredit').innerText(), /Credit: .+ Licence: .+/); const a = await title(p);
     await p.keyboard.press('ArrowRight'); const b = await title(p); assert.notEqual(a, b); await p.keyboard.press('ArrowLeft'); assert.equal(await title(p), a);
     await p.keyboard.press('Escape'); await p.locator('#viewer').waitFor({ state: 'hidden' }); assert.ok(await p.locator('#room').isVisible());
     await p.keyboard.press('Escape'); await p.locator('#room').waitFor({ state: 'hidden' }); assert.ok(await door.evaluate(n => n === document.activeElement));
+  }),
+  t.test('closing a work does not move the page under it', async () => {
+    const p = await s.open('index.html', { viewport: { width: 1280, height: 500 } }); await wing(p, 'art'); const door = p.locator('#roomsGrid > button').nth(6); await door.click(); await p.locator('#rmGrid .plaque').first().click(); await p.locator('#vImg.on').waitFor();
+    const y = await p.evaluate(() => scrollY); assert.ok(y > 100); for (const o of ['#viewer', '#room']) { await p.keyboard.press('Escape'); await p.locator(o).waitFor({ state: 'hidden' }); assert.equal(await p.evaluate(() => scrollY), y); }
+  }),
+  t.test('the main painting loads before the pictures below it', async () => {
+    const asked = []; let free; const wait = new Promise(r => free = r);
+    const p = await s.open('index.html', { enter: false, setup: c => c.route('**/img/w/**', async r => { asked.push(r.request().url()); if (asked.length === 1) await wait; await r.continue(); }), waitUntil: 'commit' });
+    await p.waitForFunction(() => window.__srjanReady); await p.waitForTimeout(600); assert.equal(asked.length, 1); free(); await p.waitForRequest('**/img/w/**');
   }),
   t.test('shared links open after Enter, old numbered links too, and false ones do no harm', async () => {
     for (const [h, want] of [['#painting-mona-lisa', 'Mona Lisa'], ['#painting-0', /./]]) { const p = await s.open('index.html' + h); await p.locator('#viewer').waitFor(); assert.match(await title(p), new RegExp(want)); }

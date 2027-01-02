@@ -28,9 +28,11 @@ jobs:
       - uses: actions/checkout@v4.2.2
       - uses: actions/setup-node@v4.1.0
         with:
-          node-version: 20
+          node-version: 22
       - name: Check the site (counts, pictures, licences, links)
         run: node _work/tools/check-site.mjs
+      - name: Renew the cache numbers, so visitors never mix old and new files
+        run: node _work/tools/stamp.mjs
       - name: Assemble the site
         run: |
           mkdir _site

@@ -1,14 +1,15 @@
 // Starts the site: the Enter page, shared links, and building the home page.
-import { $ } from './dom.js?v=caea941b6a';
-import { MANI, PAINTINGS } from './collection.js?v=caea941b6a';
-import { Store, applyClosed } from './backend.js?v=caea941b6a';
-import { buildArtists } from './artists.js?v=caea941b6a';
-import { buildFeatured, buildReel } from './hero.js?v=caea941b6a';
-import { saveFavs } from './favourites.js?v=caea941b6a';
-import { openViewer } from './viewer.js?v=caea941b6a';
-import { communityEx, curatedEx, exhibitionById, openExhibition, showExhibitions, showcaseWorks } from './exhibitions.js?v=caea941b6a';
-import { goto, isWingRoute, parseRoute } from './navigation.js?v=caea941b6a';
-import { renderWingPage, setShowcase } from './wings.js?v=caea941b6a';
+import { $ } from './dom.js?v=1c15dbc8ee';
+import { MANI, PAINTINGS } from './collection.js?v=1c15dbc8ee';
+import { Store, applyClosed } from './backend.js?v=1c15dbc8ee';
+import { releaseLazy } from './observers.js?v=1c15dbc8ee';
+import { buildArtists } from './artists.js?v=1c15dbc8ee';
+import { buildFeatured, buildReel } from './hero.js?v=1c15dbc8ee';
+import { saveFavs } from './favourites.js?v=1c15dbc8ee';
+import { openViewer } from './viewer.js?v=1c15dbc8ee';
+import { communityEx, curatedEx, exhibitionById, openExhibition, showExhibitions, showcaseWorks } from './exhibitions.js?v=1c15dbc8ee';
+import { goto, isWingRoute, parseRoute } from './navigation.js?v=1c15dbc8ee';
+import { renderWingPage, setShowcase } from './wings.js?v=1c15dbc8ee';
 
 function dust() {
   const cv = $('#dust'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -21,7 +22,7 @@ function dust() {
     requestAnimationFrame(loop);
   })(0);
 }
-function openGate() { $('#intro').classList.add('gone'); document.body.classList.remove('locked'); try { sessionStorage.setItem('srjan.entered', '1'); } catch (e) { } }
+function openGate() { releaseLazy(); $('#intro').classList.add('gone'); document.body.classList.remove('locked'); try { sessionStorage.setItem('srjan.entered', '1'); } catch (e) { } }
 /* The visitor always presses Enter first when opening the link. A shared link to one work or exhibition opens it right after Enter. */
 let deepLink = false;
 function enter() { openGate(); if (deepLink) { deepLink = false; handleHash(); } }
@@ -44,8 +45,9 @@ async function init() {
   $('#yr').textContent = new Date().getFullYear();
   buildArtists(); buildFeatured(); saveFavs(); goto(parseRoute(), { noScroll: true });
   /* the self playing wall starts after the featured work has loaded, so the two do not compete for the network */
-  const fi = $('#featuredImg img'); let reelStarted = false; const startReel = () => { if (!reelStarted) { reelStarted = true; buildReel(); } };
-  if (fi && !fi.complete) { fi.addEventListener('load', startReel); fi.addEventListener('error', startReel); setTimeout(startReel, 4000); } else startReel();
+  const fi = $('#featuredImg img'); let reelStarted = false; const startReel = () => { if (!reelStarted) { reelStarted = true; releaseLazy(); buildReel(); } };
+  /* its address is set a moment after this, so "complete" cannot be asked here: a picture without an address counts as complete */
+  fi.addEventListener('load', startReel); fi.addEventListener('error', startReel); setTimeout(startReel, 4000);
   showExhibitions(curatedEx());
   if (applyClosed()) document.body.classList.add('no-apply');
   $('#enter').onclick = enter;
@@ -53,7 +55,7 @@ async function init() {
   let seen = false; try { seen = sessionStorage.getItem('srjan.entered') === '1'; } catch (e) { }
   let comeback = false;
   try { const nv = performance.getEntriesByType('navigation')[0]; comeback = (nv && nv.type === 'back_forward') || (!!document.referrer && new URL(document.referrer).origin === location.origin); } catch (e) { }
-  if (seen && comeback) { $('#intro').classList.add('gone'); document.body.classList.remove('locked'); if (/^#(painting|exhibition)-/.test(location.hash)) deepLink = true, handleHash(); }
+  if (seen && comeback) { releaseLazy(); $('#intro').classList.add('gone'); document.body.classList.remove('locked'); if (/^#(painting|exhibition)-/.test(location.hash)) deepLink = true, handleHash(); }
   else { deepLink = /^#(painting|exhibition)-/.test(location.hash); dust(); }
   try { const all = await Store.listApproved(); const works = showcaseWorks(all); setShowcase(works); if (works.length && isWingRoute()) renderWingPage(); showExhibitions(communityEx(all).concat(curatedEx())); } catch (e) { showExhibitions(curatedEx(), true); /* offline or not configured */ }
 }

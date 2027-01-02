@@ -10,6 +10,8 @@ The home page shows only Rooms and Exhibitions. A single "For Artists" menu entr
 ## Pages and folders
 - `index.html` the public gallery, `legal.html` Privacy and Disclaimers (with the image credits), `admin.html` the admin page
 - `js/data*.js` works, creators, rooms and the ten curated exhibitions. `js/images.js` is written by the image build.
+- `js/app/` the page scripts, one file for each part of the site, starting at `main.js`
+- `css/` the styles: `base.css`, `pages.css`, `theme.css`, in that order
 - `js/config.js` database settings (empty: the site runs without a database and the creator forms are closed)
 - `supabase/` the prepared backend (database, gateway, mail). **Not connected.** Read `supabase/README.md`.
 - `_work/tools/` image build, the site checks, the licence rule and its test
@@ -18,6 +20,10 @@ The home page shows only Rooms and Exhibitions. A single "For Artists" menu entr
 `node _work/tools/check-site.mjs` checks counts, exhibitions (every work once), link names, picture files, the image report, licences and page links.
 `node _work/tools/check-site.mjs --fix` rewrites the work and creator counts in the page files and these notes after works are added or removed.
 The same check runs in GitHub Actions on every pull request, and the deploy stops if it fails.
+
+`npm ci` once, then `npm test` runs the automated tests: the site, the forms, the admin page, the gateway and the database rules. They also run on every pull request.
+`npm run stamp` renews the cache numbers. The deploy does this by itself as well.
+`.claude/skills/srjan-site/SKILL.md` describes the steps for each common task.
 
 ## Creator forms are closed
 Until a database is connected, the forms for creators and the requests for an introduction are closed. Adding `?demo=1` to the address opens them for testing on one device only (saved in that browser, sent nowhere).

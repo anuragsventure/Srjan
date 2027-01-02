@@ -1,8 +1,8 @@
 // The top of the home page: the work of the day and the moving wall behind it.
-import { $ } from './dom.js?v=caea941b6a';
-import { PAINTINGS } from './collection.js?v=caea941b6a';
-import { frameFor, paintInto, resolvePainting, setCreditLine, setSize, sized } from './pictures.js?v=caea941b6a';
-import { openViewer } from './viewer.js?v=caea941b6a';
+import { $ } from './dom.js?v=1c15dbc8ee';
+import { PAINTINGS } from './collection.js?v=1c15dbc8ee';
+import { frameFor, paintInto, resolvePainting, setCreditLine, setSize, sized } from './pictures.js?v=1c15dbc8ee';
+import { openViewer } from './viewer.js?v=1c15dbc8ee';
 
 export function buildReel() {
   const box = $('#heroReel'); if (!box) return;
@@ -20,8 +20,8 @@ const POOL = ['Mona Lisa', 'The Starry Night', 'Girl with a Pearl Earring', 'The
 export function buildFeatured() {
   const pool = PAINTINGS.filter(p => POOL.includes(p.t)), p = pool[Math.floor(Date.now() / 864e5) % pool.length];
   $('#featuredFrame').className = 'frame frame-lg ' + frameFor(p);
-  const art = $('#featuredImg'), img = new Image(); img.alt = p.t; img.decoding = 'async'; setSize(img, p); art.appendChild(img);
-  paintInto(p, art, img, 1080);
+  const art = $('#featuredImg'), img = new Image(); img.alt = p.t; img.decoding = 'async'; img.fetchPriority = 'high'; setSize(img, p); art.appendChild(img);
+  paintInto(p, art, img, innerWidth > 900 ? 1080 : 720); /* the frame is at most 210 wide on a phone */
   $('#featuredTitle').textContent = p.t; $('#featuredMeta').textContent = `${p.artist.n}, ${p.y}`;
   const ft = $('#featured'); ft.onclick = () => openViewer(p, PAINTINGS);
   ft.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openViewer(p, PAINTINGS); } };
