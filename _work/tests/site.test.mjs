@@ -82,6 +82,7 @@ test('the site', together, async t => { await Promise.all([
     const p = await s.open('legal.html'); await p.locator('.credit-table').first().waitFor({ state: 'attached' });
     const [rows, pictures, empty] = await p.evaluate(() => [document.querySelectorAll('.credit-table tbody tr').length, Object.keys(window.IMGS).length, [...document.querySelectorAll('.credit-table td[data-l="Credit"], .credit-table td[data-l="Licence"]')].filter(x => !x.textContent.trim()).length]);
     assert.equal(rows, pictures); assert.equal(empty, 0);
+    assert.equal(await p.locator('.todo').count(), 0, 'an unfinished placeholder'); assert.ok(await p.locator('#notices ~ p a[href="https://www.instagram.com/srjan.space"]').count());
   })
 ]); });
 test('no script errors, and nothing was asked of another host', () => assert.deepEqual(s.problems, []));
