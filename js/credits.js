@@ -14,7 +14,6 @@
     'p:The Eiffel Tower': 'Benh Lieu Song',
     'p:The Last Supper': 'Uploaded by Binarystring, photographer not named; Leonardo da Vinci (painting)',
     'p:Strawberry Thief': 'Victoria and Albert Museum (picture), William Morris (design)',
-    'p:Taj Mahal': '\u00a9 Yann Forget / Wikimedia Commons, edited by Jim Carter',
     'p:Hall of Mirrors': 'Myrabella / Wikimedia Commons',
     'p:Pashmina': 'Photograph of a Kashmir shawl, about 1840; author not named on Wikimedia Commons',
     'a:Katsushika Hokusai': 'Portrait of Katsushika Hokusai; author not named on Wikimedia Commons',

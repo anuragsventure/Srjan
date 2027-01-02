@@ -1,8 +1,8 @@
 {
  "total": {
-  "ok": 230,
+  "ok": 222,
   "failed": 15,
-  "skipped": 54,
+  "skipped": 62,
   "pending": 0
  },
  "results": [
@@ -26,12 +26,8 @@
   },
   {
    "key": "a:Amrita Sher Gil",
-   "status": "ok",
-   "via": "wikipedia",
-   "file": "Amrita Sher-Gil 2.jpg",
-   "cached": true,
-   "by": "Unknown author Unknown author probably Umrao Singh Sher-Gil (1870–1954)",
-   "lic": "Public domain"
+   "status": "skipped",
+   "reason": "Removed with its works"
   },
   {
    "key": "a:Antoni Gaudi",
@@ -816,12 +812,8 @@
   },
   {
    "key": "p:Banarasi Sari",
-   "status": "ok",
-   "via": "wikipedia",
-   "file": "'Sari' from Varanasi (north-central India), silk and gold-wrapped silk yarn with supplementary weft brocade.jpg",
-   "cached": true,
-   "by": "Unknown author Unknown author",
-   "lic": "Public domain"
+   "status": "skipped",
+   "reason": "Removed to avoid any rights risk: The weaver and the photographer are not named, so the rights cannot be shown"
   },
   {
    "key": "p:Bandhani",
@@ -1545,12 +1537,8 @@
   },
   {
    "key": "p:Kolhapuri Chappal",
-   "status": "ok",
-   "via": "wikipedia",
-   "file": "Indian chappal, Kolhapur, late 20th century - Bata Shoe Museum - DSC00445.JPG",
-   "cached": true,
-   "by": "Daderot",
-   "lic": "CC0"
+   "status": "skipped",
+   "reason": "Removed to avoid any rights risk: The picture shows a late twentieth century object by an unnamed maker"
   },
   {
    "key": "p:Konark Sun Temple",
@@ -1563,12 +1551,8 @@
   },
   {
    "key": "p:Kundan Jewellery",
-   "status": "ok",
-   "via": "wikipedia",
-   "file": "British Museum The Islamic world Necklace Kundan India 21022019 7703.jpg",
-   "cached": true,
-   "by": "Vassil",
-   "lic": "CC0"
+   "status": "skipped",
+   "reason": "Removed to avoid any rights risk: The object is dated only 1800 to 1950 and its maker is not named"
   },
   {
    "key": "p:La Grande Odalisque",
@@ -2110,12 +2094,8 @@
   },
   {
    "key": "p:Taj Mahal",
-   "status": "ok",
-   "via": "wikipedia",
-   "file": "Taj Mahal (Edited).jpeg",
-   "cached": true,
-   "by": "Yann ; edited by Jim Carter",
-   "lic": "CC BY-SA 4.0"
+   "status": "skipped",
+   "reason": "Removed to avoid any rights risk: The photographer does not allow use on Facebook"
   },
   {
    "key": "p:Temple of Heaven",
@@ -2207,12 +2187,8 @@
   },
   {
    "key": "p:The Bride's Toilet",
-   "status": "ok",
-   "via": "search",
-   "file": "Amrita Sger-Gil Bride's Toilet.jpg",
-   "cached": true,
-   "by": "Amrita Sher-Gil",
-   "lic": "Public domain"
+   "status": "skipped",
+   "reason": "Removed to avoid any rights risk: The painting may still be in copyright in the United States"
   },
   {
    "key": "p:The Calling of Saint Matthew",
@@ -2234,12 +2210,8 @@
   },
   {
    "key": "p:The Colosseum",
-   "status": "ok",
-   "via": "wikipedia",
-   "file": "Colosseo 2020.jpg",
-   "cached": true,
-   "by": "FeaturedPics",
-   "lic": "CC BY-SA 4.0"
+   "status": "skipped",
+   "reason": "Removed to avoid any rights risk: Italian heritage law asks for permission and a fee for commercial use of such pictures"
   },
   {
    "key": "p:The Creation of Adam",
@@ -2511,12 +2483,8 @@
   },
   {
    "key": "p:Three Girls",
-   "status": "ok",
-   "via": "search",
-   "file": "Amrita Sher-Gil Group of Three Girls.jpg",
-   "cached": true,
-   "by": "Amrita Sher-Gil",
-   "lic": "Public domain"
+   "status": "skipped",
+   "reason": "Removed to avoid any rights risk: The painting may still be in copyright in the United States"
   },
   {
    "key": "p:Tiffany Wisteria Lamp",
