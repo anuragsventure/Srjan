@@ -244,10 +244,8 @@
   "reason": "Removed to avoid any rights risk: The picture shows a late eighteenth century Deccan ceremonial cloth, not a work of Nathdwara as the entry stated"
  },
  "p:The Last Supper": {
-  "lic": "CC BY-SA 4.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "by": "Binarystring",
-  "reason": "The tower or painting is in the public domain, but the picture has its own licence on Wikimedia Commons"
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: Italian heritage law asks for permission and a fee for commercial use of such pictures"
  },
  "p:Banarasi Sari": {
   "skip": true,
@@ -280,5 +278,17 @@
  "a:Amrita Sher Gil": {
   "skip": true,
   "reason": "Removed with its works"
+ },
+ "p:The Pantheon": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: Italian heritage law asks for permission and a fee for commercial use of such pictures"
+ },
+ "p:The Parthenon": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: Greek heritage law asks for permission and a fee for commercial use of such pictures"
+ },
+ "p:Machu Picchu": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The Peruvian culture authority restricts use of its image in advertising"
  }
 }

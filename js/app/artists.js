@@ -1,11 +1,11 @@
 // The list of creators and the page of one creator.
-import { esc } from './text.js?v=c5bcf7527f';
-import { $, el } from './dom.js?v=c5bcf7527f';
-import { ARTISTS, PAINTINGS } from './collection.js?v=c5bcf7527f';
-import { frameFor, paintInto, resolveArtist, sized } from './pictures.js?v=c5bcf7527f';
-import { lazy, reveal } from './observers.js?v=c5bcf7527f';
-import { doClose, openOv } from './overlays.js?v=c5bcf7527f';
-import { openViewer } from './viewer.js?v=c5bcf7527f';
+import { esc } from './text.js?v=98d8ee8348';
+import { $, el } from './dom.js?v=98d8ee8348';
+import { ARTISTS, PAINTINGS } from './collection.js?v=98d8ee8348';
+import { frameFor, paintInto, resolveArtist, sized } from './pictures.js?v=98d8ee8348';
+import { lazy, reveal } from './observers.js?v=98d8ee8348';
+import { doClose, openOv } from './overlays.js?v=98d8ee8348';
+import { openViewer } from './viewer.js?v=98d8ee8348';
 
 function portraitInto(box, a) {
   box.innerHTML = `<span class="mono">${esc(a.n.replace(/^(Raja|J\. ?M\. ?W\.|J\.-A\.-D\.) /, '').charAt(0))}</span>`;

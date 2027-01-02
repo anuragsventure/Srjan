@@ -1,8 +1,8 @@
 {
  "total": {
-  "ok": 222,
+  "ok": 218,
   "failed": 15,
-  "skipped": 62,
+  "skipped": 66,
   "pending": 0
  },
  "results": [
@@ -1610,12 +1610,8 @@
   },
   {
    "key": "p:Machu Picchu",
-   "status": "ok",
-   "via": "wikipedia",
-   "file": "Machu Picchu, 2023 (012).jpg",
-   "cached": true,
-   "by": "Draceane",
-   "lic": "CC BY-SA 4.0"
+   "status": "skipped",
+   "reason": "Removed to avoid any rights risk: The Peruvian culture authority restricts use of its image in advertising"
   },
   {
    "key": "p:Madhubani Painting",
@@ -2315,12 +2311,8 @@
   },
   {
    "key": "p:The Last Supper",
-   "status": "ok",
-   "via": "wikipedia",
-   "file": "The Last Supper - Leonardo Da Vinci - High Resolution 32x16.jpg",
-   "cached": true,
-   "by": "Binarystring",
-   "lic": "CC BY-SA 4.0"
+   "status": "skipped",
+   "reason": "Removed to avoid any rights risk: Italian heritage law asks for permission and a fee for commercial use of such pictures"
   },
   {
    "key": "p:The Laughing Cavalier",
@@ -2351,21 +2343,13 @@
   },
   {
    "key": "p:The Pantheon",
-   "status": "ok",
-   "via": "wikipedia",
-   "file": "Pantheon (Rome) - Right side and front.jpg",
-   "cached": true,
-   "by": "NikonZ7II",
-   "lic": "CC BY-SA 4.0"
+   "status": "skipped",
+   "reason": "Removed to avoid any rights risk: Italian heritage law asks for permission and a fee for commercial use of such pictures"
   },
   {
    "key": "p:The Parthenon",
-   "status": "ok",
-   "via": "wikipedia",
-   "file": "The Parthenon in Athens.jpg",
-   "cached": true,
-   "by": "Steve Swayne",
-   "lic": "CC BY 2.0"
+   "status": "skipped",
+   "reason": "Removed to avoid any rights risk: Greek heritage law asks for permission and a fee for commercial use of such pictures"
   },
   {
    "key": "p:The Passing of Shah Jahan",

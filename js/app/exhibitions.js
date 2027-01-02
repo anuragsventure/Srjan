@@ -1,13 +1,13 @@
 // Exhibitions: the cards on the home page and the page of one exhibition.
-import { esc, norm, safeUrl } from './text.js?v=c5bcf7527f';
-import { applyClosed } from './backend.js?v=c5bcf7527f';
-import { $, $$, el } from './dom.js?v=c5bcf7527f';
-import { FEAT, byTitle } from './collection.js?v=c5bcf7527f';
-import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=c5bcf7527f';
-import { lazy, reveal } from './observers.js?v=c5bcf7527f';
-import { doClose, isOpen, openOv, setHash } from './overlays.js?v=c5bcf7527f';
-import { makeCard } from './cards.js?v=c5bcf7527f';
-import { startGallery } from './gallery3d.js?v=c5bcf7527f';
+import { esc, norm, safeUrl } from './text.js?v=98d8ee8348';
+import { applyClosed } from './backend.js?v=98d8ee8348';
+import { $, $$, el } from './dom.js?v=98d8ee8348';
+import { FEAT, byTitle } from './collection.js?v=98d8ee8348';
+import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=98d8ee8348';
+import { lazy, reveal } from './observers.js?v=98d8ee8348';
+import { doClose, isOpen, openOv, setHash } from './overlays.js?v=98d8ee8348';
+import { makeCard } from './cards.js?v=98d8ee8348';
+import { startGallery } from './gallery3d.js?v=98d8ee8348';
 
 let EX = [], exFilter = 'curated', exLoadFail = false, current = null;
 export const exhibitionById = id => EX.find(x => x.id === id);

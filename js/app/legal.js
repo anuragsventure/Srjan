@@ -1,6 +1,6 @@
 // The schedule of picture credits on the Legal page.
-import { esc } from './text.js?v=c5bcf7527f';
-import { ARTISTS as A, MANI, PAINTINGS as rows, wingOf } from './collection.js?v=c5bcf7527f';
+import { esc } from './text.js?v=98d8ee8348';
+import { ARTISTS as A, MANI, PAINTINGS as rows, wingOf } from './collection.js?v=98d8ee8348';
 
 const I = MANI || {};
 const note = document.getElementById('creditsNote'), box = document.getElementById('creditList');
