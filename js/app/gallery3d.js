@@ -1,8 +1,8 @@
 // The 3D gallery walk: paintings hang on one endless curved wall; swipe or drag to walk along it.
-import { $ } from './dom.js?v=e665271050';
-import { MANI } from './collection.js?v=e665271050';
-import { loadPicture, preview, resolvePainting, setCreditLine, sized } from './pictures.js?v=e665271050';
-import { openOv, whenClosed } from './overlays.js?v=e665271050';
+import { $ } from './dom.js?v=ddde269a17';
+import { MANI } from './collection.js?v=ddde269a17';
+import { loadPicture, preview, resolvePainting, setCreditLine, sized } from './pictures.js?v=ddde269a17';
+import { openOv, whenClosed } from './overlays.js?v=ddde269a17';
 
 const G = { list: [], pos: 0, target: 0, raf: 0, imgs: [] };
 whenClosed.g3 = () => { cancelAnimationFrame(G.raf); G.imgs.forEach(f => g3Load(f, false)); };

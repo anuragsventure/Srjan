@@ -1,13 +1,13 @@
 // Exhibitions: the cards on the home page and the page of one exhibition.
-import { esc, norm, safeUrl } from './text.js?v=e665271050';
-import { applyClosed } from './backend.js?v=e665271050';
-import { $, $$, el } from './dom.js?v=e665271050';
-import { FEAT, byTitle } from './collection.js?v=e665271050';
-import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=e665271050';
-import { lazy, reveal } from './observers.js?v=e665271050';
-import { doClose, isOpen, openOv, setHash } from './overlays.js?v=e665271050';
-import { makeCard } from './cards.js?v=e665271050';
-import { startGallery } from './gallery3d.js?v=e665271050';
+import { esc, norm, safeUrl } from './text.js?v=ddde269a17';
+import { applyClosed } from './backend.js?v=ddde269a17';
+import { $, $$, el } from './dom.js?v=ddde269a17';
+import { FEAT, byTitle } from './collection.js?v=ddde269a17';
+import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=ddde269a17';
+import { lazy, reveal } from './observers.js?v=ddde269a17';
+import { doClose, isOpen, openOv, setHash } from './overlays.js?v=ddde269a17';
+import { makeCard } from './cards.js?v=ddde269a17';
+import { startGallery } from './gallery3d.js?v=ddde269a17';
 
 let EX = [], exFilter = 'curated', exLoadFail = false, current = null;
 export const exhibitionById = id => EX.find(x => x.id === id);
@@ -40,8 +40,9 @@ export function showcaseWorks(list) {
   return out;
 }
 const fmtDate = d => { try { return new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return d; } };
-function exMeta(ex) {
-  const bits = [`${ex.works.length} ${ex.works.length === 1 ? 'work' : 'works'}`];
+/* the number of works is on the card only, not inside the exhibition */
+function exMeta(ex, card) {
+  const bits = card ? [`${ex.works.length} ${ex.works.length === 1 ? 'work' : 'works'}`] : [];
   if (ex.category) bits.push(ex.category);
   if (ex.start && ex.end) bits.push(`${fmtDate(ex.start)} to ${fmtDate(ex.end)}`); else if (ex.start) bits.push('From ' + fmtDate(ex.start));
   return bits.join(', ');
@@ -54,7 +55,7 @@ function renderEx() {
   list.forEach((ex, i) => {
     const b = el('button', 'ex-card');
     b.innerHTML = `<div class="ex-cover">${[0, 1, 2].map(() => '<div class="cell"><img alt="" decoding="async" draggable="false"></div>').join('')}</div>
-      <div class="ex-info"><span class="eyebrow">${ex.thread ? 'Thread' : ex.kind === 'curated' ? 'Curated by Srjan' : 'Hosted by a Creator, ' + esc(ex.wing || 'Art')}</span><h3>${esc(ex.title)}</h3><span class="by">${esc(ex.kind === 'curated' ? ex.tagline : 'By ' + ex.by)}</span><p>${esc(ex.text)}</p><span class="meta">${esc(exMeta(ex))}</span></div>`;
+      <div class="ex-info"><span class="eyebrow">${ex.thread ? 'Thread' : ex.kind === 'curated' ? 'Curated by Srjan' : 'Hosted by a Creator, ' + esc(ex.wing || 'Art')}</span><h3>${esc(ex.title)}</h3><span class="by">${esc(ex.kind === 'curated' ? ex.tagline : 'By ' + ex.by)}</span><p>${esc(ex.text)}</p><span class="meta">${esc(exMeta(ex, true))}</span></div>`;
     $$('.cell', b).forEach((cell, k) => {
       const p = ex.works[k] || ex.works[0]; if (!p) return;
       resolvePainting(p).then(r => { const soft = r && preview(r.t0); if (soft) cell.style.background = `center/cover url("${soft}")`; });

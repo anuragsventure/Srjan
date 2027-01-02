@@ -6,7 +6,7 @@ body{background:#fff;background-image:none;background-blend-mode:normal}
 .overlay{background:#fff;background-image:none}
 .viewer-stage{background:radial-gradient(ellipse 70% 60% at 50% 38%,#ffffff,#f1f1ef 82%);background-blend-mode:normal}
 #nav.solid{background:#fff}
-.close{background:rgba(255,255,255,.95)}
+.close{background:#fff}
 .link-item{background:#fff}
 .page-view{animation:pageIn .55s var(--ease) both}
 @keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -196,3 +196,4 @@ button.plaque:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .room .count:empty{display:none}
 /* labels are in sentence case: a date such as "late 18th century" starts with a capital letter */
 .plaque small::first-letter,.specs dd::first-letter,.room .yrs::first-letter,.room-years::first-letter{text-transform:uppercase}
+#exMeta:empty{display:none}
