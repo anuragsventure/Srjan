@@ -1,8 +1,8 @@
 // Pictures: where each one is saved, its frame, its credit and how it is placed on the page.
-import { esc } from './text.js?v=839d6f4fe4';
-import { el } from './dom.js?v=839d6f4fe4';
-import { PREVIEWS } from './previews.js?v=839d6f4fe4';
-import { MANI } from './collection.js?v=839d6f4fe4';
+import { esc } from './text.js?v=ff6ee94a30';
+import { el } from './dom.js?v=ff6ee94a30';
+import { PREVIEWS } from './previews.js?v=ff6ee94a30';
+import { MANI } from './collection.js?v=ff6ee94a30';
 
 /* ───────── picture records: only from the saved list (images.js). There is no live search. ───────── */
 function resolveRecord(key) {

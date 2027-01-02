@@ -1,9 +1,9 @@
 // The application form for creators: host an exhibition, or feature work.
-import { esc, isEmail } from './text.js?v=839d6f4fe4';
-import { $, $$ } from './dom.js?v=839d6f4fe4';
-import { closeOv, openOv } from './overlays.js?v=839d6f4fe4';
-import { Store } from './backend.js?v=839d6f4fe4';
-import { isPicture, processFile, shrink, toBitmap } from './host-pictures.js?v=839d6f4fe4';
+import { esc, isEmail } from './text.js?v=ff6ee94a30';
+import { $, $$ } from './dom.js?v=ff6ee94a30';
+import { closeOv, openOv } from './overlays.js?v=ff6ee94a30';
+import { Store } from './backend.js?v=ff6ee94a30';
+import { isPicture, processFile, shrink, toBitmap } from './host-pictures.js?v=ff6ee94a30';
 
 const root = $('#hostForm'), form = $('#hf');
 let stepNo = 1, works = [], portrait = null, busy = false, needReset = true, mode = 'exhibition';

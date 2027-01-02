@@ -12,8 +12,8 @@ const saved = (p, store) => p.evaluate(st => new Promise(r => { const o = indexe
 
 test('forms', { concurrency: 4 }, async t => { await Promise.all([
   t.test('For creators is always in view; while applications are closed it says so and gives the Instagram page', async () => {
-    for (const [width, height, btn] of [[1280, 900, '#navHub'], [390, 844, '#navHub'], [390, 844, '#navHubM'], [320, 640, '#navHub']]) {
-      const p = await s.open('index.html', { viewport: { width, height } }); if (btn === '#navHubM') await p.click('#menuBtn'); await p.click(btn); await p.waitForFunction(() => /Applications are closed at present/i.test(document.querySelector('#hubClosed').innerText));
+    for (const [width, height] of [[1280, 900], [900, 700], [390, 844], [320, 640]]) {
+      const p = await s.open('index.html', { viewport: { width, height } }); if (width < 861) await p.click('#menuBtn'); await p.click('#navHubM'); await p.waitForFunction(() => /Applications are closed at present/i.test(document.querySelector('#hubClosed').innerText));
       assert.equal(await p.locator('#hubClosed a').getAttribute('href'), 'https://www.instagram.com/srjan.space'); assert.ok(await p.locator('.opt').first().isHidden()); assert.ok(await p.locator('#hostForm').isHidden());
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), width + ' wide');
     }
