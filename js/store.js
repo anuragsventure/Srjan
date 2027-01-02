@@ -86,6 +86,12 @@
     };
   }
 
+  /* files are removed through the Storage API; SQL may not delete them on Supabase */
+  async function removeFiles(id) {
+    const { data, error } = await sb.storage.from(BUCKET).list(id); if (error) throw error;
+    if (data && data.length) { const r = await sb.storage.from(BUCKET).remove(data.map(f => id + '/' + f.name)); if (r.error) throw r.error; }
+  }
+
   const Store = {
     live, demo: !live, maxWorks: C.maxWorks || 12, contactEmail: C.contactEmail || '', adminEmail: '',
 
@@ -168,11 +174,11 @@
         if ('featured' in patch) row.featured = patch.featured;
         if ('adminNote' in patch) row.admin_note = patch.adminNote;
         const { error } = await sb.from('exhibitions').update(row).eq('id', id); if (error) throw error;
+        if (patch.status === 'rejected') await removeFiles(id);
       },
       async remove(id) { await ensure();
         if (!live) return delOf('subs', id);
-        const { data: files } = await sb.storage.from(BUCKET).list(id);
-        if (files && files.length) await sb.storage.from(BUCKET).remove(files.map(f => id + '/' + f.name));
+        await removeFiles(id);
         const { error } = await sb.from('exhibitions').delete().eq('id', id); if (error) throw error;
       },
       async enquiries() { await ensure();

@@ -1,12 +1,12 @@
 // Exhibitions: the cards on the home page and the page of one exhibition.
-import { esc, norm, safeUrl } from './text.js?v=5fe941215e';
-import { $, $$, el } from './dom.js?v=5fe941215e';
-import { FEAT, byTitle } from './collection.js?v=5fe941215e';
-import { resolvePainting, sized } from './pictures.js?v=5fe941215e';
-import { lazy, reveal } from './observers.js?v=5fe941215e';
-import { doClose, openOv, setHash } from './overlays.js?v=5fe941215e';
-import { makeCard } from './cards.js?v=5fe941215e';
-import { startGallery } from './gallery3d.js?v=5fe941215e';
+import { esc, norm, safeUrl } from './text.js?v=caea941b6a';
+import { $, $$, el } from './dom.js?v=caea941b6a';
+import { FEAT, byTitle } from './collection.js?v=caea941b6a';
+import { resolvePainting, sized } from './pictures.js?v=caea941b6a';
+import { lazy, reveal } from './observers.js?v=caea941b6a';
+import { doClose, openOv, setHash } from './overlays.js?v=caea941b6a';
+import { makeCard } from './cards.js?v=caea941b6a';
+import { startGallery } from './gallery3d.js?v=caea941b6a';
 
 let EX = [], exFilter = 'curated', exLoadFail = false, current = null;
 export const exhibitionById = id => EX.find(x => x.id === id);

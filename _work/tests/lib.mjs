@@ -3,11 +3,12 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
 
-const require = createRequire(import.meta.url);
-export const { chromium } = require('playwright');
+/* uses a Chrome that is already on the computer; nothing is downloaded */
+const CHROME = [process.env.CHROME_PATH, '/opt/pw-browsers/chromium', '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(p => p && fs.existsSync(p));
+export const launch = () => { if (!CHROME) throw new Error('Chrome was not found. Set CHROME_PATH to its location.'); return chromium.launch({ executablePath: CHROME }); };
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 
@@ -26,3 +27,20 @@ export function serve(root = ROOT) {
 }
 /* tests never reach another host */
 export const blockWrites = ctx => ctx.route(u => u.hostname !== '127.0.0.1', r => r.abort());
+
+/* one server and one browser for a test file. open() gives a page that reports errors and requests to other hosts */
+export async function site() {
+  const { server, url } = await serve(), browser = await launch(), problems = [];
+  return {
+    url, problems,
+    async open(page = 'index.html', { enter = page.startsWith('index'), viewport = { width: 1280, height: 900 }, setup } = {}) {
+      const ctx = await browser.newContext({ viewport, serviceWorkers: 'block', reducedMotion: 'reduce' }); const p = await ctx.newPage(); p.setDefaultTimeout(8000);
+      p.on('pageerror', e => problems.push('error: ' + e.message));
+      await ctx.route(u => u.hostname !== '127.0.0.1', r => { problems.push('request to ' + r.request().url()); return r.abort(); });
+      if (setup) await setup(ctx);
+      await p.goto(url + '/' + page); if (enter) { await p.waitForFunction(() => window.__srjanReady); await p.click('#enter'); await p.locator('#intro.gone').waitFor({ state: 'attached' }); }
+      return p;
+    },
+    async close() { await browser.close(); server.close(); }
+  };
+}

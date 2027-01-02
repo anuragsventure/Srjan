@@ -1,10 +1,10 @@
 // Measures the first visit on a slow phone: 1.6 Mbit/s, 150 ms delay, processor slowed four times. Middle value of N runs.
 //   node _work/tests/measure.mjs <site folder> [more folders]
 import path from 'node:path';
-import { serve, chromium } from './lib.mjs';
+import { serve, launch } from './lib.mjs';
 const N = 5, mid = a => a.slice().sort((x, y) => x - y)[a.length >> 1];
 for (const dir of process.argv.slice(2)) {
-  const { server, url } = await serve(path.resolve(dir)); const browser = await chromium.launch(); const runs = [];
+  const { server, url } = await serve(path.resolve(dir)); const browser = await launch(); const runs = [];
   for (let i = 0; i < N; i++) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, serviceWorkers: 'block' });
     const page = await ctx.newPage(), cdp = await ctx.newCDPSession(page);

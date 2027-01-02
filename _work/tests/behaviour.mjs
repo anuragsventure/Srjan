@@ -4,7 +4,7 @@
 // The clock is fixed, so the work of the day and the hero wall are the same in both runs.
 import fs from 'node:fs';
 import path from 'node:path';
-import { serve, chromium, blockWrites } from './lib.mjs';
+import { serve, launch, blockWrites } from './lib.mjs';
 
 const DAY = new Date('2026-12-28T10:00:00Z');
 
@@ -63,7 +63,7 @@ function collect(part) {
 }
 
 export async function capture(root) {
-  const { server, url } = await serve(root); const browser = await chromium.launch(); const out = {};
+  const { server, url } = await serve(root); const browser = await launch(); const out = {};
   try {
     await Promise.all(['home', 'rooms', 'viewer'].flatMap(part => [['desktop', { width: 1280, height: 900 }], ['phone', { width: 390, height: 844 }]].map(async ([name, vp]) => {
       const { ctx, page, errors } = await open(browser, url + '/index.html', vp);

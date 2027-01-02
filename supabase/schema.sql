@@ -7,7 +7,8 @@
 --    with the service role. A visitor therefore cannot supply an id, a file path or someone else's data.
 --  * The admin signs in by email link. Only addresses listed in the table "admins" may read or change anything.
 --  * Public pages never see admin_note, email, phone or rights records. The gateway returns approved items only.
---  * Declining or deleting an exhibition deletes its files (trigger plus the gateway).
+--  * Declining or deleting an exhibition deletes its records here. The picture files are deleted through the Storage API, by the
+--    admin page and again by the function "notify-status": Supabase does not allow SQL to delete files.
 
 create extension if not exists pgcrypto;
 
@@ -21,7 +22,7 @@ alter table admins enable row level security;
 create or replace function is_admin() returns boolean language sql stable security definer set search_path = public as $$
   select exists (select 1 from admins a where a.email = lower(coalesce(auth.jwt() ->> 'email', '')))
 $$;
-revoke all on function is_admin() from public; grant execute on function is_admin() to authenticated;
+revoke all on function is_admin() from public, anon; grant execute on function is_admin() to authenticated;
 create policy "admins read admins" on admins for select using (is_admin());
 
 -- ---------- exhibitions ----------
@@ -97,7 +98,6 @@ create policy "admin all artworks" on artworks for all using (is_admin()) with c
 create policy "admin reads enquiries" on enquiries for select using (is_admin());
 create policy "admin deletes enquiries" on enquiries for delete using (is_admin());
 revoke all on all tables in schema public from anon;
-revoke all on all functions in schema public from anon;
 
 -- ---------- private storage ----------
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -107,34 +107,31 @@ on conflict (id) do update set public = false, file_size_limit = 6291456, allowe
 create policy "admin reads artworks bucket" on storage.objects for select using (bucket_id = 'artworks' and is_admin());
 create policy "admin deletes artworks bucket" on storage.objects for delete using (bucket_id = 'artworks' and is_admin());
 
--- ---------- delete the artist's files when an exhibition is declined or deleted ----------
-create or replace function purge_files(eid uuid) returns void language plpgsql security definer set search_path = public, storage as $$
+-- ---------- when an exhibition is declined, its picture records go at once ----------
+-- (When one is deleted, "on delete cascade" above removes everything linked to it.)
+create or replace function on_exhibition_declined() returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  delete from storage.objects where bucket_id = 'artworks' and (storage.foldername(name))[1] = eid::text;
-end $$;
-revoke all on function purge_files(uuid) from public;
-
-create or replace function on_exhibition_gone() returns trigger language plpgsql security definer set search_path = public, storage as $$
-begin
-  if tg_op = 'DELETE' then perform purge_files(old.id); return old; end if;
-  if tg_op = 'UPDATE' and new.status = 'rejected' and old.status <> 'rejected' then
-    perform purge_files(new.id);
-    delete from artworks where exhibition_id = new.id;      -- the records of the files go too
+  if new.status = 'rejected' and old.status <> 'rejected' then
+    delete from artworks where exhibition_id = new.id;
     update exhibitions set portrait_path = null where id = new.id;
   end if;
   return new;
 end $$;
-drop trigger if exists exhibitions_purge_del on exhibitions;
-create trigger exhibitions_purge_del after delete on exhibitions for each row execute function on_exhibition_gone();
-drop trigger if exists exhibitions_purge_rej on exhibitions;
-create trigger exhibitions_purge_rej after update of status on exhibitions for each row execute function on_exhibition_gone();
+drop trigger if exists exhibitions_declined on exhibitions;
+create trigger exhibitions_declined after update of status on exhibitions for each row execute function on_exhibition_declined();
 
 -- ---------- housekeeping: run daily (Supabase Dashboard, Database, Cron) ----------
 create or replace function housekeeping() returns void language sql security definer set search_path = public as $$
   delete from request_log where at < now() - interval '2 days';
   delete from enquiries where created_at < now() - interval '12 months';
 $$;
-revoke all on function housekeeping() from public;
+
+-- ---------- no visitor and no signed in person may call the internal functions ----------
+-- Supabase gives anon and authenticated the right to call every new function by name, so "from public" alone is not enough.
+-- Keep this block after the last function in this file.
+revoke all on function on_exhibition_declined() from public, anon, authenticated;
+revoke all on function housekeeping() from public, anon, authenticated;
+alter default privileges in schema public revoke execute on functions from public, anon, authenticated;
 
 -- ---------- after running this file, add the admin addresses (lower case), for example: ----------
 -- insert into admins (email, role) values ('owner@example.com', 'owner');

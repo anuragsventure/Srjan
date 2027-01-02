@@ -2,15 +2,15 @@
 // The provider is any service with a simple JSON email API. Set MAIL_API_URL, MAIL_API_KEY and MAIL_FROM.
 export type Mail = { subject: string; text: string };
 
-export async function mail(to: string, m: Mail): Promise<void> {
+export async function mail(to: string, m: Mail, env: (name: string) => string | undefined, fetch: typeof globalThis.fetch): Promise<void> {
   if (!to) return;
-  if (Deno.env.get('MAIL_ENABLED') !== 'true') { console.log('[mail disabled]', to, m.subject); return; }
-  const url = Deno.env.get('MAIL_API_URL'), key = Deno.env.get('MAIL_API_KEY'), from = Deno.env.get('MAIL_FROM');
+  if (env('MAIL_ENABLED') !== 'true') { console.log('mail is switched off, nothing was sent'); return; }
+  const url = env('MAIL_API_URL'), key = env('MAIL_API_KEY'), from = env('MAIL_FROM');
   if (!url || !key || !from) { console.error('mail is enabled but not configured'); return; }
   try {
     const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` }, body: JSON.stringify({ from, to: [to], subject: m.subject, text: m.text }) });
     if (!r.ok) console.error('mail failed', r.status);
-  } catch (e) { console.error('mail error', e); }
+  } catch (e) { console.error('mail error', e instanceof Error ? e.name : ''); }
 }
 
 const sign = '\nSrjan\nThe act of creation';

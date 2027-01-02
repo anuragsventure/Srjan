@@ -1,8 +1,20 @@
 {
   "name": "srjan-tools",
   "private": true,
-  "description": "Tools for building the Srjan gallery images. The website itself needs no build step.",
+  "description": "Tools and tests for the Srjan gallery. The website itself needs no build step.",
   "type": "module",
-  "engines": { "node": ">=20" },
-  "devDependencies": { "sharp": "0.33.5" }
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "node _work/tools/check-site.mjs && node _work/tools/test-licence.mjs",
+    "test": "node --test \"_work/tests/*.test.mjs\"",
+    "stamp": "node _work/tools/stamp.mjs",
+    "measure": "node _work/tests/measure.mjs ."
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "playwright-core": "1.63.0",
+    "sharp": "0.35.6"
+  }
 }
