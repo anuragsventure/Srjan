@@ -9,7 +9,7 @@ Everything lives in one GitHub repository: `anuragsventure/Srjan`.
 | What | Where |
 | --- | --- |
 | The Srjan website (pages, styles, scripts, data) | the top of this repository |
-| Collection data (works, creators, rooms, exhibitions) | `js/data.js`, `data-wings.js`, `data-more.js` |
+| Collection data (works, creators, rooms, exhibitions) | `js/data.js`, `data-wings.js`, `data-more.js`, `data-exhibitions.js` |
 | Saved pictures (four sizes of every work, WebP) | `img/w/` |
 | List of the saved pictures and their credits | `js/images.js` (written by the image build) |
 | Privacy and Disclaimers page | `legal.html` |

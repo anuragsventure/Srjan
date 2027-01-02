@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { slugOf as slug } from '../../js/app/text.js';
 
 const FIX = process.argv.includes('--fix');
 const read = f => fs.readFileSync(f, 'utf8');
@@ -13,7 +14,7 @@ const bad = m => problems.push(m);
 // ---- load the data files the way the browser does
 const win = {};
 const ctx = vm.createContext({ window: win, Date });
-for (const f of ['js/data.js', 'js/data-wings.js', 'js/data-more.js', 'js/images.js']) vm.runInContext(read(f), ctx, { filename: f });
+for (const f of ['js/data.js', 'js/data-wings.js', 'js/data-more.js', 'js/data-exhibitions.js', 'js/images.js']) vm.runInContext(read(f), ctx, { filename: f });
 const M = win.IMGS || {};
 const NOW = Date.now();
 const live = win.PAINTINGS.filter(p => M['p:' + p.t] && !(p.after && NOW < Date.parse(p.after)));
@@ -47,7 +48,6 @@ for (const [t, ids] of Object.entries(seen)) if (ids.length > 1) bad(`"${t}" is 
 for (const p of live) if (!seen[p.t]) bad(`"${p.t}" is in no exhibition`);
 
 // ---- 3. stable ids: titles must give unique slugs
-const slug = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const slugs = {};
 for (const p of live) { const s = slug(p.t); if (slugs[s]) bad(`"${p.t}" and "${slugs[s]}" give the same link name "${s}"`); slugs[s] = p.t; }
 
@@ -79,7 +79,7 @@ for (const f of html) { if (!/noindex/.test(read(f))) bad(`${f}: noindex is miss
 const deploy = read('.github/workflows/pages.yml');
 for (const need of ['sw.js', 'NOTICE.md', 'fonts', 'img', 'css', 'js']) if (!deploy.includes(need)) bad(`pages.yml does not copy ${need}`);
 if (/_work|supabase\//.test((deploy.match(/cp -r [^\n]*/) || [''])[0])) bad('pages.yml would publish _work or supabase');
-for (const f of [...html, ...fs.readdirSync('js').filter(x => x.endsWith('.js') && x !== 'images.js').map(x => 'js/' + x), 'css/style.css', 'css/fonts.css']) {
+for (const f of [...html, ...['js', 'js/app', 'css'].flatMap(d => fs.readdirSync(d).filter(x => /\.(js|css)$/.test(x) && x !== 'images.js').map(x => d + '/' + x))]) {
   const t = read(f);
   for (const m of t.matchAll(/(?:src|href)=["'](https?:\/\/[^"']+)["']/g)) { const u = m[1]; if (!/instagram\.com|commons\.wikimedia\.org|creativecommons\.org|wikipedia\.org|anuragsventure\.github\.io|github\.com/.test(u)) bad(`${f}: unexpected outside link ${u}`); }
   if (/document\.write/.test(t)) bad(`${f}: uses document.write`);

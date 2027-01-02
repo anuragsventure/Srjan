@@ -155,13 +155,6 @@ window.PAINTINGS.push(
     s: "The pattern is not printed or embroidered but woven into the cloth on the loom, one small motif at a time by two weavers working together. A single sari can take months." }
 );
 
-window.EXHIBITIONS.unshift({
-  id: "the-mughal-eye", title: "The Mughal Eye", thread: true, by: "Srjan Curators", tagline: "One court, seen as a painting, a city, a fort and a shawl.",
-  text: "Mughal taste ran through everything. The allegory in a court painting, the red sandstone of a royal city, the walls of a palace fort and the pattern of a Kashmir shawl all come from the same eye for symmetry, order and fine detail. Walk through them side by side to see how art, spaces and design shared one language.",
-  works: ["Jahangir Preferring a Sufi Shaikh to Kings", "Fatehpur Sikri", "Red Fort, Delhi", "Pashmina"]
-});
-
-
 /* ---------- Historic interiors (Spaces) ---------- */
 Object.assign(window.ARTISTS, {
   kachwaha: { n: "Kachwaha court builders", life: "16th to 17th century", from: "Amer, Rajasthan",
@@ -208,19 +201,6 @@ window.LINKS = [
   ["Madhubani Painting", "Phulkari", "Folk traditions carried by women"],
   ["Madhubani Painting", "Chikankari", "Folk traditions carried by women"]
 ];
-
-/* ---------- Threads: one theme across art, spaces and design ---------- */
-window.EXHIBITIONS.splice(1, 0,
-  { id: "thread-blue", title: "Blue", thread: true, by: "Srjan Curators", tagline: "One colour across art and design.",
-    text: "Prussian blue in a Japanese print, lapis ultramarine in a Dutch turban, a midnight sky in France and indigo on an English wallpaper. Blue was hard to make and costly, and each of these makers solved it in a different way.",
-    works: ["The Great Wave off Kanagawa", "Girl with a Pearl Earring", "The Starry Night", "Strawberry Thief"] },
-  { id: "thread-lamplight", title: "Working with Light", thread: true, by: "Srjan Curators", tagline: "Four makers who treated light as their main material.",
-    text: "A gaslit café, a beam through a tavern window, a glass lamp and a hall of mirrors lit by a few candles. Each uses a small light to build a whole room.",
-    works: ["Café Terrace at Night", "The Calling of Saint Matthew", "Tiffany Wisteria Lamp", "Sheesh Mahal, Amer Fort"] },
-  { id: "thread-pattern", title: "Pattern Everywhere", thread: true, by: "Srjan Curators", tagline: "Carved plaster, printed cotton, a woven carpet and tied and dyed silk.",
-    text: "Repeating pattern is how people have decorated nearly everything they touch. These four show four ways of doing it: carved plaster in a palace, a printed cotton, a woven carpet and a silk cloth dyed thread by thread.",
-    works: ["The Alhambra", "Strawberry Thief", "Ardabil Carpet", "Patola"] }
-);
 
 /* ---------- The walk: one guided tour that crosses all three wings ---------- */
 window.WALK = ["Hamsa Damayanti", "Hawa Mahal", "Kashmir Shawl", "Bani Thani", "Hall of Mirrors", "Tiffany Wisteria Lamp", "The Starry Night", "Red House", "Strawberry Thief", "The Great Wave off Kanagawa"];
