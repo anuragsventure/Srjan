@@ -1,11 +1,11 @@
 // The Art, Spaces and Design pages: one door for each room.
-import { esc } from './text.js?v=eb5dd7d165';
-import { $, el } from './dom.js?v=eb5dd7d165';
-import { PAINTINGS, ROOMS, FEAT, MANI, byRoom, wingOf } from './collection.js?v=eb5dd7d165';
-import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=eb5dd7d165';
-import { applyClosed } from './backend.js?v=eb5dd7d165';
-import { lazy, reveal } from './observers.js?v=eb5dd7d165';
-import { openRoom } from './room.js?v=eb5dd7d165';
+import { esc } from './text.js?v=c5bcf7527f';
+import { $, el } from './dom.js?v=c5bcf7527f';
+import { PAINTINGS, ROOMS, FEAT, MANI, byRoom, wingOf } from './collection.js?v=c5bcf7527f';
+import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=c5bcf7527f';
+import { applyClosed } from './backend.js?v=c5bcf7527f';
+import { lazy, reveal } from './observers.js?v=c5bcf7527f';
+import { openRoom } from './room.js?v=c5bcf7527f';
 
 /* works by living creators, set once they have loaded */
 export let SHOW = [];
@@ -51,7 +51,7 @@ function buildRooms() {
   const order = ROOMS.filter(r => !r.hidden && (r.wing || 'Art') === wing).filter(r => byRoom(r.id).length > 0).sort((a, b) => { const k = r => r.id === 'Indian Masters' ? 0 : /^Bharat/.test(r.id) ? 1 : 2; return k(a) - k(b); });
   order.forEach((r, i) => {
     const list = byRoom(r.id), b = el('button', 'room' + (r.id === 'Indian Masters' ? ' feature' : ''));
-    b.innerHTML = `<div class="room-bg"></div>${r.id === 'Indian Masters' ? '<span class="flag">Spotlight on India</span>' : ''}<span class="yrs">${esc(r.years)}</span><h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p><span class="count">${list.length} works</span>`;
+    b.innerHTML = `<div class="room-bg"></div>${r.id === 'Indian Masters' ? '<span class="flag">Spotlight on India</span>' : ''}<span class="yrs">${esc(r.years)}</span><h3>${esc(r.name)}</h3><p>${esc(r.blurb)}</p><span class="count">${list.length} ${list.length === 1 ? 'work' : 'works'}</span>`;
     b.addEventListener('click', () => openRoom({ id: r.id }));
     g.appendChild(b); reveal(b, (i % 4) * 70);
     lazyCover(b, list);

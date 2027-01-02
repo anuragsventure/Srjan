@@ -1,13 +1,13 @@
 // The menu, the phone tab bar, keyboard shortcuts, and the pages: home, Art, Spaces and Design.
-import { $, $$ } from './dom.js?v=eb5dd7d165';
-import { applyClosed } from './backend.js?v=eb5dd7d165';
-import { closeOv, currentRoute, doClose, openOv, setRoute, topOverlay } from './overlays.js?v=eb5dd7d165';
-import { reveal } from './observers.js?v=eb5dd7d165';
-import { renderWingPage, setWing } from './wings.js?v=eb5dd7d165';
-import { openRoom } from './room.js?v=eb5dd7d165';
-import { viewerKey } from './viewer.js?v=eb5dd7d165';
-import { tourStep } from './tour.js?v=eb5dd7d165';
-import { openApplication } from './host.js?v=eb5dd7d165';
+import { $, $$ } from './dom.js?v=c5bcf7527f';
+import { applyClosed } from './backend.js?v=c5bcf7527f';
+import { closeOv, currentRoute, doClose, openOv, setRoute, topOverlay } from './overlays.js?v=c5bcf7527f';
+import { reveal } from './observers.js?v=c5bcf7527f';
+import { renderWingPage, setWing } from './wings.js?v=c5bcf7527f';
+import { openRoom } from './room.js?v=c5bcf7527f';
+import { viewerKey } from './viewer.js?v=c5bcf7527f';
+import { tourStep } from './tour.js?v=c5bcf7527f';
+import { openApplication } from './host.js?v=c5bcf7527f';
 
 const openSearch = () => openRoom({ all: true, search: true });
 const nav = $('#nav'); let lastY = 0;

@@ -248,5 +248,37 @@
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "by": "Binarystring",
   "reason": "The tower or painting is in the public domain, but the picture has its own licence on Wikimedia Commons"
+ },
+ "p:Banarasi Sari": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The weaver and the photographer are not named, so the rights cannot be shown"
+ },
+ "p:Kolhapuri Chappal": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The picture shows a late twentieth century object by an unnamed maker"
+ },
+ "p:Kundan Jewellery": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The object is dated only 1800 to 1950 and its maker is not named"
+ },
+ "p:Three Girls": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The painting may still be in copyright in the United States"
+ },
+ "p:The Bride's Toilet": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The painting may still be in copyright in the United States"
+ },
+ "p:Taj Mahal": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: The photographer does not allow use on Facebook"
+ },
+ "p:The Colosseum": {
+  "skip": true,
+  "reason": "Removed to avoid any rights risk: Italian heritage law asks for permission and a fee for commercial use of such pictures"
+ },
+ "a:Amrita Sher Gil": {
+  "skip": true,
+  "reason": "Removed with its works"
  }
 }

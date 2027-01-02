@@ -20,16 +20,6 @@ window.IMGS = {
   "lic": "CC BY 2.5",
   "licUrl": "https://creativecommons.org/licenses/by/2.5"
  },
- "a:Amrita Sher Gil": {
-  "s": "img/w/a-shergil",
-  "w": 320,
-  "h": 320,
-  "file": "Amrita Sher-Gil 2.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AAmrita_Sher-Gil_2.jpg",
-  "by": "Unknown author Unknown author probably Umrao Singh Sher-Gil (1870–1954)",
-  "lic": "Public domain",
-  "licUrl": ""
- },
  "a:Antoni Gaudi": {
   "s": "img/w/a-gaudi",
   "w": 320,
@@ -730,16 +720,6 @@ window.IMGS = {
   "lic": "Public domain",
   "licUrl": ""
  },
- "p:Banarasi Sari": {
-  "s": "img/w/banarasi-sari",
-  "w": 917,
-  "h": 660,
-  "file": "'Sari' from Varanasi (north-central India), silk and gold-wrapped silk yarn with supplementary weft brocade.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3A'Sari'_from_Varanasi_(north-central_India)%2C_silk_and_gold-wrapped_silk_yarn_with_supplementary_weft_brocade.jpg",
-  "by": "Unknown author Unknown author",
-  "lic": "Public domain",
-  "licUrl": ""
- },
  "p:Bani Thani": {
   "s": "img/w/bani-thani",
   "w": 800,
@@ -1300,16 +1280,6 @@ window.IMGS = {
   "lic": "CC BY-SA 4.0",
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
  },
- "p:Kolhapuri Chappal": {
-  "s": "img/w/kolhapuri-chappal",
-  "w": 1600,
-  "h": 1789,
-  "file": "Indian chappal, Kolhapur, late 20th century - Bata Shoe Museum - DSC00445.JPG",
-  "page": "https://commons.wikimedia.org/wiki/File%3AIndian_chappal%2C_Kolhapur%2C_late_20th_century_-_Bata_Shoe_Museum_-_DSC00445.JPG",
-  "by": "Daderot",
-  "lic": "CC0",
-  "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
- },
  "p:Konark Sun Temple": {
   "s": "img/w/konark-sun-temple",
   "w": 1600,
@@ -1319,16 +1289,6 @@ window.IMGS = {
   "by": "Subham9423",
   "lic": "CC BY-SA 4.0",
   "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
- },
- "p:Kundan Jewellery": {
-  "s": "img/w/kundan-jewellery",
-  "w": 1600,
-  "h": 1439,
-  "file": "British Museum The Islamic world Necklace Kundan India 21022019 7703.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3ABritish_Museum_The_Islamic_world_Necklace_Kundan_India_21022019_7703.jpg",
-  "by": "Vassil",
-  "lic": "CC0",
-  "licUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
  "p:La Grande Odalisque": {
   "s": "img/w/la-grande-odalisque",
@@ -1780,16 +1740,6 @@ window.IMGS = {
   "lic": "Public domain",
   "licUrl": ""
  },
- "p:Taj Mahal": {
-  "s": "img/w/taj-mahal",
-  "w": 1600,
-  "h": 1052,
-  "file": "Taj Mahal (Edited).jpeg",
-  "page": "https://commons.wikimedia.org/wiki/File%3ATaj_Mahal_(Edited).jpeg",
-  "by": "Yann ; edited by Jim Carter",
-  "lic": "CC BY-SA 4.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
- },
  "p:Temple of Heaven": {
   "s": "img/w/temple-of-heaven",
   "w": 1600,
@@ -1860,16 +1810,6 @@ window.IMGS = {
   "lic": "Public domain",
   "licUrl": ""
  },
- "p:The Bride's Toilet": {
-  "s": "img/w/the-bride-s-toilet",
-  "w": 1600,
-  "h": 944,
-  "file": "Amrita Sger-Gil Bride's Toilet.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AAmrita_Sger-Gil_Bride's_Toilet.jpg",
-  "by": "Amrita Sher-Gil",
-  "lic": "Public domain",
-  "licUrl": ""
- },
  "p:The Calling of Saint Matthew": {
   "s": "img/w/the-calling-of-saint-matthew",
   "w": 1600,
@@ -1889,16 +1829,6 @@ window.IMGS = {
   "by": "Paul Cézanne",
   "lic": "Public domain",
   "licUrl": ""
- },
- "p:The Colosseum": {
-  "s": "img/w/the-colosseum",
-  "w": 1600,
-  "h": 1121,
-  "file": "Colosseo 2020.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AColosseo_2020.jpg",
-  "by": "FeaturedPics",
-  "lic": "CC BY-SA 4.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "p:The Creation of Adam": {
   "s": "img/w/the-creation-of-adam",
@@ -2167,16 +2097,6 @@ window.IMGS = {
   "file": "Vincent van Gogh - The yellow house ('The street').jpg",
   "page": "https://commons.wikimedia.org/wiki/File%3AVincent_van_Gogh_-_The_yellow_house_('The_street').jpg",
   "by": "Vincent van Gogh",
-  "lic": "Public domain",
-  "licUrl": ""
- },
- "p:Three Girls": {
-  "s": "img/w/three-girls",
-  "w": 1600,
-  "h": 2203,
-  "file": "Amrita Sher-Gil Group of Three Girls.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AAmrita_Sher-Gil_Group_of_Three_Girls.jpg",
-  "by": "Amrita Sher-Gil",
   "lic": "Public domain",
   "licUrl": ""
  },
