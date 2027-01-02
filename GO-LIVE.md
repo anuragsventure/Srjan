@@ -73,7 +73,7 @@ The site is marked private for search engines while it is a preview. When you ar
 
 1. **Database and admin sign in.** Follow the section "Go live" in `README.md`. It creates the free database, adds the keys to `js/config.js`, and sets your admin email. Until this is done, the application forms and the admin page work only in demo mode, on one device.
 2. **Sign in address.** In the database settings, set the site address to your new domain so that the sign in link in the email opens the right page.
-3. **Contact details.** On `legal.html`, add the name of the Grievance Officer and a real email address in clause 6.5, and replace the Instagram contact with that email if you wish.
+3. **Contact details.** `legal.html` says that Srjan is not a company, has no email address and has named no Grievance Officer, and gives Instagram as the contact. When any of these changes, update clauses 1.1A, 6.2 and 6.5.
 4. **A lawyer.** Ask an Indian lawyer to read `legal.html` once. It was written with care, but only a lawyer can confirm it for your business.
 5. **Pictures.** Open `_work/tools/image-report.json` and check that no work you care about was dropped.
 
