@@ -1,15 +1,15 @@
 // The room page: a list of works with search, filters and sorting.
-import { esc, norm } from './text.js?v=e665271050';
-import { $ } from './dom.js?v=e665271050';
-import { PAINTINGS, FEAT, akey, byRoom, roomById, wingOf } from './collection.js?v=e665271050';
-import { FILTERS, regionOf, typeOf } from './filters.js?v=e665271050';
-import { isOpen, openOv } from './overlays.js?v=e665271050';
-import { favs } from './favourites.js?v=e665271050';
-import { makeCard } from './cards.js?v=e665271050';
-import { applyClosed } from './backend.js?v=e665271050';
-import { SHOW } from './wings.js?v=e665271050';
-import { startGallery } from './gallery3d.js?v=e665271050';
-import { openHub } from './navigation.js?v=e665271050';
+import { esc, norm } from './text.js?v=ddde269a17';
+import { $ } from './dom.js?v=ddde269a17';
+import { PAINTINGS, FEAT, akey, byRoom, roomById, wingOf } from './collection.js?v=ddde269a17';
+import { FILTERS, regionOf, typeOf } from './filters.js?v=ddde269a17';
+import { isOpen, openOv } from './overlays.js?v=ddde269a17';
+import { favs } from './favourites.js?v=ddde269a17';
+import { makeCard } from './cards.js?v=ddde269a17';
+import { applyClosed } from './backend.js?v=ddde269a17';
+import { SHOW } from './wings.js?v=ddde269a17';
+import { startGallery } from './gallery3d.js?v=ddde269a17';
+import { openHub } from './navigation.js?v=ddde269a17';
 
 let shown = [];
 const CLOSED = Object.fromEntries([['Art', 'works by living artists'], ['Spaces', 'homes and interiors by living architects and designers'], ['Design', 'furniture, objects and textiles by living designers and makers']].map(([w, t]) => [w, `This room is for ${t}. Applications are closed at present.`]));
@@ -51,7 +51,7 @@ export function openRoom(spec) {
     $('#rmEyebrow').textContent = 'My Collection'; $('#rmTitle').textContent = 'Saved Works'; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = 'Paintings you have saved on this device.';
   } else {
     R.base = spec.wing ? PAINTINGS.filter(p => wingOf(p) === spec.wing) : PAINTINGS.slice();
-    $('#rmEyebrow').textContent = spec.search ? 'Search' : 'Srjan'; $('#rmTitle').textContent = spec.wing ? `All ${spec.wing} Works` : 'All Works'; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = spec.wing ? `Every ${spec.wing} work on Srjan, ${R.base.length} in all.` : `Every work on Srjan, ${PAINTINGS.length} in all.`;
+    $('#rmEyebrow').textContent = spec.search ? 'Search' : 'Srjan'; $('#rmTitle').textContent = spec.wing ? `All ${spec.wing} Works` : 'All Works'; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = spec.wing ? `Every ${spec.wing} work on Srjan.` : 'Every work on Srjan.';
   }
   $('#rmYears').hidden = !$('#rmYears').textContent;
   fillArtistSelect(R.spec.saved ? PAINTINGS : R.base); setupFilters();
