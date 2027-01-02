@@ -1,8 +1,8 @@
 // Asking Srjan for an introduction to the creator of a work.
-import { isEmail } from './text.js?v=2e1def40d4';
-import { $, $$, toast } from './dom.js?v=2e1def40d4';
-import { closeOv, openOv } from './overlays.js?v=2e1def40d4';
-import { Store } from './backend.js?v=2e1def40d4';
+import { isEmail } from './text.js?v=64bf9b3ba3';
+import { $, $$, toast } from './dom.js?v=64bf9b3ba3';
+import { closeOv, openOv } from './overlays.js?v=64bf9b3ba3';
+import { Store } from './backend.js?v=64bf9b3ba3';
 
 let enqWork = null;
 export function openEnquiry(p) {
@@ -20,5 +20,5 @@ $('#enqForm').addEventListener('submit', async e => {
     await Store.enquire({ exhibitionId: enqWork.exId, exhibitionTitle: enqWork.exTitle, workId: String(enqWork.id), workTitle: enqWork.t, name, email, message: f.message.value.trim() });
     closeOv($('#enquiry')); toast(Store.demo ? 'Demo mode: request saved on this device' : 'Your request has been sent');
   } catch (x) { err.textContent = 'Sorry, the request could not be sent. Please try again.'; err.hidden = false; }
-  btn.disabled = false; btn.textContent = 'Send request';
+  btn.disabled = false; btn.textContent = 'Send Request';
 });

@@ -1,16 +1,16 @@
 // One framed work with its label. opts.list is the set the viewer steps through.
-import { esc } from './text.js?v=2e1def40d4';
-import { $, el } from './dom.js?v=2e1def40d4';
-import { roomById } from './collection.js?v=2e1def40d4';
-import { frameFor, paintInto } from './pictures.js?v=2e1def40d4';
-import { lazy, reveal } from './observers.js?v=2e1def40d4';
-import { openViewer } from './viewer.js?v=2e1def40d4';
+import { esc } from './text.js?v=64bf9b3ba3';
+import { $, el } from './dom.js?v=64bf9b3ba3';
+import { roomById } from './collection.js?v=64bf9b3ba3';
+import { frameFor, paintInto } from './pictures.js?v=64bf9b3ba3';
+import { lazy, reveal } from './observers.js?v=64bf9b3ba3';
+import { openViewer } from './viewer.js?v=64bf9b3ba3';
 
 export function makeCard(p, i, opts) {
   const c = el('div', 'card');
   c.dataset.key = p.custom ? 'c:' + p.id : p.t;
   c.innerHTML = `<div class="frame ${frameFor(p)}"><div class="mat"><div class="art"><img alt="" decoding="async" draggable="false"></div></div></div>
-    ${p.custom && p.introOk ? '<span class="tag">Open to introductions</span>' : ''}
+    ${p.custom && p.introOk ? '<span class="tag">Open to Introductions</span>' : ''}
     <button type="button" class="plaque" aria-label="${esc('Open ' + p.t + ' by ' + p.artist.n)}"><strong>${esc(p.t)}</strong><span>${esc(p.artist.n)}</span><small>${esc(p.y)}</small></button>`;
   const art = $('.art', c), img = $('img', c);
   img.alt = p.t + ' by ' + p.artist.n;

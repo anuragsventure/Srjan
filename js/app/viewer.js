@@ -1,14 +1,14 @@
 // The page of one work.
-import { esc } from './text.js?v=2e1def40d4';
-import { $, el, toast } from './dom.js?v=2e1def40d4';
-import { LINKMAP, byTitle, roomById } from './collection.js?v=2e1def40d4';
-import { creditOf, fallbackHtml, frameFor, resolvePainting, sized } from './pictures.js?v=2e1def40d4';
-import { clearHash, isOpen, openOv, setHash } from './overlays.js?v=2e1def40d4';
-import { isZoomed, resetZoom, vImg, vWrap, zoomBy } from './zoom.js?v=2e1def40d4';
-import { favs, toggleFav } from './favourites.js?v=2e1def40d4';
-import { openArtist } from './artists.js?v=2e1def40d4';
-import { exhibitionById, openExhibition } from './exhibitions.js?v=2e1def40d4';
-import { openEnquiry } from './enquiry.js?v=2e1def40d4';
+import { esc } from './text.js?v=64bf9b3ba3';
+import { $, el, toast } from './dom.js?v=64bf9b3ba3';
+import { LINKMAP, byTitle, roomById } from './collection.js?v=64bf9b3ba3';
+import { creditOf, fallbackHtml, frameFor, resolvePainting, sized } from './pictures.js?v=64bf9b3ba3';
+import { clearHash, isOpen, openOv, setHash } from './overlays.js?v=64bf9b3ba3';
+import { isZoomed, resetZoom, vImg, vWrap, zoomBy } from './zoom.js?v=64bf9b3ba3';
+import { favs, toggleFav } from './favourites.js?v=64bf9b3ba3';
+import { openArtist } from './artists.js?v=64bf9b3ba3';
+import { exhibitionById, openExhibition } from './exhibitions.js?v=64bf9b3ba3';
+import { openEnquiry } from './enquiry.js?v=64bf9b3ba3';
 
 const V = { p: null, list: [], canOpenEx: true };
 export function openViewer(p, list) {
@@ -31,7 +31,7 @@ function loadViewer(p) {
   $('#vDateRow').hidden = !p.y; $('#vDate').textContent = p.y || ''; $('#vMedRow').hidden = !p.med; $('#vMed').textContent = p.med || '';
   $('#vDimRow').hidden = !(cu && p.dimensions); $('#vDim').textContent = p.dimensions || '';
   $('#vLoc').textContent = cu ? 'Exhibited on Srjan' : p.loc;
-  $('#vStoryHead').textContent = cu ? 'About the work' : 'The story'; $('#vStory').textContent = p.s; $('#vStory').hidden = !p.s; $('#vStoryHead').hidden = !p.s;
+  $('#vStoryHead').textContent = cu ? 'About the Work' : 'The Story'; $('#vStory').textContent = p.s; $('#vStory').hidden = !p.s; $('#vStoryHead').hidden = !p.s;
   $('#vLookBox').hidden = !p.lc; if (p.lc) $('#vLook').textContent = p.lc;
   const lk = cu ? [] : (LINKMAP[p.t] || []).map(x => ({ p: byTitle(x.t), why: x.why })).filter(x => x.p);
   const ll = $('#vLinkList'); ll.innerHTML = ''; $('#vLinks').hidden = !lk.length;
