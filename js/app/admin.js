@@ -1,6 +1,6 @@
 /* Srjan admin: review, approve, decline, feature */
-import { esc } from './text.js?v=f53ab493ce';
-import { $, $$ } from './dom.js?v=f53ab493ce';
+import { esc } from './text.js?v=839d6f4fe4';
+import { $, $$ } from './dom.js?v=839d6f4fe4';
 
 const A = window.SrjanStore.admin, S = window.SrjanStore;
 let tab = 'pending', tt;

@@ -1,8 +1,8 @@
 // The top of the home page: the work of the day and the moving wall behind it.
-import { $ } from './dom.js?v=f53ab493ce';
-import { MANI, PAINTINGS } from './collection.js?v=f53ab493ce';
-import { frameFor, paintInto, resolvePainting, setCreditLine, setSize, sized } from './pictures.js?v=f53ab493ce';
-import { openViewer } from './viewer.js?v=f53ab493ce';
+import { $ } from './dom.js?v=839d6f4fe4';
+import { MANI, PAINTINGS } from './collection.js?v=839d6f4fe4';
+import { frameFor, paintInto, resolvePainting, setCreditLine, setSize, sized } from './pictures.js?v=839d6f4fe4';
+import { openViewer } from './viewer.js?v=839d6f4fe4';
 
 export function buildReel() {
   const box = $('#heroReel'); if (!box) return;

@@ -1,13 +1,13 @@
 // The menu, the phone tab bar, keyboard shortcuts, and the pages: home, Art, Spaces and Design.
-import { $, $$ } from './dom.js?v=f53ab493ce';
-import { applyClosed } from './backend.js?v=f53ab493ce';
-import { closeOv, currentRoute, doClose, openOv, setRoute, topOverlay } from './overlays.js?v=f53ab493ce';
-import { reveal } from './observers.js?v=f53ab493ce';
-import { renderWingPage, setWing } from './wings.js?v=f53ab493ce';
-import { openRoom } from './room.js?v=f53ab493ce';
-import { viewerKey } from './viewer.js?v=f53ab493ce';
-import { tourStep } from './tour.js?v=f53ab493ce';
-import { openApplication } from './host.js?v=f53ab493ce';
+import { $, $$ } from './dom.js?v=839d6f4fe4';
+import { applyClosed } from './backend.js?v=839d6f4fe4';
+import { closeOv, currentRoute, doClose, openOv, setRoute, topOverlay } from './overlays.js?v=839d6f4fe4';
+import { reveal } from './observers.js?v=839d6f4fe4';
+import { renderWingPage, setWing } from './wings.js?v=839d6f4fe4';
+import { openRoom } from './room.js?v=839d6f4fe4';
+import { viewerKey } from './viewer.js?v=839d6f4fe4';
+import { tourStep } from './tour.js?v=839d6f4fe4';
+import { openApplication } from './host.js?v=839d6f4fe4';
 
 const openSearch = () => openRoom({ all: true, search: true });
 const nav = $('#nav'); let lastY = 0;
@@ -20,7 +20,9 @@ const menu = $('#menuBtn');
 const closeMenu = () => { $('#navlinks').classList.remove('open'); menu.setAttribute('aria-expanded', false); };
 menu.onclick = () => { const o = $('#navlinks').classList.toggle('open'); menu.setAttribute('aria-expanded', o); };
 const hub = $('#artistHub');
-export function openHub() { if (!applyClosed()) openOv(hub); }
+/* while applications are closed the page says so, and gives the Instagram page as the way to reach Srjan */
+export function openHub() { const shut = applyClosed(); $('#hubOpen').hidden = shut; $('#hubClosed').hidden = !shut; openOv(hub); }
+$('#navHubM').onclick = e => { e.preventDefault(); closeMenu(); openHub(); };
 $$('.opt', hub).forEach(b => b.addEventListener('click', () => { doClose(hub); openApplication(b.dataset.mode); }));
 $$('#navlinks a').forEach(x => x.addEventListener('click', e => {
   closeMenu();

@@ -84,16 +84,28 @@ test('the site', together, async t => { await Promise.all([
   }),
   t.test('the 3D walk of all works keeps only the near pictures', async () => {
     const p = await s.open('index.html', { viewport: { width: 390, height: 844 } }); await p.evaluate(() => document.querySelector('#searchBtn').click()); await p.locator('#rmTour').click(); await p.locator('#g3.open').waitFor();
-    const held = () => p.evaluate(() => document.querySelectorAll('#g3Wall img[src]').length), here = () => p.waitForFunction(() => { const i = document.querySelector('#g3Wall .on img'); return i && i.naturalWidth > 0 && document.querySelector('#g3Title').textContent === i.alt; });
+    const held = () => p.evaluate(() => document.querySelectorAll('#g3Wall img[src^="img/"]').length), here = () => p.waitForFunction(() => { const i = document.querySelector('#g3Wall .on img'); return i && i.naturalWidth > 100 && document.querySelector('#g3Title').textContent === i.alt; });
     await here(); for (let i = 0; i < 12; i++) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(60); } await p.waitForTimeout(900); await here(); assert.ok(await held() <= 10, String(await held()));
     await p.keyboard.press('Escape'); await p.locator('#g3').waitFor({ state: 'hidden' }); assert.equal(await held(), 0);
   }),
-  t.test('no empty rooms or tabs, no admin link, and the same number of creators everywhere', async () => {
-    const p = await s.open(); assert.ok(await p.locator('#exTabs').isHidden()); assert.ok(await p.locator('#exGrid .ex-card').count() > 0); assert.equal(await p.locator('a[href*="admin"]').count(), 0);
-    for (const r of ['art', 'spaces', 'design']) { await wing(p, r); assert.ok(!/Open call|Waiting|Be the first|Living Spaces/i.test(await p.locator('#page-wing').innerText()), r); }
+  t.test('the rooms for living creators are in view, lead to Instagram while closed, and the numbers of creators agree', async () => {
+    const p = await s.open(); assert.ok(await p.locator('#exGrid .ex-card').count() > 0); assert.equal(await p.locator('a[href*="admin"]').count(), 0);
+    await p.click('#tabArtist'); await p.click('#exGrid [data-host]'); await p.locator('#artistHub.open').waitFor(); await p.keyboard.press('Escape');
+    for (const [r, name] of [['art', 'Featured Artists'], ['spaces', 'Living Spaces'], ['design', 'Featured Designers']]) {
+      await p.evaluate(() => scrollTo(0, 0)); await wing(p, r); await p.locator('#roomsGrid > button', { hasText: name }).click(); await p.locator('#rmEmptyText').waitFor(); assert.match(await p.locator('#rmEmptyText').innerText(), /Applications are closed at present/);
+      await p.click('#rmApply'); await p.locator('#hubClosed').waitFor(); await p.keyboard.press('Escape'); await p.locator('#artistHub').waitFor({ state: 'hidden' }); await p.keyboard.press('Escape'); await p.locator('#room').waitFor({ state: 'hidden' }); await p.waitForTimeout(600);
+    }
     await p.click('#searchBtn'); assert.equal(await p.locator('#rartist option').count() - 1, await p.locator('#artistsGrid > button').count());
-    const d = await s.open('index.html?demo=1'); await wing(d, 'design'); assert.equal(await d.locator('.room.opencall').count(), 1, 'the open call returns once creators can apply');
   }),
+  t.test('on a slow or broken connection a soft picture stands in every cover and every 3D frame, and a failed picture is asked for again', async () => {
+    let cut = true; const p = await s.open('index.html#art', { viewport: { width: 390, height: 664 }, setup: c => c.route('**/img/w/**', r => (cut ? r.abort() : r.continue()).catch(() => {})) });
+    assert.equal(await p.evaluate(() => [...document.querySelectorAll('#roomsGrid > button:not(.opencall) .room-bg')].filter(b => !b.style.backgroundImage.includes('data:image')).length), 0);
+    await p.locator('#roomsGrid > button').nth(1).click(); await p.locator('#rmTour').click(); await p.locator('#g3.open').waitFor();
+    const r = await p.evaluate(() => { const i = document.querySelector('#g3Wall .on img'), b = i.getBoundingClientRect(), c = document.querySelector('#g3 .close').getBoundingClientRect(); return { soft: i.src.startsWith('data:') && i.naturalWidth > 0, w: b.width, clear: b.top - c.bottom, foot: document.querySelector('.g3-foot').getBoundingClientRect().bottom - innerHeight }; });
+    assert.ok(r.soft && r.w > 120 && r.clear >= 0 && r.foot <= 1, JSON.stringify(r));
+    cut = false; await p.waitForFunction(() => document.querySelector('#g3Wall .on img').naturalWidth > 100, null, { timeout: 15000 }); s.problems.splice(0, 1e3, ...s.problems.filter(x => !/ERR_FAILED|img\/w/.test(x)));
+  }),
+  t.test('every work has its soft picture', async () => { const p = await s.open(); assert.deepEqual(await p.evaluate(async () => { const { PREVIEWS } = await import('./js/app/previews.js'); return Object.entries(window.IMGS).filter(([k, e]) => k[0] === 'p' && !PREVIEWS[e.s.replace('img/w/', '')]).map(([k]) => k); }), []); }),
   t.test('every work of the day has a frame of its own shape, on a phone and on a desktop', async () => {
     await Promise.all([[390, 844], [1280, 900]].map(async ([width, height]) => {
       const p = await s.open('index.html', { viewport: { width, height } }), seen = new Set();

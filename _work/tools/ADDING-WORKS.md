@@ -42,3 +42,5 @@ A lead picture whose address contains `/wikipedia/commons/` is free. One contain
 ## Honest limits
 
 The pictures and rights are checked by the build. The stories are written from reliable general knowledge and checked against Wikipedia, but they have not been reviewed by an art historian. That review is a good idea before a large public launch.
+
+After the pictures are made, run `node _work/tools/previews.mjs`, then `node _work/tools/stamp.mjs`. The first makes the soft copy that shows while a picture loads.

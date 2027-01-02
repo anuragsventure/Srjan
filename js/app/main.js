@@ -1,15 +1,15 @@
 // Starts the site: the Enter page, shared links, and building the home page.
-import { $ } from './dom.js?v=f53ab493ce';
-import { MANI, PAINTINGS } from './collection.js?v=f53ab493ce';
-import { Store, applyClosed } from './backend.js?v=f53ab493ce';
-import { releaseLazy } from './observers.js?v=f53ab493ce';
-import { buildArtists } from './artists.js?v=f53ab493ce';
-import { buildFeatured, buildReel } from './hero.js?v=f53ab493ce';
-import { saveFavs } from './favourites.js?v=f53ab493ce';
-import { openViewer } from './viewer.js?v=f53ab493ce';
-import { communityEx, curatedEx, exhibitionById, openExhibition, showExhibitions, showcaseWorks } from './exhibitions.js?v=f53ab493ce';
-import { goto, isWingRoute, parseRoute } from './navigation.js?v=f53ab493ce';
-import { renderWingPage, setShowcase } from './wings.js?v=f53ab493ce';
+import { $ } from './dom.js?v=839d6f4fe4';
+import { MANI, PAINTINGS } from './collection.js?v=839d6f4fe4';
+import { Store } from './backend.js?v=839d6f4fe4';
+import { releaseLazy } from './observers.js?v=839d6f4fe4';
+import { buildArtists } from './artists.js?v=839d6f4fe4';
+import { buildFeatured, buildReel } from './hero.js?v=839d6f4fe4';
+import { saveFavs } from './favourites.js?v=839d6f4fe4';
+import { openViewer } from './viewer.js?v=839d6f4fe4';
+import { communityEx, curatedEx, exhibitionById, openExhibition, showExhibitions, showcaseWorks } from './exhibitions.js?v=839d6f4fe4';
+import { goto, isWingRoute, parseRoute } from './navigation.js?v=839d6f4fe4';
+import { renderWingPage, setShowcase } from './wings.js?v=839d6f4fe4';
 
 function dust() {
   const cv = $('#dust'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -49,7 +49,6 @@ async function init() {
   /* its address is set a moment after this, so "complete" cannot be asked here: a picture without an address counts as complete */
   fi.addEventListener('load', startReel); fi.addEventListener('error', startReel); setTimeout(startReel, 4000);
   showExhibitions(curatedEx());
-  if (applyClosed()) document.body.classList.add('no-apply');
   $('#enter').onclick = enter;
   /* Every new visit starts at the Enter page. In the same tab it is not asked again: reload, the Back button, another link. */
   let seen = false; try { seen = sessionStorage.getItem('srjan.entered') === '1'; } catch (e) { }

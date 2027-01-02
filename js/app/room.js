@@ -1,16 +1,18 @@
 // The room page: a list of works with search, filters and sorting.
-import { esc, norm } from './text.js?v=f53ab493ce';
-import { $ } from './dom.js?v=f53ab493ce';
-import { PAINTINGS, FEAT, akey, byRoom, roomById, wingOf } from './collection.js?v=f53ab493ce';
-import { FILTERS, regionOf, typeOf } from './filters.js?v=f53ab493ce';
-import { isOpen, openOv } from './overlays.js?v=f53ab493ce';
-import { favs } from './favourites.js?v=f53ab493ce';
-import { makeCard } from './cards.js?v=f53ab493ce';
-import { SHOW } from './wings.js?v=f53ab493ce';
-import { startGallery } from './gallery3d.js?v=f53ab493ce';
-import { openHub } from './navigation.js?v=f53ab493ce';
+import { esc, norm } from './text.js?v=839d6f4fe4';
+import { $ } from './dom.js?v=839d6f4fe4';
+import { PAINTINGS, FEAT, akey, byRoom, roomById, wingOf } from './collection.js?v=839d6f4fe4';
+import { FILTERS, regionOf, typeOf } from './filters.js?v=839d6f4fe4';
+import { isOpen, openOv } from './overlays.js?v=839d6f4fe4';
+import { favs } from './favourites.js?v=839d6f4fe4';
+import { makeCard } from './cards.js?v=839d6f4fe4';
+import { applyClosed } from './backend.js?v=839d6f4fe4';
+import { SHOW } from './wings.js?v=839d6f4fe4';
+import { startGallery } from './gallery3d.js?v=839d6f4fe4';
+import { openHub } from './navigation.js?v=839d6f4fe4';
 
 let shown = [];
+const CLOSED = Object.fromEntries([['Art', 'works by living artists'], ['Spaces', 'homes and interiors by living architects and designers'], ['Design', 'furniture, objects and textiles by living designers and makers']].map(([w, t]) => [w, `This room is for ${t}. Applications are closed at present.`]));
 const R = { spec: null, base: [], q: '', artist: '', sort: 'curated', f1: '', f2: '', f3: '' };
 function fillExtra(id, label, values, allLabel) {
   const wrap = $('#' + id + 'wrap'), sel = $('#' + id);
@@ -69,8 +71,8 @@ function applyRoom() {
   const frag = document.createDocumentFragment(); list.forEach((p, i) => frag.appendChild(makeCard(p, i, { list }))); grid.appendChild(frag);
   $('#rmEmpty').hidden = list.length > 0;
   const openCall = !!(R.spec.featured && !base.length), noSaved = !!(R.spec.saved && !base.length);
-  $('#rmEmptyText').textContent = openCall ? R.spec.space === 'living' ? 'The first featured home is coming soon.' : `No featured work yet. This room is for living creators in the ${R.spec.wing || 'Art'} wing. Apply to be the first to appear here.` : noSaved ? 'You have not saved any works yet. Use Save on any work.' : 'No works match your search.';
-  $('#rmReset').hidden = openCall || noSaved; $('#rmApply').hidden = !openCall; $('#room .toolbar').hidden = openCall; const cr = $('#room .cr-note'); if (cr) cr.hidden = openCall;
+  $('#rmEmptyText').textContent = openCall ? applyClosed() ? CLOSED[R.spec.wing || 'Art'] : `No featured work yet. This room is for living creators in the ${R.spec.wing || 'Art'} wing. Apply to be the first to appear here.` : noSaved ? 'You have not saved any works yet. Use Save on any work.' : 'No works match your search.';
+  $('#rmReset').hidden = openCall || noSaved; $('#rmApply').hidden = !openCall; $('#rmApply').textContent = applyClosed() ? 'How to feature your work' : 'Apply to be featured'; $('#room .toolbar').hidden = openCall; const cr = $('#room .cr-note'); if (cr) cr.hidden = openCall;
   $('#rmCount').textContent = list.length ? `${list.length} ${list.length === 1 ? 'work' : 'works'}` : '';
   $('#rmTour').hidden = list.length < 2;
   $('#favCount').textContent = favs.size;

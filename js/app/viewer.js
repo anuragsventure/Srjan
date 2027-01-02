@@ -1,14 +1,14 @@
 // The page of one work.
-import { esc } from './text.js?v=f53ab493ce';
-import { $, el, toast } from './dom.js?v=f53ab493ce';
-import { LINKMAP, byTitle, roomById } from './collection.js?v=f53ab493ce';
-import { creditOf, fallbackHtml, frameFor, resolvePainting, sized } from './pictures.js?v=f53ab493ce';
-import { clearHash, isOpen, openOv, setHash } from './overlays.js?v=f53ab493ce';
-import { isZoomed, resetZoom, vImg, vWrap, zoomBy } from './zoom.js?v=f53ab493ce';
-import { favs, toggleFav } from './favourites.js?v=f53ab493ce';
-import { openArtist } from './artists.js?v=f53ab493ce';
-import { exhibitionById, openExhibition } from './exhibitions.js?v=f53ab493ce';
-import { openEnquiry } from './enquiry.js?v=f53ab493ce';
+import { esc } from './text.js?v=839d6f4fe4';
+import { $, el, toast } from './dom.js?v=839d6f4fe4';
+import { LINKMAP, byTitle, roomById } from './collection.js?v=839d6f4fe4';
+import { creditOf, fallbackHtml, frameFor, resolvePainting, sized } from './pictures.js?v=839d6f4fe4';
+import { clearHash, isOpen, openOv, setHash } from './overlays.js?v=839d6f4fe4';
+import { isZoomed, resetZoom, vImg, vWrap, zoomBy } from './zoom.js?v=839d6f4fe4';
+import { favs, toggleFav } from './favourites.js?v=839d6f4fe4';
+import { openArtist } from './artists.js?v=839d6f4fe4';
+import { exhibitionById, openExhibition } from './exhibitions.js?v=839d6f4fe4';
+import { openEnquiry } from './enquiry.js?v=839d6f4fe4';
 
 const V = { p: null, list: [], canOpenEx: true };
 export function openViewer(p, list) {
@@ -57,7 +57,7 @@ function loadViewer(p) {
     const cr = $('#vCredit'), c = creditOf(p);
     if (c) { cr.innerHTML = `Credit: ${esc(c.by)}. Licence: ${c.licUrl ? `<a href="${esc(c.licUrl)}" target="_blank" rel="noopener">${esc(c.lic)}</a>` : esc(c.lic)}. Source: <a href="${esc(c.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>. Resized for display and, in some views, cropped to fit.`; cr.hidden = false; } else cr.hidden = true;
     vImg.onload = () => { if (V.p === p) { vImg.classList.add('on'); $('#vSpin').classList.add('off'); } };
-    vImg.onerror = () => { if (vImg.src !== r.t0) vImg.src = r.t0; else vFail(p); };
+    vImg.onerror = () => { if (vImg.getAttribute('src') !== r.t0) vImg.src = r.t0; else vFail(p); };
     vImg.src = cu ? (p.img || r.t0) : sized(r.t0, innerWidth > 900 ? 1600 : 1080);
   });
   [-1, 1].forEach(d => { const n = V.list[(i + d + V.list.length) % V.list.length]; if (n && !n.custom) resolvePainting(n); });

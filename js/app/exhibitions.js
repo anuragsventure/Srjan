@@ -1,13 +1,13 @@
 // Exhibitions: the cards on the home page and the page of one exhibition.
-import { esc, norm, safeUrl } from './text.js?v=f53ab493ce';
-import { applyClosed } from './backend.js?v=f53ab493ce';
-import { $, $$, el } from './dom.js?v=f53ab493ce';
-import { FEAT, byTitle } from './collection.js?v=f53ab493ce';
-import { resolvePainting, sized } from './pictures.js?v=f53ab493ce';
-import { lazy, reveal } from './observers.js?v=f53ab493ce';
-import { doClose, isOpen, openOv, setHash } from './overlays.js?v=f53ab493ce';
-import { makeCard } from './cards.js?v=f53ab493ce';
-import { startGallery } from './gallery3d.js?v=f53ab493ce';
+import { esc, norm, safeUrl } from './text.js?v=839d6f4fe4';
+import { applyClosed } from './backend.js?v=839d6f4fe4';
+import { $, $$, el } from './dom.js?v=839d6f4fe4';
+import { FEAT, byTitle } from './collection.js?v=839d6f4fe4';
+import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=839d6f4fe4';
+import { lazy, reveal } from './observers.js?v=839d6f4fe4';
+import { doClose, isOpen, openOv, setHash } from './overlays.js?v=839d6f4fe4';
+import { makeCard } from './cards.js?v=839d6f4fe4';
+import { startGallery } from './gallery3d.js?v=839d6f4fe4';
 
 let EX = [], exFilter = 'curated', exLoadFail = false, current = null;
 export const exhibitionById = id => EX.find(x => x.id === id);
@@ -49,7 +49,7 @@ function exMeta(ex) {
 function renderEx() {
   const g = $('#exGrid'); g.innerHTML = '';
   const nA = EX.filter(e => e.kind === 'curated').length, nB = EX.filter(e => e.kind === 'artist').length;
-  $('#nCurated').textContent = nA; $('#nArtist').textContent = nB; $('#exTabs').hidden = !nB && applyClosed(); /* no empty tab */
+  $('#nCurated').textContent = nA; $('#nArtist').textContent = nB;
   const list = EX.filter(e => e.kind === exFilter);
   list.forEach((ex, i) => {
     const b = el('button', 'ex-card');
@@ -57,11 +57,12 @@ function renderEx() {
       <div class="ex-info"><span class="eyebrow">${ex.thread ? 'Thread' : ex.kind === 'curated' ? 'Curated by Srjan' : 'Hosted by a creator, ' + esc(ex.wing || 'Art')}</span><h3>${esc(ex.title)}</h3><span class="by">${esc(ex.kind === 'curated' ? ex.tagline : 'By ' + ex.by)}</span><p>${esc(ex.text)}</p><span class="meta">${esc(exMeta(ex))}</span></div>`;
     $$('.cell', b).forEach((cell, k) => {
       const p = ex.works[k] || ex.works[0]; if (!p) return;
-      lazy(cell, async () => { const r = await resolvePainting(p); if (!r) return; const im = $('img', cell); im.onload = () => cell.classList.add('ok'); im.src = sized(r.t0, 400); });
+      resolvePainting(p).then(r => { const soft = r && preview(r.t0); if (soft) cell.style.background = `center/cover url("${soft}")`; });
+      lazy(cell, async () => { const r = await resolvePainting(p); if (!r) return; const im = $('img', cell); im.onload = () => cell.classList.add('ok'); loadPicture(sized(r.t0, 400), u => { im.src = u; }); });
     });
     b.addEventListener('click', () => openExhibition(ex)); g.appendChild(b); reveal(b, (i % 3) * 70);
   });
-  if (exFilter === 'artist' && !list.length) g.appendChild(el('p', 'ex-empty', exLoadFail ? 'Exhibitions hosted by creators could not be loaded. Please check your connection and try again later.' : 'This room is waiting for its first artist.<br><em>Artist exhibitions will open here soon.</em>'));
+  if (exFilter === 'artist' && !list.length) g.appendChild(el('p', 'ex-empty', exLoadFail ? 'Exhibitions hosted by creators could not be loaded. Please check your connection and try again later.' : applyClosed() ? 'This room is for exhibitions hosted by living creators.<br><em>Applications are closed at present.</em><br><button class="btn btn-ghost" data-host>How to host an exhibition</button>' : 'This room is waiting for its first artist.<br><em>Artist exhibitions will open here soon.</em>'));
 }
 $('#exTabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; exFilter = b.dataset.k;
