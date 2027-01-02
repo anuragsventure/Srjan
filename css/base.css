@@ -77,9 +77,6 @@ h1,h2,h3,h4{font-family:var(--f-head);font-weight:500;color:var(--ink);line-heig
 #navlinks a{font-family:var(--f-ui);font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--ink2);position:relative;padding:12px 0;transition:color .3s;white-space:nowrap}
 #navlinks a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;background:var(--brass);transition:right .45s var(--ease)}
 @media (hover:hover){#navlinks a:hover{color:var(--brass)}#navlinks a:hover::after{right:0}}
-#navlinks .nav-cta{color:#f6f1e6;background:var(--ink);padding:12px 18px;margin-left:4px}
-#navlinks .nav-cta::after{display:none}
-@media (hover:hover){#navlinks .nav-cta:hover{background:var(--brass);color:#fff}}
 .nav-tools{display:flex;align-items:center;gap:2px;flex:none}
 .menu-btn{display:none;width:48px;height:48px;position:relative}
 .menu-btn span{position:absolute;left:13px;right:13px;height:1.5px;background:var(--ink);transition:transform .4s var(--ease),top .4s var(--ease)}

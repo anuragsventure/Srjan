@@ -1,13 +1,13 @@
 // The menu, the phone tab bar, keyboard shortcuts, and the pages: home, Art, Spaces and Design.
-import { $, $$ } from './dom.js?v=839d6f4fe4';
-import { applyClosed } from './backend.js?v=839d6f4fe4';
-import { closeOv, currentRoute, doClose, openOv, setRoute, topOverlay } from './overlays.js?v=839d6f4fe4';
-import { reveal } from './observers.js?v=839d6f4fe4';
-import { renderWingPage, setWing } from './wings.js?v=839d6f4fe4';
-import { openRoom } from './room.js?v=839d6f4fe4';
-import { viewerKey } from './viewer.js?v=839d6f4fe4';
-import { tourStep } from './tour.js?v=839d6f4fe4';
-import { openApplication } from './host.js?v=839d6f4fe4';
+import { $, $$ } from './dom.js?v=ff6ee94a30';
+import { applyClosed } from './backend.js?v=ff6ee94a30';
+import { closeOv, currentRoute, doClose, openOv, setRoute, topOverlay } from './overlays.js?v=ff6ee94a30';
+import { reveal } from './observers.js?v=ff6ee94a30';
+import { renderWingPage, setWing } from './wings.js?v=ff6ee94a30';
+import { openRoom } from './room.js?v=ff6ee94a30';
+import { viewerKey } from './viewer.js?v=ff6ee94a30';
+import { tourStep } from './tour.js?v=ff6ee94a30';
+import { openApplication } from './host.js?v=ff6ee94a30';
 
 const openSearch = () => openRoom({ all: true, search: true });
 const nav = $('#nav'); let lastY = 0;
@@ -29,7 +29,6 @@ $$('#navlinks a').forEach(x => x.addEventListener('click', e => {
   if (x.id === 'navSearchM') { e.preventDefault(); openSearch(); }
   else if (x.dataset.route && location.hash.slice(1) === (x.getAttribute('href') || '').slice(1)) { e.preventDefault(); goto(x.dataset.route); }
 }));
-$('#navHub').onclick = openHub;
 document.addEventListener('click', e => { if ($('#navlinks').classList.contains('open') && !e.target.closest('#navlinks, #menuBtn')) closeMenu(); });
 $('#searchBtn').onclick = openSearch;
 $('#favBtn').onclick = () => openRoom({ saved: true });

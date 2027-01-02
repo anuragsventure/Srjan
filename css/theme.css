@@ -17,18 +17,15 @@ body{background:#fff;background-image:none;background-blend-mode:normal}
 .only-m{display:none}
 #navlinks a.on{color:var(--ink)}
 #navlinks a.on::after{right:0;height:2px;background:var(--yellow)}
-.nav-cta{font-family:var(--f-ui);font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#f6f1e6;background:#1c1915;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;margin-left:8px;white-space:nowrap;transition:background .35s,color .35s}
-@media (hover:hover){.nav-cta:hover{background:var(--yellow);color:#1c1915}}
-@media (max-width:1180px){#navlinks{gap:clamp(12px,1.6vw,22px)}#navlinks a{letter-spacing:.13em}.nav-cta{padding:0 14px;letter-spacing:.14em}.text-btn{letter-spacing:.13em}}
+@media (max-width:1180px){#navlinks{gap:clamp(12px,1.6vw,22px)}#navlinks a{letter-spacing:.13em}.text-btn{letter-spacing:.13em}}
 @media (max-width:860px){
   #navlinks{background:#fff}
   .only-m{display:block}
   #tabbar{background:#fff}
-  .nav-cta{min-height:40px;padding:0 12px;font-size:.58rem;margin-left:2px}
   #favBtn{padding-inline:4px}
 }
 @media (max-width:480px){.logo-text{display:none}}
-@media (max-width:380px){#tabbar button{font-size:.52rem;letter-spacing:.05em}.nav-cta{padding:0 9px;letter-spacing:.1em}}
+@media (max-width:380px){#tabbar button{font-size:.52rem;letter-spacing:.05em}}
 
 /* Inline links inside sentences (terms and privacy) */
 a.inline-link{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
@@ -166,7 +163,7 @@ label.btn:focus-within,.portrait-pick label:focus-within{outline:2px solid var(-
 button.plaque{font:inherit;color:inherit;cursor:pointer;border-width:1px;appearance:none;-webkit-appearance:none}
 button.plaque:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 .save{min-height:44px;min-width:56px}
-@media (max-width:640px){.save{min-height:44px;top:10px}.g3-walls{gap:6px}.g3-walls button{width:44px;height:44px;background-clip:content-box;padding:8px}#footer .foot-links a,#footer .foot-links button{min-height:44px;padding:12px 6px}.nav-cta{min-height:44px}}
+@media (max-width:640px){.save{min-height:44px;top:10px}.g3-walls{gap:6px}.g3-walls button{width:44px;height:44px;background-clip:content-box;padding:8px}#footer .foot-links a,#footer .foot-links button{min-height:44px;padding:12px 6px}}
 .fld input[aria-invalid=true],.fld select[aria-invalid=true],.fld textarea[aria-invalid=true]{border-color:#b04a38;border-width:2px}
 .fld-msg{color:#8a2f1f;font-size:.9rem}
 .fld-msg::before{content:"Please check: "}
