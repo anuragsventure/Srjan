@@ -21,13 +21,13 @@ Build meaningful exhibitions out of the new works (four or more works in a clear
 
 ## Where to add
 
-Add new blocks at the end of `js/data-more.js`, in this order:
+Add new blocks at the end of `js/data-more.js` (exhibitions go in `js/data-exhibitions.js`), in this order:
 
 1. `window.ROOMS.push(...)` for a new room (only if needed). Fields: `id`, `wing` ("Art", "Spaces" or "Design"), `name`, `years`, `blurb`, and `fit: "cover"` for Spaces and Design rooms.
 2. `Object.assign(window.ARTISTS, {...})` for new creators. Fields: `n` (name), `life`, `from`, `bio`, and `pw` (the Wikipedia article for a portrait, if one exists on Commons).
 3. `window.PAINTINGS.push(...)` for the works. Fields: `t` (title), `a` (creator key), `y` (date), `med`, `loc`, `mv` (room id), `s` (story), and the picture source: `w` (title of the Wikipedia article) and/or `f` (exact Commons file name) and/or `q` (Commons search words, used only as a last resort).
 4. `window.LINKS.push([titleA, titleB, "why they connect"])` for connected works.
-5. `window.EXHIBITIONS.push({ id, title, by: "Srjan Curators", tagline, text, works: [...] })`.
+5. In `js/data-exhibitions.js`: add the title to one exhibition, or add `{ id, title, by: "Srjan Curators", tagline, text, works: [...] }` to the list. Every work belongs to exactly one exhibition.
 
 Use the Wikipedia API to check article titles and the lead picture before adding a work:
 `https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&piprop=original&redirects=1&titles=Title1|Title2`

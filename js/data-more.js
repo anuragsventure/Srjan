@@ -148,15 +148,6 @@ window.LINKS.push(
   ["Chettinad Mansions", "Nalukettu", "Courtyard houses of the South"]
 );
 
-window.EXHIBITIONS.splice(4, 0,
-  { id: "thread-womens-hands", title: "Women's Hands", thread: true, by: "Srjan Curators", tagline: "Four traditions carried largely by women.",
-    text: "Painting a mud wall, stitching old cloth, embroidering a wedding wrap. These traditions have been kept alive and handed down mostly by women, often with no signature on the work and no fee for the skill.",
-    works: ["Madhubani Painting", "Warli Painting", "Kantha", "Phulkari"] },
-  { id: "thread-courtyards", title: "Courtyards", thread: true, by: "Srjan Curators", tagline: "The room with no roof, from Granada to Kerala.",
-    text: "A courtyard brings in light, air and rain, and makes one family's house feel like a small world. Here are four ways of building around one, from a Moorish palace to a Kerala home, a merchant's mansion in Tamil Nadu and a desert haveli in Rajasthan.",
-    works: ["Court of the Lions", "Nalukettu", "Chettinad Mansions", "Patwon Ki Haveli"] }
-);
-
 /* ================= Collection expansion, November 2026 =================
    New rooms, creators, works, connections and exhibitions. Every work is checked for Indian copyright
    (creator died before 1966, or an anonymous, traditional or historic work) and for a freely licensed
@@ -520,75 +511,3 @@ window.LINKS.push(
   ["View of Delft", "The Art of Painting", "Two paintings of Delft by Vermeer"]
 );
 
-/* ---------- Exhibitions curated by Srjan ---------- */
-window.EXHIBITIONS.push(
-  { id: "van-gogh-south", title: "Van Gogh in the South", by: "Srjan Curators", tagline: "Two years in Arles and Saint Rémy.",
-    text: "In 1888 Van Gogh left Paris for Arles, in the south of France, looking for light and colour. Over the next two years, in Arles and at the asylum in Saint Rémy, he painted a house, a bedroom, a night sky, a field of flowers and himself. Many of the paintings he is best loved for come from this short time.",
-    works: ["Sunflowers", "Bedroom in Arles", "The Yellow House", "Starry Night Over the Rhône", "Irises", "Almond Blossoms", "Self Portrait with Bandaged Ear"] },
-  { id: "books-of-emperors", title: "Books of the Emperors", by: "Srjan Curators", tagline: "How the Mughals told their own story.",
-    text: "The Mughal emperors had their lives and their dynasties written down and painted by some of the finest artists of their age. The Hamzanama, the Baburnama, the Akbarnama and the Padshahnama show how a workshop of Persian and Indian painters turned books into the grandest art of the court.",
-    works: ["Hamzanama", "Baburnama", "Akbarnama", "Padshahnama"] },
-  { id: "hills-and-courts", title: "Painting in the Hills and Courts", by: "Srjan Curators", tagline: "Five schools of Indian miniature painting.",
-    text: "While the Mughal court painted history, the smaller courts of India painted love, music and devotion. The hill states of the Himalaya, the kings of Rajasthan and the sultans of the Deccan each made a school of their own, with their own colours, faces and landscapes.",
-    works: ["Pahari Painting", "Basohli Painting", "Kangra Painting", "Rajput Painting", "Deccan Painting", "Ragamala Paintings"] },
-  { id: "walls-that-remember", title: "Walls That Remember", by: "Srjan Curators", tagline: "Painting on rock and plaster, from the Stone Age to the 1700s.",
-    text: "Before paper there were walls. From the hunters of Bhimbetka to the Buddhist painters of Ajanta, from a Jain lotus pond at Sittanavasal to the temples of Lepakshi and Kerala, India has painted on rock and plaster for ten thousand years, and much of it can still be seen.",
-    works: ["Bhimbetka Rock Shelters", "Ajanta Caves", "Sittanavasal Cave", "Veerabhadra Temple, Lepakshi", "Kerala Murals"] },
-  { id: "bengal-school", title: "The Bengal School", by: "Srjan Curators", tagline: "Indian painting finds its modern voice.",
-    text: "At the start of the 1900s, Abanindranath Tagore and a circle of artists in Bengal turned away from European academic style to look again at Mughal, Rajput and Asian painting. Their soft washes and themes from Indian history and poetry gave India a modern art of its own, and his brother Gaganendranath Tagore took it toward Cubism.",
-    works: ["Bharat Mata", "The Passing of Shah Jahan", "The Banished Yaksha", "City in the Night"] },
-  { id: "temples-in-stone", title: "Temples in Stone", by: "Srjan Curators", tagline: "Six sacred places of India and what their builders achieved.",
-    text: "A temple is built to bring people close to the divine, and the builders of India have used rock, granite, sandstone and marble to do it. These six places range from the caves of Ellora, carved from a cliff, to the golden pavilion in the pool at Amritsar.",
-    works: ["Ellora Caves", "Khajuraho Temples", "Virupaksha Temple, Hampi", "Shore Temple, Mahabalipuram", "Modhera Sun Temple", "Golden Temple, Amritsar"] },
-  { id: "forts-of-rajasthan", title: "Fortresses of Rajasthan", by: "Srjan Curators", tagline: "Palaces built on hills and in the desert.",
-    text: "The Rajput kings of Rajasthan built their forts on hilltops and in the desert, and made them palaces as well as defences. Their walls hold courts, mirrored halls and carved windows, and these four are among the grandest.",
-    works: ["Amer Fort", "Mehrangarh Fort", "Jaisalmer Fort", "City Palace, Udaipur"] },
-  { id: "tombs-of-empires", title: "Tombs of Empires", by: "Srjan Curators", tagline: "Three memorials of love and power.",
-    text: "Mughal and Deccan rulers built tombs for the people they loved or served. One is a husband's memorial to his wife in white marble, one is a son's tomb for his mother that echoes it, and one holds one of the largest domes in the world.",
-    works: ["Taj Mahal", "Bibi Ka Maqbara", "Gol Gumbaz"] },
-  { id: "cloth-of-india", title: "Cloth of India", by: "Srjan Curators", tagline: "Gold thread, fine wool and woven pattern.",
-    text: "India has made some of the finest cloth in the world for thousands of years. A silk sari from Varanasi, a double ikat patola from Gujarat, a Paithani from Maharashtra and a pashmina from the Himalaya show the skill that goes into each.",
-    works: ["Banarasi Sari", "Paithani Sari", "Patola", "Pashmina"] },
-  { id: "made-by-hand", title: "Made by Hand Across the World", by: "Srjan Curators", tagline: "Five treasures of craft from Asia and Europe.",
-    text: "A carpet from Persia, a vase from Rome, an embroidery from England, porcelain from Saxony and a tiny toggle for a kimono: each of these objects is the work of hands, and each has outlived the people who made it.",
-    works: ["Ardabil Carpet", "Portland Vase", "Bayeux Tapestry", "Meissen Porcelain", "Kimono", "Netsuke"] },
-  { id: "dutch-and-spanish", title: "Dutch and Spanish Masters", by: "Srjan Curators", tagline: "Seventeenth century painting at its height.",
-    text: "In the 1600s, the Dutch painters looked at the world around them, and the Spanish court painted history and power. Vermeer's town and his studio, Rembrandt's late tenderness and Velázquez's courtesy of war show how different the two countries were, and how great their painters.",
-    works: ["View of Delft", "The Art of Painting", "The Jewish Bride", "The Surrender of Breda"] }
-);
-
-
-/* ---------- The ten curated exhibitions (replaces every earlier curated list) ---------- */
-window.EXHIBITIONS.length = 0;
-window.EXHIBITIONS.push(
-  { id: "sultans-and-emperors-of-india", title: "Sultans and Emperors of India", by: "Srjan Curators", tagline: "Mughal, Delhi and Deccan courts: paintings, cities, tombs and cloth.",
-    text: "The Delhi sultans, the Mughal emperors and the Deccan sultans ruled from the 1200s onward. They left illustrated histories, a tower, forts, mosques, domes and tombs, and the fine cloth woven for their courts. The works here show how painting, building and weaving belonged to the same courts.",
-    works: ["Jahangir Preferring a Sufi Shaikh to Kings", "Hamzanama", "Baburnama", "Deccan Painting", "Taj Mahal", "Red Fort, Delhi", "Fatehpur Sikri", "Jama Masjid, Delhi", "Bibi Ka Maqbara", "Qutb Minar", "Charminar", "Golconda Fort", "Gol Gumbaz", "Pashmina", "Banarasi Sari"] },
-  { id: "rajput-courts-and-the-hills", title: "Rajput Courts and the Hills", by: "Srjan Curators", tagline: "Miniatures, forts, palaces and jewels of Rajasthan and the Himalayan foothills.",
-    text: "The Rajput kingdoms built hill forts and city palaces, and their painters worked for the court. In the foothills of the Himalaya the Pahari schools developed a softer style. Jewellers, potters and weavers made the objects shown beside the buildings.",
-    works: ["Rajput Painting", "Ragamala Paintings", "Pahari Painting", "Basohli Painting", "Kangra Painting", "Bani Thani", "Pichwai", "Amer Fort", "Sheesh Mahal, Amer Fort", "Mehrangarh Fort", "Jaisalmer Fort", "Patwon Ki Haveli", "City Palace, Udaipur", "Hawa Mahal", "Jantar Mantar, Jaipur", "Chand Baori", "Rani ki Vav", "Patola", "Jaipur Blue Pottery", "Kundan Jewellery"] },
-  { id: "sacred-india", title: "Sacred India", by: "Srjan Curators", tagline: "Caves, stupas and temples, with the painted traditions of devotion.",
-    text: "Many of India's oldest paintings and buildings were made for worship. Rock shelters and cave walls carry painted scenes, stupas and temples rise in stone, and painters and printers have long worked on sacred subjects.",
-    works: ["Bhimbetka Rock Shelters", "Ajanta Caves", "Sittanavasal Cave", "Veerabhadra Temple, Lepakshi", "Great Stupa at Sanchi", "Elephanta Caves", "Shore Temple, Mahabalipuram", "Brihadisvara Temple", "Khajuraho Temples", "Modhera Sun Temple", "Konark Sun Temple", "Ranakpur Jain Temple", "Virupaksha Temple, Hampi", "Vittala Temple, Hampi", "Golden Temple, Amritsar", "Kalamkari", "Mysore Painting"] },
-  { id: "modern-and-handmade-india", title: "Modern and Handmade India", by: "Srjan Curators", tagline: "Painters and public buildings from the 1700s, with two living crafts.",
-    text: "From the Company school to Raja Ravi Varma, the Bengal School and Amrita Sher Gil, Indian painting took new directions. The same years brought great public buildings and palaces. A woven sari and a leather sandal show crafts that continue today.",
-    works: ["Company Painting", "Kalighat Painting", "Galaxy of Musicians", "Hamsa Damayanti", "Jatayu Vadham", "Shakuntala Looking Back to Look at Dushyanta", "Vishwamitra and Menaka", "Bharat Mata", "The Passing of Shah Jahan", "City in the Night", "Three Girls", "The Bride's Toilet", "Victoria Memorial, Kolkata", "Chhatrapati Shivaji Terminus", "Laxmi Vilas Palace", "Paithani Sari", "Kolhapuri Chappal"] },
-  { id: "renaissance-and-baroque", title: "Renaissance and Baroque", by: "Srjan Curators", tagline: "European painting from the 1400s to the 1600s, with a palace hall and porcelain.",
-    text: "The Renaissance turned to the study of nature and the human figure. The Baroque added drama and light, and the Dutch Golden Age painted the world around it. The Hall of Mirrors at Versailles and Meissen porcelain, made in the early 1700s, stand with the paintings.",
-    works: ["Mona Lisa", "The Last Supper", "Lady with an Ermine", "The Creation of Adam", "The Sistine Madonna", "Bacchus and Ariadne", "The Ambassadors", "The Garden of Earthly Delights", "Hunters in the Snow", "The Calling of Saint Matthew", "Las Meninas", "The Surrender of Breda", "The Night Watch", "The Anatomy Lesson of Dr. Nicolaes Tulp", "The Laughing Cavalier", "Girl with a Pearl Earring", "View of Delft", "Hall of Mirrors", "Meissen Porcelain"] },
-  { id: "great-buildings-and-ancient-worlds", title: "Great Buildings and Ancient Worlds", by: "Srjan Curators", tagline: "Monuments from Greece, Rome, Peru, Cambodia, Java and medieval France.",
-    text: "Temples, arenas, cathedrals and mountain cities from several continents are shown with two made objects, a Roman glass vase and an embroidered chronicle of the Norman conquest, and two paintings about ancient Athens and Babel.",
-    works: ["The Parthenon", "The Pantheon", "The Colosseum", "Al Khazneh, Petra", "Machu Picchu", "Angkor Wat", "Borobudur", "Hagia Sophia", "Chartres Cathedral", "Notre Dame de Paris", "Portland Vase", "Bayeux Tapestry", "The School of Athens", "The Tower of Babel"] },
-  { id: "asia-and-the-islamic-world", title: "Asia and the Islamic World", by: "Srjan Curators", tagline: "Scrolls, prints, mosques, palaces and carpets from Spain to Japan.",
-    text: "From the Nasrid palaces of Granada to the Safavid city of Isfahan, from Istanbul to imperial Beijing and a villa in Kyoto, builders worked in pattern, light and proportion. Chinese scrolls, Japanese prints and carvings, and a Persian carpet give the same worlds in paint, paper, ivory and wool.",
-    works: ["The Alhambra", "Court of the Lions", "Mosque Cathedral of Córdoba", "Blue Mosque, Istanbul", "Chehel Sotoun", "Sheikh Lotfollah Mosque", "Ardabil Carpet", "Forbidden City", "Temple of Heaven", "Katsura Imperial Villa", "A Thousand Li of Rivers and Mountains", "Dwelling in the Fuchun Mountains", "Along the River During the Qingming Festival", "The Great Wave off Kanagawa", "Fine Wind, Clear Morning (Red Fuji)", "Netsuke"] },
-  { id: "homes-and-interiors-of-the-world", title: "Homes and Interiors of the World", by: "Srjan Curators", tagline: "Rooms, houses and furnishings, and the paintings of daily life made inside them.",
-    text: "A house shows how people lived. Kerala's wooden houses, a Gothic Revival brick house, a London museum home and a Barcelona townhouse are set with chairs, and with paintings of kitchens, studios, card tables and bedrooms.",
-    works: ["Chettinad Mansions", "Nalukettu", "Padmanabhapuram Palace", "Mattancherry Palace", "Sir John Soane's Museum", "Red House", "Casa Batlló", "Windsor Chair", "Shaker Furniture", "Chair No. 14", "The Arnolfini Portrait", "The Milkmaid", "The Art of Painting", "The Jewish Bride", "The Card Players", "The Potato Eaters", "Bedroom in Arles", "The Dance Class"] },
-  { id: "romance-and-revolution", title: "Romance and Revolution", by: "Srjan Curators", tagline: "Romantic, Victorian and Neoclassical Europe, with an iron tower and printed cloth.",
-    text: "Between the 1790s and 1900s painters turned to revolution, history, nature and dream. In the same years Eiffel built his tower, Gaudi began the Sagrada Família, and William Morris changed the look of printed cloth.",
-    works: ["The Death of Marat", "Napoleon Crossing the Alps", "La Grande Odalisque", "The Third of May 1808", "The Raft of the Medusa", "Liberty Leading the People", "The Hay Wain", "The Blue Boy", "The Fighting Temeraire", "Wanderer above the Sea of Fog", "Ophelia", "Flaming June", "Washington Crossing the Delaware", "Ivan the Terrible and His Son Ivan", "Arrangement in Grey and Black No. 1 ('Whistler's Mother')", "The Eiffel Tower", "Sagrada Família", "Strawberry Thief"] },
-  { id: "impressionism-to-abstraction", title: "Impressionism to Abstraction", by: "Srjan Curators", tagline: "How painting changed between 1863 and 1923.",
-    text: "Manet and the Impressionists painted modern life in light and colour. Van Gogh, Seurat, Cézanne and Gauguin pushed colour and form further, and Munch, Klimt, Malevich and Kandinsky led toward expression and abstraction.",
-    works: ["Olympia", "A Bar at the Folies Bergère", "Impression, Sunrise", "Bal du moulin de la Galette", "Luncheon of the Boating Party", "Paris Street; Rainy Day", "Water Lilies", "A Sunday Afternoon on the Island of La Grande Jatte", "The Starry Night", "Café Terrace at Night", "Starry Night Over the Rhône", "Sunflowers", "Irises", "Almond Blossoms", "The Yellow House", "Self Portrait with Bandaged Ear", "Wheatfield with Crows", "Where Do We Come From? What Are We? Where Are We Going?", "The Scream", "The Kiss", "Black Square", "Composition VIII"] }
-);

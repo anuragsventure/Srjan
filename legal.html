@@ -7,8 +7,10 @@
 <meta name="theme-color" content="#ffffff">
 <title>Srjan | Privacy and Disclaimers</title>
 <link rel="icon" href="img/icon-192.png" type="image/png">
-<link rel="stylesheet" href="css/fonts.css?v=202612170923">
-<link rel="stylesheet" href="css/style.css?v=202612170923">
+<link rel="stylesheet" href="css/fonts.css?v=e7f9bc4d16">
+<link rel="stylesheet" href="css/base.css?v=e7f9bc4d16">
+<link rel="stylesheet" href="css/pages.css?v=e7f9bc4d16">
+<link rel="stylesheet" href="css/theme.css?v=e7f9bc4d16">
 <style>
   body.legal-page{background:#fff}
   .legal-main{max-width:860px;margin:0 auto;padding:calc(var(--nav) + 34px) var(--gut) 110px}
@@ -32,6 +34,9 @@
   .back-link{font-family:var(--f-ui);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--line2);padding:12px 18px}
   @media (max-width:640px){.credit-table thead{display:none}.credit-table,.credit-table tbody,.credit-table tr,.credit-table td{display:block;width:100%}.credit-table tr{padding:10px 0;border-bottom:1px solid var(--line)}.credit-table td{border:0;padding:2px 0}.credit-table td:empty{display:none}.credit-table td::before{content:attr(data-l) ": ";font-family:var(--f-ui);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}.credit-table{font-size:.88rem}}
 </style>
+<link rel="modulepreload" href="js/app/legal.js?v=e7f9bc4d16">
+<link rel="modulepreload" href="js/app/text.js?v=e7f9bc4d16">
+<link rel="modulepreload" href="js/app/collection.js?v=e7f9bc4d16">
 </head>
 <body class="legal-page">
 <header id="nav" class="solid">
@@ -121,40 +126,11 @@
   <p><span class="cl">9.2</span><strong>Revision.</strong> Srjan may revise this page, and the effective date at the top records the latest revision. Srjan notifies by email each creator who has an exhibition on the Site at least fourteen days before a change to Section 7 or Section 8 takes effect.</p>
 </main>
 
-<script src="js/credits.js?v=202612170923"></script>
-<script src="js/data.js?v=202612170923"></script>
-<script src="js/data-wings.js?v=202612170923"></script>
-<script src="js/data-more.js?v=202612170923"></script>
-<script src="js/images.js?v=202612170923" onerror="void 0"></script>
-<script>
-(function () {
-  var P = window.PAINTINGS || [], A = window.ARTISTS || {}, I = window.IMGS || {}, now = Date.now();
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var wingOf = function (p) { var r = (window.ROOMS || []).filter(function (x) { return x.id === p.mv; })[0]; return (r && r.wing) || p.wing || 'Art'; };
-  var rows = P.filter(function (p) { return I['p:' + p.t] && !(p.after && now < Date.parse(p.after)); });
-  var note = document.getElementById('creditsNote'), box = document.getElementById('creditList');
-  if (!rows.length) { note.textContent = 'The schedule of credits is being prepared.'; return; }
-  note.hidden = true;
-  var licLink = function (c) { return c.licUrl ? '<a href="' + esc(c.licUrl) + '" target="_blank" rel="noopener">' + esc(c.lic) + '</a>' : esc(c.lic); };
-  var srcLink = function (c) { return c.page ? '<a href="' + esc(c.page) + '" target="_blank" rel="noopener">Source</a>' : ''; };
-  var head = '<thead><tr><th>Picture</th><th>Creator</th><th>Credit</th><th>Licence</th><th>Source</th></tr></thead>';
-  ['Art', 'Spaces', 'Design'].forEach(function (w) {
-    var list = rows.filter(function (p) { return wingOf(p) === w; }).sort(function (a, b) { return a.t.localeCompare(b.t); });
-    if (!list.length) return;
-    var html = '<details><summary>' + w + ' (' + list.length + ' works)</summary><table class="credit-table">' + head + '<tbody>';
-    list.forEach(function (p) {
-      var a = A[p.a] || {}, c = window.SrjanCredit('p:' + p.t, I['p:' + p.t], a.n);
-      html += '<tr><td data-l="Picture">' + esc(p.t) + '</td><td data-l="Creator">' + esc(a.n || '') + '</td><td data-l="Credit">' + esc(c.by) + '</td><td data-l="Licence">' + licLink(c) + '</td><td data-l="Source">' + srcLink(c) + '</td></tr>';
-    });
-    box.insertAdjacentHTML('beforeend', html + '</tbody></table></details>');
-  });
-  var ports = Object.keys(I).filter(function (k) { return k.indexOf('a:') === 0; }).sort();
-  if (ports.length) {
-    var ph = '<details><summary>Portraits of creators (' + ports.length + ')</summary><table class="credit-table">' + head.replace('<th>Picture</th><th>Creator</th>', '<th>Portrait of</th><th></th>') + '<tbody>';
-    ports.forEach(function (k) { var c = window.SrjanCredit(k, I[k], ''); ph += '<tr><td data-l="Portrait of">' + esc(k.slice(2)) + '</td><td></td><td data-l="Credit">' + esc(c.by) + '</td><td data-l="Licence">' + licLink(c) + '</td><td data-l="Source">' + srcLink(c) + '</td></tr>'; });
-    box.insertAdjacentHTML('beforeend', ph + '</tbody></table></details>');
-  }
-})();
-</script>
+<script src="js/credits.js?v=e7f9bc4d16"></script>
+<script src="js/data.js?v=e7f9bc4d16"></script>
+<script src="js/data-wings.js?v=e7f9bc4d16"></script>
+<script src="js/data-more.js?v=e7f9bc4d16"></script>
+<script src="js/images.js?v=e7f9bc4d16" onerror="void 0"></script>
+<script type="module" src="js/app/legal.js?v=e7f9bc4d16"></script>
 </body>
 </html>

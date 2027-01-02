@@ -1,0 +1,87 @@
+// What a visitor does: Enter, browse, search, open works, share, save, use the keyboard.
+import test, { before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { site } from './lib.mjs';
+let s; before(async () => { s = await site(); }); after(() => s.close());
+const title = p => p.locator('#vTitle').textContent();
+/* opens Art, Spaces or Design and waits until its rooms are on the page */
+const wing = async (p, r) => { await p.click(`#navlinks a[data-route=${r}]`); await p.locator(`#navlinks a[data-route=${r}].on`).waitFor(); };
+const together = { concurrency: 4 };
+
+test('the site', together, async t => { await Promise.all([
+  t.test('the Enter page comes first and keeps Tab inside', async () => {
+    const p = await s.open('index.html', { enter: false }); assert.ok(await p.locator('#intro').isVisible());
+    for (let i = 0; i < 4; i++) { await p.keyboard.press('Tab'); assert.ok(await p.evaluate(() => !!document.activeElement.closest('#intro'))); }
+  }),
+  t.test('Enter still works when the scripts do not load', async () => {
+    const p = await s.open('index.html', { enter: false, setup: c => c.route('**/js/**', r => r.abort()) });
+    await p.click('#enter'); await p.locator('#intro.gone').waitFor({ state: 'attached' });
+  }),
+  t.test('each page lists rooms, and a room opens with works', async () => {
+    const p = await s.open();
+    for (const r of ['art', 'spaces', 'design']) { await wing(p, r); await p.locator('#roomsGrid > button').first().click(); await p.locator('#rmGrid .card').first().waitFor(); await p.keyboard.press('Escape'); await p.locator('#room').waitFor({ state: 'hidden' }); }
+  }),
+  t.test('every exhibition opens with at least three works', async () => {
+    const p = await s.open(); await p.locator('#exGrid .ex-card').first().waitFor();
+    const n = await p.evaluate(() => [...document.querySelectorAll('#exGrid .ex-card')].map(c => { c.click(); return document.querySelectorAll('#exWorks .card').length; }));
+    assert.ok(n.length >= 1); assert.ok(n.every(x => x >= 3), String(n));
+  }),
+  t.test('search, filters and clearing them', async () => {
+    const p = await s.open(); await p.click('#searchBtn'); const cards = p.locator('#rmGrid .card'), all = await cards.count();
+    await p.fill('#rq', 'monet'); await p.waitForFunction(n => document.querySelectorAll('#rmGrid .card').length < n, all); assert.ok(await cards.count() > 0);
+    await p.fill('#rq', 'zzzz'); await p.locator('#rmEmpty').waitFor(); await p.click('#rmReset'); assert.equal(await cards.count(), all);
+  }),
+  t.test('a work opens with its picture and credit; arrows and Escape work; the visitor returns to the same place', async () => {
+    const p = await s.open(); await wing(p, 'art'); const door = p.locator('#roomsGrid > button').first(); await door.click(); await p.locator('#rmGrid .plaque').first().waitFor(); const first = p.locator('#rmGrid .plaque').first(); await first.focus(); await p.keyboard.press('Enter');
+    await p.locator('#vImg.on').waitFor(); await p.waitForFunction(() => document.activeElement.closest('#viewer')); assert.match(await p.locator('#vCredit').innerText(), /Credit: .+ Licence: .+/); const a = await title(p);
+    await p.keyboard.press('ArrowRight'); const b = await title(p); assert.notEqual(a, b); await p.keyboard.press('ArrowLeft'); assert.equal(await title(p), a);
+    await p.keyboard.press('Escape'); await p.locator('#viewer').waitFor({ state: 'hidden' }); assert.ok(await p.locator('#room').isVisible());
+    await p.keyboard.press('Escape'); await p.locator('#room').waitFor({ state: 'hidden' }); assert.ok(await door.evaluate(n => n === document.activeElement));
+  }),
+  t.test('closing a work does not move the page under it', async () => {
+    const p = await s.open('index.html', { viewport: { width: 1280, height: 500 } }); await wing(p, 'art'); const door = p.locator('#roomsGrid > button').nth(6); await door.click(); await p.locator('#rmGrid .plaque').first().click(); await p.locator('#vImg.on').waitFor();
+    const y = await p.evaluate(() => scrollY); assert.ok(y > 100); for (const o of ['#viewer', '#room']) { await p.keyboard.press('Escape'); await p.locator(o).waitFor({ state: 'hidden' }); assert.equal(await p.evaluate(() => scrollY), y); }
+  }),
+  t.test('a room opened again just after it was closed stays open, also when the browser is slow to go back', async () => {
+    const p = await s.open(); await wing(p, 'art');
+    for (const slowBack of [0, 450]) for (const wait of [0, 200, 400, 500, 515]) {
+      const r = await p.evaluate(async ([slow, ms]) => {
+        const room = document.querySelector('#room'), pause = t => new Promise(f => setTimeout(f, t)), until = async f => { for (let i = 0; i < 200 && !f(); i++) await pause(5); return f(); };
+        const door = document.querySelector('#roomsGrid > button'), open = () => room.classList.contains('open') && !room.hidden, esc = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        delete history.back; if (slow) history.back = () => setTimeout(() => History.prototype.back.call(history), slow);
+        door.click(); if (!await until(open)) return 'did not open'; esc(); if (!await until(() => !room.classList.contains('open'))) return 'did not close';
+        await pause(ms); door.click(); await pause(700); if (!open()) return 'closed by itself';
+        esc(); if (!await until(() => room.hidden) || document.body.classList.contains('locked')) return 'did not close again'; await pause(slow); return 'ok';
+      }, [slowBack, wait]); assert.equal(r, 'ok', `back after ${slowBack} ms, opened again after ${wait} ms`);
+    }
+  }),
+  t.test('the main painting loads before the pictures below it', async () => {
+    const asked = []; let free; const wait = new Promise(r => free = r);
+    const p = await s.open('index.html', { enter: false, setup: c => c.route('**/img/w/**', async r => { asked.push(r.request().url()); if (asked.length === 1) await wait; await r.continue(); }), waitUntil: 'commit' });
+    await p.waitForFunction(() => window.__srjanReady); await p.waitForTimeout(600); assert.equal(asked.length, 1); free(); await p.waitForRequest('**/img/w/**');
+  }),
+  t.test('shared links open after Enter, old numbered links too, and false ones do no harm', async () => {
+    for (const [h, want] of [['#painting-mona-lisa', 'Mona Lisa'], ['#painting-0', /./]]) { const p = await s.open('index.html' + h); await p.locator('#viewer').waitFor(); assert.match(await title(p), new RegExp(want)); }
+    const e = await s.open('index.html#exhibition-sacred-india'); await e.locator('#exhibition').waitFor();
+    const x = await s.open('index.html#painting-not-a-work'); assert.ok(await x.locator('#viewer').isHidden());
+  }),
+  t.test('saving a work, and a damaged saved list', async () => {
+    const p = await s.open('index.html#painting-mona-lisa'); await p.locator('#viewer').waitFor(); await p.click('#vFav'); assert.equal(await p.locator('#favCount').innerText(), '1');
+    assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('srjan.favs'))), ['Mona Lisa']);
+    const q = await s.open('index.html', { setup: c => c.addInitScript(() => localStorage.setItem('srjan.favs', '{"x":1}')) }); assert.equal(await q.locator('#favCount').innerText(), '0');
+  }),
+  t.test('the 3D walk opens and moves', async () => {
+    const p = await s.open('index.html#exhibition-sacred-india'); await p.click('#exWalk'); await p.locator('#g3.open').waitFor(); const a = await p.locator('#g3Title').innerText();
+    await p.keyboard.press('ArrowRight'); await p.waitForFunction(x => document.querySelector('#g3Title').textContent !== x, a);
+  }),
+  t.test('a phone has no sideways scroll, and the tab bar works', async () => {
+    const p = await s.open('index.html', { viewport: { width: 390, height: 844 } }); await p.click('#tabbar button[data-go=spaces]'); await p.locator('#page-wing').waitFor();
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }),
+  t.test('the Legal page lists a credit for every picture', async () => {
+    const p = await s.open('legal.html'); await p.locator('.credit-table').first().waitFor({ state: 'attached' });
+    const [rows, pictures, empty] = await p.evaluate(() => [document.querySelectorAll('.credit-table tbody tr').length, Object.keys(window.IMGS).length, [...document.querySelectorAll('.credit-table td[data-l="Credit"], .credit-table td[data-l="Licence"]')].filter(x => !x.textContent.trim()).length]);
+    assert.equal(rows, pictures); assert.equal(empty, 0);
+  })
+]); });
+test('no script errors, and nothing was asked of another host', () => assert.deepEqual(s.problems, []));

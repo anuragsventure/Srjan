@@ -4,7 +4,10 @@ name: Check the site
 on:
   pull_request:
   push:
-    branches-ignore: [main]
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -12,11 +15,12 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4.2.2
       - uses: actions/setup-node@v4.1.0
         with:
-          node-version: 20
+          node-version: 22
       - name: Data, counts, pictures, licences, links
         run: node _work/tools/check-site.mjs
       - name: Licence rule
@@ -25,3 +29,18 @@ jobs:
         run: |
           python3 -m pip install --quiet pillow numpy
           python3 _work/social/test_gate.py
+
+  # Uses the Chrome that GitHub already provides. Nothing is sent to any real service.
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - uses: actions/setup-node@v4.1.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Known faults in the tools (high or worse)
+        run: npm audit --audit-level=high
+      - name: Site, forms, admin, gateway and database
+        run: npm test
