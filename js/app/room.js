@@ -1,15 +1,15 @@
 // The room page: a list of works with search, filters and sorting.
-import { esc, norm } from './text.js?v=ff6ee94a30';
-import { $ } from './dom.js?v=ff6ee94a30';
-import { PAINTINGS, FEAT, akey, byRoom, roomById, wingOf } from './collection.js?v=ff6ee94a30';
-import { FILTERS, regionOf, typeOf } from './filters.js?v=ff6ee94a30';
-import { isOpen, openOv } from './overlays.js?v=ff6ee94a30';
-import { favs } from './favourites.js?v=ff6ee94a30';
-import { makeCard } from './cards.js?v=ff6ee94a30';
-import { applyClosed } from './backend.js?v=ff6ee94a30';
-import { SHOW } from './wings.js?v=ff6ee94a30';
-import { startGallery } from './gallery3d.js?v=ff6ee94a30';
-import { openHub } from './navigation.js?v=ff6ee94a30';
+import { esc, norm } from './text.js?v=f53e8831e6';
+import { $ } from './dom.js?v=f53e8831e6';
+import { PAINTINGS, FEAT, akey, byRoom, roomById, wingOf } from './collection.js?v=f53e8831e6';
+import { FILTERS, regionOf, typeOf } from './filters.js?v=f53e8831e6';
+import { isOpen, openOv } from './overlays.js?v=f53e8831e6';
+import { favs } from './favourites.js?v=f53e8831e6';
+import { makeCard } from './cards.js?v=f53e8831e6';
+import { applyClosed } from './backend.js?v=f53e8831e6';
+import { SHOW } from './wings.js?v=f53e8831e6';
+import { startGallery } from './gallery3d.js?v=f53e8831e6';
+import { openHub } from './navigation.js?v=f53e8831e6';
 
 let shown = [];
 const CLOSED = Object.fromEntries([['Art', 'works by living artists'], ['Spaces', 'homes and interiors by living architects and designers'], ['Design', 'furniture, objects and textiles by living designers and makers']].map(([w, t]) => [w, `This room is for ${t}. Applications are closed at present.`]));
