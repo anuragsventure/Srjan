@@ -1350,16 +1350,6 @@ window.IMGS = {
   "lic": "Public domain",
   "licUrl": ""
  },
- "p:Machu Picchu": {
-  "s": "img/w/machu-picchu",
-  "w": 1600,
-  "h": 1067,
-  "file": "Machu Picchu, 2023 (012).jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AMachu_Picchu%2C_2023_(012).jpg",
-  "by": "Draceane",
-  "lic": "CC BY-SA 4.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
- },
  "p:Mattancherry Palace": {
   "s": "img/w/mattancherry-palace",
   "w": 1600,
@@ -1930,16 +1920,6 @@ window.IMGS = {
   "lic": "Public domain",
   "licUrl": ""
  },
- "p:The Last Supper": {
-  "s": "img/w/the-last-supper",
-  "w": 1600,
-  "h": 800,
-  "file": "The Last Supper - Leonardo Da Vinci - High Resolution 32x16.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AThe_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
-  "by": "Binarystring",
-  "lic": "CC BY-SA 4.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
- },
  "p:The Laughing Cavalier": {
   "s": "img/w/the-laughing-cavalier",
   "w": 1600,
@@ -1969,26 +1949,6 @@ window.IMGS = {
   "by": "Rembrandt",
   "lic": "Public domain",
   "licUrl": ""
- },
- "p:The Pantheon": {
-  "s": "img/w/the-pantheon",
-  "w": 1600,
-  "h": 1288,
-  "file": "Pantheon (Rome) - Right side and front.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3APantheon_(Rome)_-_Right_side_and_front.jpg",
-  "by": "NikonZ7II",
-  "lic": "CC BY-SA 4.0",
-  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0"
- },
- "p:The Parthenon": {
-  "s": "img/w/the-parthenon",
-  "w": 1144,
-  "h": 804,
-  "file": "The Parthenon in Athens.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File%3AThe_Parthenon_in_Athens.jpg",
-  "by": "Steve Swayne",
-  "lic": "CC BY 2.0",
-  "licUrl": "https://creativecommons.org/licenses/by/2.0"
  },
  "p:The Passing of Shah Jahan": {
   "s": "img/w/the-passing-of-shah-jahan",
