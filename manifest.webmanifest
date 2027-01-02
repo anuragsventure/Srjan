@@ -1,7 +1,7 @@
 {
   "name": "Srjan",
   "short_name": "Srjan",
-  "description": "The act of creation. Art, architecture and design.",
+  "description": "The Act of Creation. Art, architecture and design.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
