@@ -1,11 +1,11 @@
 // The Art, Spaces and Design pages: one door for each room.
-import { esc } from './text.js?v=f53e8831e6';
-import { $, el } from './dom.js?v=f53e8831e6';
-import { PAINTINGS, ROOMS, FEAT, MANI, byRoom, wingOf } from './collection.js?v=f53e8831e6';
-import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=f53e8831e6';
-import { applyClosed } from './backend.js?v=f53e8831e6';
-import { lazy, reveal } from './observers.js?v=f53e8831e6';
-import { openRoom } from './room.js?v=f53e8831e6';
+import { esc } from './text.js?v=67bdfd1bbb';
+import { $, el } from './dom.js?v=67bdfd1bbb';
+import { PAINTINGS, ROOMS, FEAT, MANI, byRoom, wingOf } from './collection.js?v=67bdfd1bbb';
+import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=67bdfd1bbb';
+import { applyClosed } from './backend.js?v=67bdfd1bbb';
+import { lazy, reveal } from './observers.js?v=67bdfd1bbb';
+import { openRoom } from './room.js?v=67bdfd1bbb';
 
 /* works by living creators, set once they have loaded */
 export let SHOW = [];
@@ -38,7 +38,7 @@ function buildRooms() {
     const arch = PAINTINGS.filter(p => wingOf(p) === 'Spaces');
     const doors = [
       { title: 'Architecture', yrs: 'India and the world', blurb: 'Historic and famous buildings: palaces, temples, havelis, forts, houses and landmarks.', count: arch.length + ' buildings', spec: { space: 'architecture' }, list: arch },
-      { title: 'Living Spaces', yrs: 'Modern featured homes', blurb: 'Modern homes and interiors by living designers, featured only with permission.', count: living.length ? living.length + (living.length === 1 ? ' space' : ' spaces') : applyClosed() ? '' : 'Waiting for its first featured home', spec: { featured: true, wing: 'Spaces', space: 'living' }, list: living }
+      { title: 'Living Spaces', yrs: 'Modern featured homes', blurb: 'Modern houses and interiors by living designers.', count: living.length ? living.length + (living.length === 1 ? ' space' : ' spaces') : applyClosed() ? '' : 'Waiting for its first featured home', spec: { featured: true, wing: 'Spaces', space: 'living' }, list: living }
     ];
     doors.forEach((d, i) => {
       const b = el('button', 'room feature' + (d.list.length ? '' : ' opencall'));
