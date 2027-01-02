@@ -1,5 +1,5 @@
 // Pages that open over the site: focus, the Back button, and the address of what is open.
-import { $, $$ } from './dom.js?v=f53ab493ce';
+import { $, $$ } from './dom.js?v=839d6f4fe4';
 
 const stack = []; let lastFocus = null, hist = 0; const openers = new Map(), hiding = new Map();
 /* a page can leave a function here to be run when it closes */

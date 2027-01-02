@@ -1,7 +1,8 @@
 // Pictures: where each one is saved, its frame, its credit and how it is placed on the page.
-import { esc } from './text.js?v=f53ab493ce';
-import { el } from './dom.js?v=f53ab493ce';
-import { MANI } from './collection.js?v=f53ab493ce';
+import { esc } from './text.js?v=839d6f4fe4';
+import { el } from './dom.js?v=839d6f4fe4';
+import { PREVIEWS } from './previews.js?v=839d6f4fe4';
+import { MANI } from './collection.js?v=839d6f4fe4';
 
 /* ───────── picture records: only from the saved list (images.js). There is no live search. ───────── */
 function resolveRecord(key) {
@@ -19,14 +20,30 @@ export const sized = (u, w) => {
   return (u && u.includes('/thumb/')) ? u.replace(/\/\d+px-/, `/${w}px-`) : u;
 };
 
+/* a very small copy that shows at once, while the real picture is on its way */
+export const preview = u => { const m = u && /^img\/w\/(.+)-\d+\.webp$/.exec(u), d = m && PREVIEWS[m[1]]; return d ? 'data:image/webp;base64,' + d : ''; };
+/* Loads a picture before it is shown. A phone can lose the connection for a moment, so a failed picture is asked for again:
+   first as wanted, then in the smallest size. wanted() stops the work when the picture is no longer needed. */
+const WAITS = [700, 2000, 5000, 10000];
+export function loadPicture(src, done, fail = () => { }, wanted = () => true) {
+  const go = k => {
+    if (!wanted()) return;
+    const u = k > 1 ? sized(src, 400) : src, im = new Image();
+    im.onload = () => { if (wanted()) done(u); };
+    im.onerror = () => { if (k < WAITS.length) setTimeout(go, WAITS[k], k + 1); else if (wanted()) fail(); };
+    im.src = u;
+  };
+  go(0);
+}
+
 export const fallbackHtml = p => `<small>IMAGE UNAVAILABLE</small><span>${esc(p.t)}</span><small>${esc(p.artist.n.toUpperCase())}</small>`;
 const fallbackNode = p => el('div', 'fallback-art', fallbackHtml(p));
 export async function paintInto(p, art, img, width) {
   const r = await resolvePainting(p);
   if (!r) { art.classList.add('fail'); art.appendChild(fallbackNode(p)); return null; }
   img.decoding = 'async'; img.onload = () => art.classList.add('ok');
-  img.onerror = () => { if (img.src !== r.t0) img.src = r.t0; else { art.classList.add('fail'); art.appendChild(fallbackNode(p)); } };
-  img.src = sized(r.t0, width);
+  const soft = preview(r.t0); if (soft) { art.style.backgroundImage = `url("${soft}")`; art.classList.add('soft'); }
+  loadPicture(sized(r.t0, width), src => { img.src = src; }, () => { art.style.backgroundImage = ''; art.classList.add('fail'); art.appendChild(fallbackNode(p)); });
   return r;
 }
 

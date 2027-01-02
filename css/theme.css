@@ -91,7 +91,7 @@ a.inline-link{color:var(--brass);text-decoration:underline;text-underline-offset
 @media (prefers-reduced-motion:reduce){.swL,.swR{animation:none}}
 
 /* 3D gallery walk: one continuous wall, no floor block and no dividing line */
-#g3{z-index:135;padding:0 !important;display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;--wa:#d9d2c3;--wb:#bdb4a2;--gt:#1c1915;--gt2:#5a5246;--ga:#7a5a1c;background:linear-gradient(180deg,var(--wa),var(--wb))}
+#g3{z-index:135;padding:calc(max(14px,env(safe-area-inset-top,0px) + 8px) + 50px) 0 0 !important;display:flex;flex-direction:column;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;--wa:#d9d2c3;--wb:#bdb4a2;--gt:#1c1915;--gt2:#5a5246;--ga:#7a5a1c;background:linear-gradient(180deg,var(--wa),var(--wb))}
 #g3.dark{--gt:#f6f1e6;--gt2:#cfc6b2;--ga:#e8c878}
 #g3::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.26),transparent 62%),linear-gradient(90deg,rgba(0,0,0,.28),transparent 20%,transparent 80%,rgba(0,0,0,.28))}
 #g3 .close{z-index:5;background:rgba(255,255,255,.35);color:var(--gt);border:1px solid var(--gt2)}
@@ -99,7 +99,7 @@ a.inline-link{color:var(--brass);text-decoration:underline;text-underline-offset
 .g3-room{position:relative;flex:1 1 auto;min-height:0;container-type:size;perspective:1100px;perspective-origin:50% 50%;overflow:hidden}
 .g3-wall{position:absolute;inset:0;transform-style:preserve-3d}
 .g3-art{position:absolute;left:50%;top:50%;margin:0;width:min(72cqw,820px);translate:-50% -50%;transform-origin:50% 50%;will-change:transform,opacity;line-height:0}
-.g3-art img{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:min(78cqh,720px);min-width:min(40cqw,200px);min-height:min(24cqh,140px);border:clamp(7px,1.3vw,14px) solid #3b2c1a;outline:1px solid rgba(255,255,255,.25);box-shadow:0 26px 36px rgba(0,0,0,.4),0 4px 8px rgba(0,0,0,.3);background:#ece6d8}
+.g3-art img{--b:clamp(7px,1.3vw,14px);display:block;margin:0 auto;box-sizing:content-box;width:min(100cqw*.72 - 2*var(--b),820px - 2*var(--b),(min(80cqh,720px) - 2*var(--b))*var(--r,1));height:auto;aspect-ratio:var(--r,1);object-fit:cover;border:var(--b) solid #3b2c1a;outline:1px solid rgba(255,255,255,.25);box-shadow:0 26px 36px rgba(0,0,0,.4),0 4px 8px rgba(0,0,0,.3);background:#ece6d8}
 .g3-spot{display:none}
 .g3-info{position:relative;z-index:2;flex:none;text-align:center;padding:4px 20px 6px;color:var(--gt)}
 .g3-info .eyebrow{color:var(--ga);margin:0}
@@ -144,7 +144,6 @@ a.inline-link{color:var(--brass);text-decoration:underline;text-underline-offset
 #hero .hero-copy{text-shadow:0 1px 14px rgba(40,28,16,.55)}
 
 /* Applications by creators are closed until the database is connected (see js/config.js). Add ?demo=1 to the address to test the forms. */
-.no-apply #navHub,.no-apply #footHost,.no-apply [data-host],.no-apply #rmApply{display:none!important}
 
 /* ---------- Audit pass: phone hero, targets, focus, forms ---------- */
 @media (max-width:900px){
@@ -186,3 +185,14 @@ button.plaque:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 @media (min-width:641px){#hero .hero-feature figcaption{padding:4px 12px 8px;background:#70604b;box-shadow:0 0 18px 14px #70604b}}
 /* the height of the first part changes with the painting; without this the browser scrolls the page down a little after a reload */
 #page-home{overflow-anchor:none}
+@media (max-height:560px){.g3-hint,.g3-dots{display:none}.g3-foot{gap:4px}}
+/* a soft copy stands in the place of a picture until it has loaded */
+.art.soft{background-size:contain;background-position:center;background-repeat:no-repeat}.art.cover.soft{background-size:cover}
+.hub-rooms{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;max-width:720px;margin:24px auto;padding:0}
+.hub-rooms li{padding:14px;border:1px solid var(--line2);font-size:1rem}
+.hub-rooms strong{display:block;font-family:var(--f-ui);font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#7a5a1c;margin-bottom:6px}
+.hub-state{font-family:var(--f-ui);font-size:.74rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:26px 0 12px}
+#hubClosed .btn{margin-top:18px}
+/* the room for living creators, while it has no work yet, is a light card, so it is not taken for a picture that failed to load */
+.room.opencall{background:linear-gradient(160deg,#fbf8f0,#efe7d6);border:1px solid #cdb884;color:#1c1915}.room.opencall::before{display:none}
+.room.opencall h3{color:#1c1915}.room.opencall p{color:#4a4338}.room.opencall .yrs{color:#7a5a1c}.room.opencall .count{color:#1c1915}

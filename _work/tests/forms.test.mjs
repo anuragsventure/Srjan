@@ -11,7 +11,13 @@ const fillAbout = async p => { await p.selectOption('#hf [name=wing]', { index: 
 const saved = (p, store) => p.evaluate(st => new Promise(r => { const o = indexedDB.open('srjan-demo', 1); o.onsuccess = () => { const q = o.result.transaction(st).objectStore(st).getAll(); q.onsuccess = () => r(q.result.map(x => ({ ...x, works: x.works && x.works.map(w => ({ ...w, full: w.full.type, thumb: w.thumb.size > 0 })) }))); }; }), store);
 
 test('forms', { concurrency: 4 }, async t => { await Promise.all([
-  t.test('the form stays closed to visitors until go live', async () => { const p = await s.open(); await p.evaluate(() => document.querySelector('#footHost').click()); assert.ok(await p.locator('#artistHub').isHidden()); }),
+  t.test('For creators is always in view; while applications are closed it says so and gives the Instagram page', async () => {
+    for (const [width, height, btn] of [[1280, 900, '#navHub'], [390, 844, '#navHub'], [390, 844, '#navHubM'], [320, 640, '#navHub']]) {
+      const p = await s.open('index.html', { viewport: { width, height } }); if (btn === '#navHubM') await p.click('#menuBtn'); await p.click(btn); await p.waitForFunction(() => /Applications are closed at present/i.test(document.querySelector('#hubClosed').innerText));
+      assert.equal(await p.locator('#hubClosed a').getAttribute('href'), 'https://www.instagram.com/srjan.space'); assert.ok(await p.locator('.opt').first().isHidden()); assert.ok(await p.locator('#hostForm').isHidden());
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), width + ' wide');
+    }
+  }),
   t.test('a whole exhibition application: mistakes are explained, then it is saved as pending', async () => {
     const p = await openForm('exhibition'), next = () => p.click('#hfNext');
     await next(); assert.match(await error(p), /required fields/); assert.ok(await p.locator('#hf [aria-invalid=true]').count() > 0);
