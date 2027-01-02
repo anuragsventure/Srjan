@@ -1,15 +1,15 @@
 // Starts the site: the Enter page, shared links, and building the home page.
-import { $ } from './dom.js?v=9108536e60';
-import { MANI, PAINTINGS } from './collection.js?v=9108536e60';
-import { Store, applyClosed } from './backend.js?v=9108536e60';
-import { releaseLazy } from './observers.js?v=9108536e60';
-import { buildArtists } from './artists.js?v=9108536e60';
-import { buildFeatured, buildReel } from './hero.js?v=9108536e60';
-import { saveFavs } from './favourites.js?v=9108536e60';
-import { openViewer } from './viewer.js?v=9108536e60';
-import { communityEx, curatedEx, exhibitionById, openExhibition, showExhibitions, showcaseWorks } from './exhibitions.js?v=9108536e60';
-import { goto, isWingRoute, parseRoute } from './navigation.js?v=9108536e60';
-import { renderWingPage, setShowcase } from './wings.js?v=9108536e60';
+import { $ } from './dom.js?v=97021ab28f';
+import { MANI, PAINTINGS } from './collection.js?v=97021ab28f';
+import { Store, applyClosed } from './backend.js?v=97021ab28f';
+import { releaseLazy } from './observers.js?v=97021ab28f';
+import { buildArtists } from './artists.js?v=97021ab28f';
+import { buildFeatured, buildReel } from './hero.js?v=97021ab28f';
+import { saveFavs } from './favourites.js?v=97021ab28f';
+import { openViewer } from './viewer.js?v=97021ab28f';
+import { communityEx, curatedEx, exhibitionById, openExhibition, showExhibitions, showcaseWorks } from './exhibitions.js?v=97021ab28f';
+import { goto, isWingRoute, parseRoute } from './navigation.js?v=97021ab28f';
+import { renderWingPage, setShowcase } from './wings.js?v=97021ab28f';
 
 function dust() {
   const cv = $('#dust'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -51,11 +51,9 @@ async function init() {
   showExhibitions(curatedEx());
   if (applyClosed()) document.body.classList.add('no-apply');
   $('#enter').onclick = enter;
-  /* The Enter page is skipped only when the visitor comes back inside this tab: the back button, or a link from the Legal page. */
+  /* Every new visit starts at the Enter page. In the same tab it is not asked again: reload, the Back button, another link. */
   let seen = false; try { seen = sessionStorage.getItem('srjan.entered') === '1'; } catch (e) { }
-  let comeback = false;
-  try { const nv = performance.getEntriesByType('navigation')[0]; comeback = (nv && nv.type === 'back_forward') || (!!document.referrer && new URL(document.referrer).origin === location.origin); } catch (e) { }
-  if (seen && comeback) { releaseLazy(); $('#intro').classList.add('gone'); document.body.classList.remove('locked'); if (/^#(painting|exhibition)-/.test(location.hash)) deepLink = true, handleHash(); }
+  if (seen) { openGate(); handleHash(); }
   else { deepLink = /^#(painting|exhibition)-/.test(location.hash); dust(); }
   try { const all = await Store.listApproved(); const works = showcaseWorks(all); setShowcase(works); if (works.length && isWingRoute()) renderWingPage(); showExhibitions(communityEx(all).concat(curatedEx())); } catch (e) { showExhibitions(curatedEx(), true); /* offline or not configured */ }
 }

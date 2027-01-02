@@ -1,10 +1,11 @@
 // The Art, Spaces and Design pages: one door for each room.
-import { esc } from './text.js?v=9108536e60';
-import { $, el } from './dom.js?v=9108536e60';
-import { PAINTINGS, ROOMS, FEAT, byRoom, wingOf } from './collection.js?v=9108536e60';
-import { resolvePainting, sized } from './pictures.js?v=9108536e60';
-import { lazy, reveal } from './observers.js?v=9108536e60';
-import { openRoom } from './room.js?v=9108536e60';
+import { esc } from './text.js?v=97021ab28f';
+import { $, el } from './dom.js?v=97021ab28f';
+import { PAINTINGS, ROOMS, FEAT, byRoom, wingOf } from './collection.js?v=97021ab28f';
+import { resolvePainting, sized } from './pictures.js?v=97021ab28f';
+import { applyClosed } from './backend.js?v=97021ab28f';
+import { lazy, reveal } from './observers.js?v=97021ab28f';
+import { openRoom } from './room.js?v=97021ab28f';
 
 /* works by living creators, set once they have loaded */
 export let SHOW = [];
@@ -13,13 +14,15 @@ let wing = 'Art';
 export const setWing = w => { wing = w; };
 const WING_PAGE = {
   Art: { route: 'art', title: 'Art', lede: 'Rooms of paintings, drawings and folk art, arranged by period and tradition. Step into a room to see its works and read their stories.' },
-  Spaces: { route: 'spaces', title: 'Spaces', lede: 'Architecture from India and the world, and Living Spaces for modern featured homes.' },
+  Spaces: { route: 'spaces', title: 'Spaces', lede: 'Architecture from India and the world, and Living Spaces for modern featured homes.', ledeEmpty: 'Architecture from India and the world: palaces, temples, forts, houses and landmarks.' },
   Design: { route: 'design', title: 'Design', lede: 'Rooms of furniture, objects and craft, arranged by period and tradition. Step into a room to see its works and read their stories.' }
 };
 $('#allWorksBtn').onclick = () => openRoom({ all: true, wing });
+/* the room for living creators appears once it has a work, or once creators can apply */
+const showFeatured = () => !applyClosed() || SHOW.some(p => p.wing === wing);
 export function renderWingPage() {
   const info = WING_PAGE[wing];
-  $('#wpTitle').textContent = info.title; $('#wpLede').textContent = info.lede;
+  $('#wpTitle').textContent = info.title; $('#wpLede').textContent = (!showFeatured() && info.ledeEmpty) || info.lede;
   $('#allWorksBtn').textContent = `Browse all ${info.title} works`;
   $('#allWorksBtn').hidden = wing === 'Spaces';
   buildRooms();
@@ -35,6 +38,7 @@ function buildRooms() {
       { title: 'Architecture', yrs: 'India and the world', blurb: 'Historic and famous buildings: palaces, temples, havelis, forts, houses and landmarks.', count: arch.length + ' buildings', spec: { space: 'architecture' }, list: arch },
       { title: 'Living Spaces', yrs: 'Modern featured homes', blurb: 'Modern homes and interiors by living designers, featured only with permission.', count: living.length ? living.length + (living.length === 1 ? ' space' : ' spaces') : 'Waiting for its first featured home', spec: { featured: true, wing: 'Spaces', space: 'living' }, list: living }
     ];
+    if (!showFeatured()) doors.pop();
     doors.forEach((d, i) => {
       const b = el('button', 'room feature');
       b.innerHTML = `<div class="room-bg"></div><span class="yrs">${esc(d.yrs)}</span><h3>${esc(d.title)}</h3><p>${esc(d.blurb)}</p><span class="count">${esc(d.count)}</span>`;
@@ -51,6 +55,7 @@ function buildRooms() {
     g.appendChild(b); reveal(b, (i % 4) * 70);
     lazyCover(b, list);
   });
+  if (!showFeatured()) return;
   const mine = SHOW.filter(p => p.wing === wing);
   const f = FEAT[wing], b = el('button', 'room' + (mine.length ? '' : ' opencall'));
   b.innerHTML = `<div class="room-bg"></div>${mine.length ? '' : '<span class="flag">Open call</span>'}<span class="yrs">${esc(f[1])}</span><h3>${esc(f[0])}</h3><p>${esc(f[2])}</p><span class="count">${mine.length ? mine.length + (mine.length === 1 ? ' work' : ' works') : 'Be the first to appear'}</span>`;

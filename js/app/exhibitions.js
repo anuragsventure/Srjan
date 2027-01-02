@@ -1,12 +1,13 @@
 // Exhibitions: the cards on the home page and the page of one exhibition.
-import { esc, norm, safeUrl } from './text.js?v=9108536e60';
-import { $, $$, el } from './dom.js?v=9108536e60';
-import { FEAT, byTitle } from './collection.js?v=9108536e60';
-import { resolvePainting, sized } from './pictures.js?v=9108536e60';
-import { lazy, reveal } from './observers.js?v=9108536e60';
-import { doClose, isOpen, openOv, setHash } from './overlays.js?v=9108536e60';
-import { makeCard } from './cards.js?v=9108536e60';
-import { startGallery } from './gallery3d.js?v=9108536e60';
+import { esc, norm, safeUrl } from './text.js?v=97021ab28f';
+import { applyClosed } from './backend.js?v=97021ab28f';
+import { $, $$, el } from './dom.js?v=97021ab28f';
+import { FEAT, byTitle } from './collection.js?v=97021ab28f';
+import { resolvePainting, sized } from './pictures.js?v=97021ab28f';
+import { lazy, reveal } from './observers.js?v=97021ab28f';
+import { doClose, isOpen, openOv, setHash } from './overlays.js?v=97021ab28f';
+import { makeCard } from './cards.js?v=97021ab28f';
+import { startGallery } from './gallery3d.js?v=97021ab28f';
 
 let EX = [], exFilter = 'curated', exLoadFail = false, current = null;
 export const exhibitionById = id => EX.find(x => x.id === id);
@@ -48,7 +49,7 @@ function exMeta(ex) {
 function renderEx() {
   const g = $('#exGrid'); g.innerHTML = '';
   const nA = EX.filter(e => e.kind === 'curated').length, nB = EX.filter(e => e.kind === 'artist').length;
-  $('#nCurated').textContent = nA; $('#nArtist').textContent = nB;
+  $('#nCurated').textContent = nA; $('#nArtist').textContent = nB; $('#exTabs').hidden = !nB && applyClosed(); /* no empty tab */
   const list = EX.filter(e => e.kind === exFilter);
   list.forEach((ex, i) => {
     const b = el('button', 'ex-card');

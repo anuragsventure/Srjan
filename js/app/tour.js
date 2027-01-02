@@ -1,9 +1,9 @@
 // The guided tour: one work at a time, moved by swiping. Nothing on the site opens it at the moment (startTour).
-import { esc } from './text.js?v=9108536e60';
-import { $ } from './dom.js?v=9108536e60';
-import { PAINTINGS, roomById, wingOf } from './collection.js?v=9108536e60';
-import { frameFor, resolvePainting, setCreditLine, sized } from './pictures.js?v=9108536e60';
-import { openOv } from './overlays.js?v=9108536e60';
+import { esc } from './text.js?v=97021ab28f';
+import { $ } from './dom.js?v=97021ab28f';
+import { PAINTINGS, roomById, wingOf } from './collection.js?v=97021ab28f';
+import { frameFor, resolvePainting, setCreditLine, sized } from './pictures.js?v=97021ab28f';
+import { openOv } from './overlays.js?v=97021ab28f';
 
 const T = { list: [], i: 0, dir: 1 };
 export function startTour(list) { T.list = (list && list.length > 1 ? list : PAINTINGS).slice(); T.i = 0; T.dir = 1; openOv($('#tour')); showSlide(); }

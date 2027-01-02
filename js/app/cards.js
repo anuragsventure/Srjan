@@ -1,10 +1,10 @@
 // One framed work with its label. opts.list is the set the viewer steps through.
-import { esc } from './text.js?v=9108536e60';
-import { $, el } from './dom.js?v=9108536e60';
-import { roomById } from './collection.js?v=9108536e60';
-import { frameFor, paintInto } from './pictures.js?v=9108536e60';
-import { lazy, reveal } from './observers.js?v=9108536e60';
-import { openViewer } from './viewer.js?v=9108536e60';
+import { esc } from './text.js?v=97021ab28f';
+import { $, el } from './dom.js?v=97021ab28f';
+import { roomById } from './collection.js?v=97021ab28f';
+import { frameFor, paintInto } from './pictures.js?v=97021ab28f';
+import { lazy, reveal } from './observers.js?v=97021ab28f';
+import { openViewer } from './viewer.js?v=97021ab28f';
 
 export function makeCard(p, i, opts) {
   const c = el('div', 'card');

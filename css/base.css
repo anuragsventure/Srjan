@@ -188,8 +188,8 @@ h1,h2,h3,h4{font-family:var(--f-head);font-weight:500;color:var(--ink);line-heig
 
 /* Rooms */
 .room{position:relative;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;overflow:hidden;text-align:left;background:#2a241b;color:#f3ead6;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
-.room .room-bg{position:absolute;inset:0;background:center/cover no-repeat;transition:transform 1.4s var(--ease),opacity .6s;opacity:.85}
-.room::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(15,12,8,.05) 20%,rgba(15,12,8,.88) 82%)}
+.room .room-bg{position:absolute;inset:0;background:center/cover no-repeat;transition:transform 1.4s var(--ease),opacity .6s}
+.room::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(15,12,8,.84),rgba(15,12,8,.66) 180px,transparent 285px)}
 .room>*:not(.room-bg){position:relative;z-index:2}
 @media (hover:hover){.room:hover{transform:translateY(-5px);box-shadow:0 26px 40px -22px rgba(40,28,12,.6)}.room:hover .room-bg{transform:scale(1.07)}}
 .room .yrs{font-family:var(--f-ui);font-size:.6rem;font-weight:500;letter-spacing:.24em;color:#e8c878}
