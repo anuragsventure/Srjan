@@ -13,7 +13,11 @@
   "f": "Raja Ravi Varma, Vishwamitra and Menaka (oleographic print).jpg"
  },
  "p:The Eiffel Tower": {
-  "f": "Tour Eiffel Wikimedia Commons (cropped).jpg"
+  "f": "Tour Eiffel Wikimedia Commons (cropped).jpg",
+  "lic": "CC BY-SA 3.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "by": "Benh LIEU SONG",
+  "reason": "The tower or painting is in the public domain, but the picture has its own licence on Wikimedia Commons"
  },
  "p:Washington Crossing the Delaware": {
   "f": "Washington Crossing the Delaware by Emanuel Leutze, MMA-NYC, 1851.jpg"
@@ -238,5 +242,11 @@
  "p:Pichwai": {
   "skip": true,
   "reason": "Removed to avoid any rights risk: The picture shows a late eighteenth century Deccan ceremonial cloth, not a work of Nathdwara as the entry stated"
+ },
+ "p:The Last Supper": {
+  "lic": "CC BY-SA 4.0",
+  "licUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "by": "Binarystring",
+  "reason": "The tower or painting is in the public domain, but the picture has its own licence on Wikimedia Commons"
  }
 }

@@ -1,7 +1,7 @@
 // Works a visitor has saved on this device.
-import { $, storage, toast } from './dom.js?v=ddde269a17';
-import { syncViewerFav } from './viewer.js?v=ddde269a17';
-import { refreshSavedRoom } from './room.js?v=ddde269a17';
+import { $, storage, toast } from './dom.js?v=eb5dd7d165';
+import { syncViewerFav } from './viewer.js?v=eb5dd7d165';
+import { refreshSavedRoom } from './room.js?v=eb5dd7d165';
 
 const favsIn = storage.get('srjan.favs', []);
 export const favs = new Set(Array.isArray(favsIn) ? favsIn.filter(x => typeof x === 'string' && x.length < 200) : []);

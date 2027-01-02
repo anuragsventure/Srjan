@@ -137,7 +137,7 @@ async function build(key, spec, portrait) {
       for (const s of SIZES) await save(buf, path.join(OUT, `${base}-${s}.webp`), s);
       const im = await sharp(path.join(OUT, `${base}-1600.webp`)).metadata(); info = { w: im.width, h: im.height };
     }
-    const entry = { s: `img/w/${base}`, w: info.w, h: info.h, file: found.name, page: fileUrl(found.name), by: m.by, lic: m.lic, licUrl: m.licUrl };
+    const entry = { s: `img/w/${base}`, w: info.w, h: info.h, file: found.name, page: fileUrl(found.name), by: ov.by || m.by, lic: ov.lic || m.lic, licUrl: ov.licUrl || m.licUrl }; /* ov.lic: the picture has its own licence, apart from the work */
     return { ...rep, status: 'ok', via: found.via, file: found.name, entry };
   } catch (e) { return { ...rep, status: 'failed', reason: String(e.message || e) }; }
 }
