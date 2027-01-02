@@ -1,15 +1,15 @@
 // The room page: a list of works with search, filters and sorting.
-import { esc, norm } from './text.js?v=2e1def40d4';
-import { $ } from './dom.js?v=2e1def40d4';
-import { PAINTINGS, FEAT, akey, byRoom, roomById, wingOf } from './collection.js?v=2e1def40d4';
-import { FILTERS, regionOf, typeOf } from './filters.js?v=2e1def40d4';
-import { isOpen, openOv } from './overlays.js?v=2e1def40d4';
-import { favs } from './favourites.js?v=2e1def40d4';
-import { makeCard } from './cards.js?v=2e1def40d4';
-import { applyClosed } from './backend.js?v=2e1def40d4';
-import { SHOW } from './wings.js?v=2e1def40d4';
-import { startGallery } from './gallery3d.js?v=2e1def40d4';
-import { openHub } from './navigation.js?v=2e1def40d4';
+import { esc, norm } from './text.js?v=64bf9b3ba3';
+import { $ } from './dom.js?v=64bf9b3ba3';
+import { PAINTINGS, FEAT, akey, byRoom, roomById, wingOf } from './collection.js?v=64bf9b3ba3';
+import { FILTERS, regionOf, typeOf } from './filters.js?v=64bf9b3ba3';
+import { isOpen, openOv } from './overlays.js?v=64bf9b3ba3';
+import { favs } from './favourites.js?v=64bf9b3ba3';
+import { makeCard } from './cards.js?v=64bf9b3ba3';
+import { applyClosed } from './backend.js?v=64bf9b3ba3';
+import { SHOW } from './wings.js?v=64bf9b3ba3';
+import { startGallery } from './gallery3d.js?v=64bf9b3ba3';
+import { openHub } from './navigation.js?v=64bf9b3ba3';
 
 let shown = [];
 const CLOSED = Object.fromEntries([['Art', 'works by living artists'], ['Spaces', 'homes and interiors by living architects and designers'], ['Design', 'furniture, objects and textiles by living designers and makers']].map(([w, t]) => [w, `This room is for ${t}. Applications are closed at present.`]));
@@ -29,7 +29,7 @@ function setupFilters() {
 function fillArtistSelect(base) {
   const sel = $('#rartist'), names = {}; base.forEach(p => { names[akey(p)] = p.artist.n; });
   const keys = Object.keys(names).sort((x, y) => names[x].localeCompare(names[y]));
-  sel.innerHTML = '<option value="">All creators</option>' + keys.map(k => `<option value="${esc(k)}">${esc(names[k])}</option>`).join('');
+  sel.innerHTML = '<option value="">All Creators</option>' + keys.map(k => `<option value="${esc(k)}">${esc(names[k])}</option>`).join('');
 }
 export function openRoom(spec) {
   R.spec = spec; R.q = ''; R.artist = ''; R.sort = 'curated'; R.f1 = R.f2 = R.f3 = ''; R.wing = spec.wing || (spec.space ? 'Spaces' : '');
@@ -37,7 +37,7 @@ export function openRoom(spec) {
   const note = $('#rmNote'); note.hidden = true;
   if (spec.id) {
     const r = roomById(spec.id); R.base = byRoom(r.id); R.wing = r.wing || 'Art';
-    $('#rmEyebrow').textContent = (r.wing || 'Art') + ' room'; $('#rmTitle').textContent = r.name; $('#rmYears').textContent = r.years; $('#rmBlurb').textContent = r.blurb;
+    $('#rmEyebrow').textContent = (r.wing || 'Art') + ' Room'; $('#rmTitle').textContent = r.name; $('#rmYears').textContent = r.years; $('#rmBlurb').textContent = r.blurb;
     if (r.note) { note.innerHTML = r.note.split('\n\n').map(t => `<p>${esc(t)}</p>`).join(''); note.hidden = false; }
   } else if (spec.space === 'architecture') {
     const rank = { 'Buildings of the World': 0, 'Indian Heritage': 1, 'Homes of India': 2, 'Temples of India': 3, 'Forts and Tombs': 4, 'Stepwells and Observatories': 5, 'Historic Interiors': 6 };
@@ -48,10 +48,10 @@ export function openRoom(spec) {
     $('#rmEyebrow').textContent = f[1]; $('#rmTitle').textContent = f[0]; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = f[2];
   } else if (spec.saved) {
     R.base = PAINTINGS.filter(p => favs.has(p.t));
-    $('#rmEyebrow').textContent = 'My collection'; $('#rmTitle').textContent = 'Saved works'; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = 'Paintings you have saved on this device.';
+    $('#rmEyebrow').textContent = 'My Collection'; $('#rmTitle').textContent = 'Saved Works'; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = 'Paintings you have saved on this device.';
   } else {
     R.base = spec.wing ? PAINTINGS.filter(p => wingOf(p) === spec.wing) : PAINTINGS.slice();
-    $('#rmEyebrow').textContent = spec.search ? 'Search' : 'Srjan'; $('#rmTitle').textContent = spec.wing ? `All ${spec.wing} works` : 'All works'; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = spec.wing ? `Every ${spec.wing} work on Srjan, ${R.base.length} in all.` : `Every work on Srjan, ${PAINTINGS.length} in all.`;
+    $('#rmEyebrow').textContent = spec.search ? 'Search' : 'Srjan'; $('#rmTitle').textContent = spec.wing ? `All ${spec.wing} Works` : 'All Works'; $('#rmYears').textContent = ''; $('#rmBlurb').textContent = spec.wing ? `Every ${spec.wing} work on Srjan, ${R.base.length} in all.` : `Every work on Srjan, ${PAINTINGS.length} in all.`;
   }
   $('#rmYears').hidden = !$('#rmYears').textContent;
   fillArtistSelect(R.spec.saved ? PAINTINGS : R.base); setupFilters();
@@ -72,7 +72,7 @@ function applyRoom() {
   $('#rmEmpty').hidden = list.length > 0;
   const openCall = !!(R.spec.featured && !base.length), noSaved = !!(R.spec.saved && !base.length);
   $('#rmEmptyText').textContent = openCall ? applyClosed() ? CLOSED[R.spec.wing || 'Art'] : `No featured work yet. This room is for living creators in the ${R.spec.wing || 'Art'} wing. Apply to be the first to appear here.` : noSaved ? 'You have not saved any works yet. Use Save on any work.' : 'No works match your search.';
-  $('#rmReset').hidden = openCall || noSaved; $('#rmApply').hidden = !openCall; $('#rmApply').textContent = applyClosed() ? 'How to feature your work' : 'Apply to be featured'; $('#room .toolbar').hidden = openCall; const cr = $('#room .cr-note'); if (cr) cr.hidden = openCall;
+  $('#rmReset').hidden = openCall || noSaved; $('#rmApply').hidden = !openCall; $('#rmApply').textContent = applyClosed() ? 'How to Feature Your Work' : 'Apply to Be Featured'; $('#room .toolbar').hidden = openCall; const cr = $('#room .cr-note'); if (cr) cr.hidden = openCall;
   $('#rmCount').textContent = list.length ? `${list.length} ${list.length === 1 ? 'work' : 'works'}` : '';
   $('#rmTour').hidden = list.length < 2;
   $('#favCount').textContent = favs.size;

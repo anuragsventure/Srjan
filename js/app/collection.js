@@ -1,5 +1,5 @@
 // The collection as visitors see it: works with a saved picture whose copyright term has ended.
-import { norm, slugOf } from './text.js?v=2e1def40d4';
+import { norm, slugOf } from './text.js?v=64bf9b3ba3';
 
 /* images.js (built by _work/tools/build-images.mjs) lists every picture saved on this site. When it exists, a work without a picture is not shown. */
 export const MANI = window.IMGS && Object.keys(window.IMGS).length ? window.IMGS : null;
@@ -24,7 +24,7 @@ export const wingOf = p => { const r = roomById(p.mv); return (r && r.wing) || p
 export const LINKMAP = {};
 (window.LINKS || []).forEach(([x, y, why]) => { (LINKMAP[x] = LINKMAP[x] || []).push({ t: y, why }); (LINKMAP[y] = LINKMAP[y] || []).push({ t: x, why }); });
 export const FEAT = {
-  Art: ['Featured Artists', 'Artists of today', 'Contemporary paintings by living artists.'],
-  Spaces: ['Living Spaces', 'Modern featured homes', 'Modern houses and interiors by living designers.'],
-  Design: ['Featured Designers', 'Makers of today', 'Furniture, objects and textiles by living designers and makers.']
+  Art: ['Featured Artists', 'Artists of Today', 'Contemporary paintings by living artists.'],
+  Spaces: ['Living Spaces', 'Modern Featured Homes', 'Modern houses and interiors by living designers.'],
+  Design: ['Featured Designers', 'Makers of Today', 'Furniture, objects and textiles by living designers and makers.']
 };

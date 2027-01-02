@@ -1,13 +1,13 @@
 // Exhibitions: the cards on the home page and the page of one exhibition.
-import { esc, norm, safeUrl } from './text.js?v=2e1def40d4';
-import { applyClosed } from './backend.js?v=2e1def40d4';
-import { $, $$, el } from './dom.js?v=2e1def40d4';
-import { FEAT, byTitle } from './collection.js?v=2e1def40d4';
-import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=2e1def40d4';
-import { lazy, reveal } from './observers.js?v=2e1def40d4';
-import { doClose, isOpen, openOv, setHash } from './overlays.js?v=2e1def40d4';
-import { makeCard } from './cards.js?v=2e1def40d4';
-import { startGallery } from './gallery3d.js?v=2e1def40d4';
+import { esc, norm, safeUrl } from './text.js?v=64bf9b3ba3';
+import { applyClosed } from './backend.js?v=64bf9b3ba3';
+import { $, $$, el } from './dom.js?v=64bf9b3ba3';
+import { FEAT, byTitle } from './collection.js?v=64bf9b3ba3';
+import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=64bf9b3ba3';
+import { lazy, reveal } from './observers.js?v=64bf9b3ba3';
+import { doClose, isOpen, openOv, setHash } from './overlays.js?v=64bf9b3ba3';
+import { makeCard } from './cards.js?v=64bf9b3ba3';
+import { startGallery } from './gallery3d.js?v=64bf9b3ba3';
 
 let EX = [], exFilter = 'curated', exLoadFail = false, current = null;
 export const exhibitionById = id => EX.find(x => x.id === id);
@@ -43,7 +43,7 @@ const fmtDate = d => { try { return new Date(d).toLocaleDateString(undefined, { 
 function exMeta(ex) {
   const bits = [`${ex.works.length} ${ex.works.length === 1 ? 'work' : 'works'}`];
   if (ex.category) bits.push(ex.category);
-  if (ex.start && ex.end) bits.push(`${fmtDate(ex.start)} to ${fmtDate(ex.end)}`); else if (ex.start) bits.push('From ' + fmtDate(ex.start)); else if (ex.kind === 'curated') bits.push('permanent exhibition');
+  if (ex.start && ex.end) bits.push(`${fmtDate(ex.start)} to ${fmtDate(ex.end)}`); else if (ex.start) bits.push('From ' + fmtDate(ex.start));
   return bits.join(', ');
 }
 function renderEx() {
@@ -54,7 +54,7 @@ function renderEx() {
   list.forEach((ex, i) => {
     const b = el('button', 'ex-card');
     b.innerHTML = `<div class="ex-cover">${[0, 1, 2].map(() => '<div class="cell"><img alt="" decoding="async" draggable="false"></div>').join('')}</div>
-      <div class="ex-info"><span class="eyebrow">${ex.thread ? 'Thread' : ex.kind === 'curated' ? 'Curated by Srjan' : 'Hosted by a creator, ' + esc(ex.wing || 'Art')}</span><h3>${esc(ex.title)}</h3><span class="by">${esc(ex.kind === 'curated' ? ex.tagline : 'By ' + ex.by)}</span><p>${esc(ex.text)}</p><span class="meta">${esc(exMeta(ex))}</span></div>`;
+      <div class="ex-info"><span class="eyebrow">${ex.thread ? 'Thread' : ex.kind === 'curated' ? 'Curated by Srjan' : 'Hosted by a Creator, ' + esc(ex.wing || 'Art')}</span><h3>${esc(ex.title)}</h3><span class="by">${esc(ex.kind === 'curated' ? ex.tagline : 'By ' + ex.by)}</span><p>${esc(ex.text)}</p><span class="meta">${esc(exMeta(ex))}</span></div>`;
     $$('.cell', b).forEach((cell, k) => {
       const p = ex.works[k] || ex.works[0]; if (!p) return;
       resolvePainting(p).then(r => { const soft = r && preview(r.t0); if (soft) cell.style.background = `center/cover url("${soft}")`; });
@@ -62,7 +62,7 @@ function renderEx() {
     });
     b.addEventListener('click', () => openExhibition(ex)); g.appendChild(b); reveal(b, (i % 3) * 70);
   });
-  if (exFilter === 'artist' && !list.length) g.appendChild(el('p', 'ex-empty', exLoadFail ? 'Exhibitions hosted by creators could not be loaded. Please check your connection and try again later.' : applyClosed() ? 'This room is for exhibitions hosted by living creators.<br><em>Applications are closed at present.</em><br><button class="btn btn-ghost" data-host>How to host an exhibition</button>' : 'This room is waiting for its first artist.<br><em>Artist exhibitions will open here soon.</em>'));
+  if (exFilter === 'artist' && !list.length) g.appendChild(el('p', 'ex-empty', exLoadFail ? 'Exhibitions hosted by creators could not be loaded. Please check your connection and try again later.' : applyClosed() ? 'This room is for exhibitions hosted by living creators.<br><em>Applications are closed at present.</em><br><button class="btn btn-ghost" data-host>How to Host an Exhibition</button>' : 'This room is waiting for its first artist.<br><em>Artist exhibitions will open here soon.</em>'));
 }
 $('#exTabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; exFilter = b.dataset.k;

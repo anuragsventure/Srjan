@@ -1,11 +1,11 @@
 // The Art, Spaces and Design pages: one door for each room.
-import { esc } from './text.js?v=2e1def40d4';
-import { $, el } from './dom.js?v=2e1def40d4';
-import { PAINTINGS, ROOMS, FEAT, MANI, byRoom, wingOf } from './collection.js?v=2e1def40d4';
-import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=2e1def40d4';
-import { applyClosed } from './backend.js?v=2e1def40d4';
-import { lazy, reveal } from './observers.js?v=2e1def40d4';
-import { openRoom } from './room.js?v=2e1def40d4';
+import { esc } from './text.js?v=64bf9b3ba3';
+import { $, el } from './dom.js?v=64bf9b3ba3';
+import { PAINTINGS, ROOMS, FEAT, MANI, byRoom, wingOf } from './collection.js?v=64bf9b3ba3';
+import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=64bf9b3ba3';
+import { applyClosed } from './backend.js?v=64bf9b3ba3';
+import { lazy, reveal } from './observers.js?v=64bf9b3ba3';
+import { openRoom } from './room.js?v=64bf9b3ba3';
 
 /* works by living creators, set once they have loaded */
 export let SHOW = [];
@@ -21,7 +21,7 @@ $('#allWorksBtn').onclick = () => openRoom({ all: true, wing });
 export function renderWingPage() {
   const info = WING_PAGE[wing];
   $('#wpTitle').textContent = info.title; $('#wpLede').textContent = info.lede;
-  $('#allWorksBtn').textContent = `Browse all ${info.title} works`;
+  $('#allWorksBtn').textContent = `Browse All ${info.title} Works`;
   $('#allWorksBtn').hidden = wing === 'Spaces';
   buildRooms();
 }
@@ -38,7 +38,7 @@ function buildRooms() {
     const arch = PAINTINGS.filter(p => wingOf(p) === 'Spaces');
     const doors = [
       { title: 'Architecture', yrs: 'India and the world', blurb: 'Historic and famous buildings: palaces, temples, havelis, forts, houses and landmarks.', count: arch.length + ' buildings', spec: { space: 'architecture' }, list: arch },
-      { title: 'Living Spaces', yrs: 'Modern featured homes', blurb: 'Modern houses and interiors by living designers.', count: living.length ? living.length + (living.length === 1 ? ' space' : ' spaces') : applyClosed() ? '' : 'Waiting for its first featured home', spec: { featured: true, wing: 'Spaces', space: 'living' }, list: living }
+      { title: 'Living Spaces', yrs: 'Modern Featured Homes', blurb: 'Modern houses and interiors by living designers.', count: living.length ? living.length + (living.length === 1 ? ' space' : ' spaces') : applyClosed() ? '' : 'Waiting for its first featured home', spec: { featured: true, wing: 'Spaces', space: 'living' }, list: living }
     ];
     doors.forEach((d, i) => {
       const b = el('button', 'room feature' + (d.list.length ? '' : ' opencall'));
@@ -58,7 +58,7 @@ function buildRooms() {
   });
   const mine = SHOW.filter(p => p.wing === wing);
   const f = FEAT[wing], b = el('button', 'room' + (mine.length ? '' : ' opencall'));
-  b.innerHTML = `<div class="room-bg"></div>${mine.length ? '' : `<span class="flag">${applyClosed() ? 'For creators' : 'Open call'}</span>`}<span class="yrs">${esc(f[1])}</span><h3>${esc(f[0])}</h3><p>${esc(f[2])}</p><span class="count">${mine.length ? mine.length + (mine.length === 1 ? ' work' : ' works') : applyClosed() ? '' : 'Be the first to appear'}</span>`;
+  b.innerHTML = `<div class="room-bg"></div>${mine.length ? '' : `<span class="flag">${applyClosed() ? 'For Creators' : 'Open Call'}</span>`}<span class="yrs">${esc(f[1])}</span><h3>${esc(f[0])}</h3><p>${esc(f[2])}</p><span class="count">${mine.length ? mine.length + (mine.length === 1 ? ' work' : ' works') : applyClosed() ? '' : 'Be the first to appear'}</span>`;
   b.addEventListener('click', () => openRoom({ featured: true, wing })); g.appendChild(b); reveal(b, 0);
   const t = mine.length && (mine[0].thumb || mine[0].img); if (t) $('.room-bg', b).style.backgroundImage = `url("${t}")`;
 }

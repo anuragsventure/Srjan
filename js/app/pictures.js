@@ -1,8 +1,8 @@
 // Pictures: where each one is saved, its frame, its credit and how it is placed on the page.
-import { esc } from './text.js?v=2e1def40d4';
-import { el } from './dom.js?v=2e1def40d4';
-import { PREVIEWS } from './previews.js?v=2e1def40d4';
-import { MANI } from './collection.js?v=2e1def40d4';
+import { esc } from './text.js?v=64bf9b3ba3';
+import { el } from './dom.js?v=64bf9b3ba3';
+import { PREVIEWS } from './previews.js?v=64bf9b3ba3';
+import { MANI } from './collection.js?v=64bf9b3ba3';
 
 /* ───────── picture records: only from the saved list (images.js). There is no live search. ───────── */
 function resolveRecord(key) {
@@ -61,7 +61,7 @@ export function creditOf(p) {
 export function setCreditLine(node, p, newTab = true) {
   if (!node) return;
   const c = creditOf(p);
-  node.innerHTML = c ? `Credit: ${esc(c.by)}. Licence: ${esc(c.lic)}. <a href="legal.html#credits"${newTab ? ' target="_blank" rel="noopener"' : ''}>Image credits</a>` : '';
+  node.innerHTML = c ? `Credit: ${esc(c.by)}. Licence: ${esc(c.lic)}. <a href="legal.html#credits"${newTab ? ' target="_blank" rel="noopener"' : ''}>Image Credits</a>` : '';
 }
 /* width and height of the saved picture, so the page does not move when it loads */
 export function setSize(img, p) { const mi = MANI['p:' + p.t]; if (mi && mi.w && mi.h) { img.width = mi.w; img.height = mi.h; } }

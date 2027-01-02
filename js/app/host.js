@@ -1,9 +1,9 @@
 // The application form for creators: host an exhibition, or feature work.
-import { esc, isEmail } from './text.js?v=2e1def40d4';
-import { $, $$ } from './dom.js?v=2e1def40d4';
-import { closeOv, openOv } from './overlays.js?v=2e1def40d4';
-import { Store } from './backend.js?v=2e1def40d4';
-import { isPicture, processFile, shrink, toBitmap } from './host-pictures.js?v=2e1def40d4';
+import { esc, isEmail } from './text.js?v=64bf9b3ba3';
+import { $, $$ } from './dom.js?v=64bf9b3ba3';
+import { closeOv, openOv } from './overlays.js?v=64bf9b3ba3';
+import { Store } from './backend.js?v=64bf9b3ba3';
+import { isPicture, processFile, shrink, toBitmap } from './host-pictures.js?v=64bf9b3ba3';
 
 const root = $('#hostForm'), form = $('#hf');
 let stepNo = 1, works = [], portrait = null, busy = false, needReset = true, mode = 'exhibition';
@@ -69,7 +69,7 @@ $('#hfPortraitFile').addEventListener('change', async e => {
     if (!isPicture(f)) throw new Error('Please choose a JPG, PNG or WebP photo.');
     if (f.size > 8 * 1024 * 1024) throw new Error('Please choose a photo smaller than 8 MB.');
     const bmp = await toBitmap(f); portrait = await shrink(bmp, 600, .85);
-    const box = $('#hfPortrait'); box.innerHTML = ''; const im = new Image(); im.alt = 'Your portrait'; im.src = URL.createObjectURL(portrait); box.appendChild(im);
+    const box = $('#hfPortrait'); box.innerHTML = ''; const im = new Image(); im.alt = 'Your Portrait'; im.src = URL.createObjectURL(portrait); box.appendChild(im);
   } catch (x) { fail(x.message); }
   e.target.value = '';
 });
@@ -93,7 +93,7 @@ function renderWorks() {
           <label class="check"><input type="checkbox" data-f="introOk" ${w.introOk ? 'checked' : ''}><span>Open to introductions for this work</span></label>
           <p class="muted small">If you tick this, Srjan may introduce you to a person who asks about this work. Any sale is agreed and completed directly between you and that person, outside this Site. Srjan does not sell works and does not handle payment. Srjan may charge you a commission on a sale made through its introduction, on terms you agree with Srjan in writing before the introduction.</p>
         </div>
-        <div><button type="button" class="btn btn-ghost small" data-remove>Remove this work</button></div>
+        <div><button type="button" class="btn btn-ghost small" data-remove>Remove This Work</button></div>
       </div>`;
     d.addEventListener('input', e => {
       const f = e.target.dataset.f; if (!f) return;
@@ -158,7 +158,7 @@ form.addEventListener('submit', async e => {
   } catch (x) {
     console.error(x); fail('Sorry, your application could not be sent. Please check your connection and try again. Nothing was saved.');
   }
-  busy = false; $('#hfSubmit').textContent = 'Submit for review'; $('#hfSubmit').disabled = false; $('#hfBack').disabled = false; $('#progress').hidden = true;
+  busy = false; $('#hfSubmit').textContent = 'Submit for Review'; $('#hfSubmit').disabled = false; $('#hfBack').disabled = false; $('#progress').hidden = true;
 });
 function done(ref) {
   form.hidden = true; $('#stepper').hidden = true; $('#demoNote').hidden = !Store.demo; $('.sheet-head', root).hidden = true;
@@ -169,8 +169,8 @@ $('#doneClose').onclick = () => closeOv(root);
 /* ───────── open ───────── */
 function setMode(m) {
   mode = m;
-  $('#hfEyebrow').textContent = showcase() ? 'Feature your work' : 'Apply to host';
-  $('#hfTitle').textContent = showcase() ? 'Feature your work' : 'Host an exhibition';
+  $('#hfEyebrow').textContent = showcase() ? 'Feature Your Work' : 'Apply to Host';
+  $('#hfTitle').textContent = showcase() ? 'Feature Your Work' : 'Host an Exhibition';
   $('#hfLede').textContent = showcase() ? 'Three short steps. Your work appears in the Featured room for your wing once our team has reviewed it.' : 'Four short steps. Nothing goes live until our team has reviewed it.';
   $('#maxWorks').textContent = maxWorks();
 }
