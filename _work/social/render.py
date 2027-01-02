@@ -261,7 +261,7 @@ def slide_close(s, sample, i):
     lg = Image.open(os.path.join(HERE, "assets", "logo-light-ink.png")).convert("RGBA")
     k = 560 / lg.width; lg = lg.resize((560, int(lg.height * k)), Image.LANCZOS)
     im.alpha_composite(lg, ((W - lg.width) // 2, 330))
-    draw_text(d, (W / 2, 820), "The act of creation", font("serif_italic", 52), (239, 230, 210), anchor="m")
+    draw_text(d, (W / 2, 820), "The Act of Creation", font("serif_italic", 52), (239, 230, 210), anchor="m")
     draw_text(d, (W / 2, 930), "SAVE THIS POST", font("sans", 28), GOLD, track=9, anchor="m")
     draw_text(d, (W / 2, 980), "FOLLOW @SRJAN.CO", font("sans", 28), GOLD, track=9, anchor="m")
     return im

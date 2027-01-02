@@ -1,6 +1,6 @@
 # Srjan
 
-The act of creation. A place to walk through art, spaces and design. This repository is the Srjan site; it starts with the Art wing.
+The Act of Creation. A place to walk through art, spaces and design. This repository is the Srjan site; it starts with the Art wing.
 
 A static website: a collection of works with creators, rooms and curated exhibitions, a zoomable viewer and a 3D tour. Applications by creators, with admin approval, open once the database is connected. The numbers of works and creators shown on the home page are counted by the site itself, and the text in `index.html` is only what shows before the scripts load. Update it when the collection changes. No build step.
 
