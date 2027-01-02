@@ -1,5 +1,5 @@
 // The collection as visitors see it: works with a saved picture whose copyright term has ended.
-import { norm, slugOf } from './text.js?v=67bdfd1bbb';
+import { norm, slugOf } from './text.js?v=2e1def40d4';
 
 /* images.js (built by _work/tools/build-images.mjs) lists every picture saved on this site. When it exists, a work without a picture is not shown. */
 export const MANI = window.IMGS && Object.keys(window.IMGS).length ? window.IMGS : null;

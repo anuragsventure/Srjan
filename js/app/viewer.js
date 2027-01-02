@@ -1,14 +1,14 @@
 // The page of one work.
-import { esc } from './text.js?v=67bdfd1bbb';
-import { $, el, toast } from './dom.js?v=67bdfd1bbb';
-import { LINKMAP, byTitle, roomById } from './collection.js?v=67bdfd1bbb';
-import { creditOf, fallbackHtml, frameFor, resolvePainting, sized } from './pictures.js?v=67bdfd1bbb';
-import { clearHash, isOpen, openOv, setHash } from './overlays.js?v=67bdfd1bbb';
-import { isZoomed, resetZoom, vImg, vWrap, zoomBy } from './zoom.js?v=67bdfd1bbb';
-import { favs, toggleFav } from './favourites.js?v=67bdfd1bbb';
-import { openArtist } from './artists.js?v=67bdfd1bbb';
-import { exhibitionById, openExhibition } from './exhibitions.js?v=67bdfd1bbb';
-import { openEnquiry } from './enquiry.js?v=67bdfd1bbb';
+import { esc } from './text.js?v=2e1def40d4';
+import { $, el, toast } from './dom.js?v=2e1def40d4';
+import { LINKMAP, byTitle, roomById } from './collection.js?v=2e1def40d4';
+import { creditOf, fallbackHtml, frameFor, resolvePainting, sized } from './pictures.js?v=2e1def40d4';
+import { clearHash, isOpen, openOv, setHash } from './overlays.js?v=2e1def40d4';
+import { isZoomed, resetZoom, vImg, vWrap, zoomBy } from './zoom.js?v=2e1def40d4';
+import { favs, toggleFav } from './favourites.js?v=2e1def40d4';
+import { openArtist } from './artists.js?v=2e1def40d4';
+import { exhibitionById, openExhibition } from './exhibitions.js?v=2e1def40d4';
+import { openEnquiry } from './enquiry.js?v=2e1def40d4';
 
 const V = { p: null, list: [], canOpenEx: true };
 export function openViewer(p, list) {

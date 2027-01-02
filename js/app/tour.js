@@ -1,9 +1,9 @@
 // The guided tour: one work at a time, moved by swiping. Nothing on the site opens it at the moment (startTour).
-import { esc } from './text.js?v=67bdfd1bbb';
-import { $ } from './dom.js?v=67bdfd1bbb';
-import { PAINTINGS, roomById, wingOf } from './collection.js?v=67bdfd1bbb';
-import { frameFor, resolvePainting, setCreditLine, sized } from './pictures.js?v=67bdfd1bbb';
-import { openOv } from './overlays.js?v=67bdfd1bbb';
+import { esc } from './text.js?v=2e1def40d4';
+import { $ } from './dom.js?v=2e1def40d4';
+import { PAINTINGS, roomById, wingOf } from './collection.js?v=2e1def40d4';
+import { frameFor, resolvePainting, setCreditLine, sized } from './pictures.js?v=2e1def40d4';
+import { openOv } from './overlays.js?v=2e1def40d4';
 
 const T = { list: [], i: 0, dir: 1 };
 export function startTour(list) { T.list = (list && list.length > 1 ? list : PAINTINGS).slice(); T.i = 0; T.dir = 1; openOv($('#tour')); showSlide(); }
@@ -20,7 +20,7 @@ function showSlide() {
   img.classList.remove('on'); fb.hidden = true; img.alt = p.t;
   tourSrc(p).then(async s => {
     if (T.list[T.i] !== p) return;
-    if (!s) { art.style.minHeight = ''; img.removeAttribute('src'); fb.hidden = false; fb.innerHTML = `<small>IMAGE UNAVAILABLE</small><span>${esc(p.t)}</span>`; return; }
+    if (!s) { art.style.minHeight = ''; img.removeAttribute('src'); fb.hidden = false; fb.innerHTML = `<small>Image unavailable</small><span>${esc(p.t)}</span>`; return; }
     const ok = await tourFetch(s.src); if (T.list[T.i] !== p) return;
     img.onerror = () => { if (img.src.indexOf(s.raw) < 0) img.src = s.raw; };
     img.onload = () => { if (T.list[T.i] !== p) return; art.style.minHeight = ''; requestAnimationFrame(() => img.classList.add('on')); };
