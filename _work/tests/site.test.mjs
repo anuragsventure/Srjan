@@ -92,7 +92,7 @@ test('the site', together, async t => { await Promise.all([
     const p = await s.open(); assert.ok(await p.locator('#exGrid .ex-card').count() > 0); assert.equal(await p.locator('a[href*="admin"]').count(), 0);
     await p.click('#tabArtist'); await p.click('#exGrid [data-host]'); await p.locator('#artistHub.open').waitFor(); await p.keyboard.press('Escape');
     for (const [r, name] of [['art', 'Featured Artists'], ['spaces', 'Living Spaces'], ['design', 'Featured Designers']]) {
-      await p.evaluate(() => scrollTo(0, 0)); await wing(p, r); assert.doesNotMatch(await p.locator('#roomsGrid').innerText(), /how to appear/i); await p.locator('#roomsGrid > button', { hasText: name }).click(); await p.waitForFunction(() => /Applications are closed at present/i.test(document.querySelector('#rmEmptyText').innerText));
+      await p.evaluate(() => scrollTo(0, 0)); await wing(p, r); assert.doesNotMatch(await p.locator('#roomsGrid').innerText(), /how to appear|our curators|only with permission/i); await p.locator('#roomsGrid > button', { hasText: name }).click(); await p.waitForFunction(() => /Applications are closed at present/i.test(document.querySelector('#rmEmptyText').innerText));
       await p.click('#rmApply'); await p.locator('#hubClosed').waitFor(); await p.keyboard.press('Escape'); await p.locator('#artistHub').waitFor({ state: 'hidden' }); await p.keyboard.press('Escape'); await p.locator('#room').waitFor({ state: 'hidden' }); await p.waitForTimeout(600);
     }
     await p.click('#searchBtn'); assert.equal(await p.locator('#rartist option').count() - 1, await p.locator('#artistsGrid > button').count());
