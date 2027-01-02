@@ -1,21 +1,21 @@
 // The page of one work.
-import { esc } from './text.js?v=b628c4a747';
-import { $, el, toast } from './dom.js?v=b628c4a747';
-import { LINKMAP, byTitle, roomById } from './collection.js?v=b628c4a747';
-import { creditOf, fallbackHtml, frameFor, resolvePainting, sized } from './pictures.js?v=b628c4a747';
-import { clearHash, openOv, setHash } from './overlays.js?v=b628c4a747';
-import { isZoomed, resetZoom, vImg, vWrap, zoomBy } from './zoom.js?v=b628c4a747';
-import { favs, toggleFav } from './favourites.js?v=b628c4a747';
-import { openArtist } from './artists.js?v=b628c4a747';
-import { exhibitionById, openExhibition } from './exhibitions.js?v=b628c4a747';
-import { openEnquiry } from './enquiry.js?v=b628c4a747';
+import { esc } from './text.js?v=e7f9bc4d16';
+import { $, el, toast } from './dom.js?v=e7f9bc4d16';
+import { LINKMAP, byTitle, roomById } from './collection.js?v=e7f9bc4d16';
+import { creditOf, fallbackHtml, frameFor, resolvePainting, sized } from './pictures.js?v=e7f9bc4d16';
+import { clearHash, isOpen, openOv, setHash } from './overlays.js?v=e7f9bc4d16';
+import { isZoomed, resetZoom, vImg, vWrap, zoomBy } from './zoom.js?v=e7f9bc4d16';
+import { favs, toggleFav } from './favourites.js?v=e7f9bc4d16';
+import { openArtist } from './artists.js?v=e7f9bc4d16';
+import { exhibitionById, openExhibition } from './exhibitions.js?v=e7f9bc4d16';
+import { openEnquiry } from './enquiry.js?v=e7f9bc4d16';
 
 const V = { p: null, list: [], canOpenEx: true };
 export function openViewer(p, list) {
   /* a viewer opened from an exhibition should not reopen it when the host name is tapped */
   V.canOpenEx = $('#exhibition').hidden;
   V.list = list && list.includes(p) ? list : [p];
-  if ($('#viewer').hidden) openOv($('#viewer'));
+  if (!isOpen($('#viewer'))) openOv($('#viewer'));
   loadViewer(p);
 }
 function loadViewer(p) {

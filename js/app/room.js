@@ -1,14 +1,14 @@
 // The room page: a list of works with search, filters and sorting.
-import { esc, norm } from './text.js?v=b628c4a747';
-import { $ } from './dom.js?v=b628c4a747';
-import { PAINTINGS, FEAT, akey, byRoom, roomById, wingOf } from './collection.js?v=b628c4a747';
-import { FILTERS, regionOf, typeOf } from './filters.js?v=b628c4a747';
-import { openOv } from './overlays.js?v=b628c4a747';
-import { favs } from './favourites.js?v=b628c4a747';
-import { makeCard } from './cards.js?v=b628c4a747';
-import { SHOW } from './wings.js?v=b628c4a747';
-import { startGallery } from './gallery3d.js?v=b628c4a747';
-import { openHub } from './navigation.js?v=b628c4a747';
+import { esc, norm } from './text.js?v=e7f9bc4d16';
+import { $ } from './dom.js?v=e7f9bc4d16';
+import { PAINTINGS, FEAT, akey, byRoom, roomById, wingOf } from './collection.js?v=e7f9bc4d16';
+import { FILTERS, regionOf, typeOf } from './filters.js?v=e7f9bc4d16';
+import { isOpen, openOv } from './overlays.js?v=e7f9bc4d16';
+import { favs } from './favourites.js?v=e7f9bc4d16';
+import { makeCard } from './cards.js?v=e7f9bc4d16';
+import { SHOW } from './wings.js?v=e7f9bc4d16';
+import { startGallery } from './gallery3d.js?v=e7f9bc4d16';
+import { openHub } from './navigation.js?v=e7f9bc4d16';
 
 let shown = [];
 const R = { spec: null, base: [], q: '', artist: '', sort: 'curated', f1: '', f2: '', f3: '' };
@@ -54,7 +54,7 @@ export function openRoom(spec) {
   $('#rmYears').hidden = !$('#rmYears').textContent;
   fillArtistSelect(R.spec.saved ? PAINTINGS : R.base); setupFilters();
   applyRoom();
-  if ($('#room').hidden) openOv($('#room')); else $('#room').scrollTop = 0;
+  if (!isOpen($('#room'))) openOv($('#room')); else $('#room').scrollTop = 0;
   if (spec.search) setTimeout(() => $('#rq').focus(), 350);
 }
 function applyRoom() {

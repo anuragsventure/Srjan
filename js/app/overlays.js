@@ -1,9 +1,11 @@
 // Pages that open over the site: focus, the Back button, and the address of what is open.
-import { $, $$ } from './dom.js?v=b628c4a747';
+import { $, $$ } from './dom.js?v=e7f9bc4d16';
 
 const stack = []; let lastFocus = null, hist = 0; const openers = new Map(), hiding = new Map();
 /* a page can leave a function here to be run when it closes */
 export const whenClosed = {};
+/* a page that is closing is not hidden yet, so ask this and not "hidden" */
+export const isOpen = node => stack.includes(node);
 export const topOverlay = () => stack[stack.length - 1];
 export function openOv(node) {
   if (!stack.length) lastFocus = document.activeElement;
@@ -12,7 +14,7 @@ export function openOv(node) {
   if (hist < stack.length) { try { history.pushState({ srjan: 1 }, ''); hist++; } catch (e) { } }
   clearTimeout(hiding.get(node)); /* opened again while it was still closing: the old timer must not hide it */
   node.hidden = false; node.scrollTop = 0;
-  requestAnimationFrame(() => requestAnimationFrame(() => { node.classList.add('open'); focusInside(node, 5); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (!isOpen(node)) return; node.classList.add('open'); focusInside(node, 5); }));
   document.body.classList.add('locked');
 }
 /* a page cannot take the focus while it is still invisible, so this tries for a few frames after it starts to open */
@@ -46,15 +48,21 @@ export function doClose(node) {
   if (target && target.focus) { try { target.focus({ preventScroll: true }); } catch (e) { } }
   hiding.set(node, setTimeout(() => { if (!node.classList.contains('open')) node.hidden = true; }, 520));
 }
+let backTimer, lateBack = false;
 /* closing from a button or Escape goes through history so the phone Back button stays in step */
 export function closeOv(node) {
   if (!node || node.hidden) return;
   if (stack[stack.length - 1] === node && hist >= stack.length) {
-    history.back();
-    setTimeout(() => { if (stack.includes(node)) { hist = Math.max(0, hist - 1); doClose(node); } }, 350); /* if the browser ignored Back */
+    clearTimeout(backTimer); history.back();
+    /* if the browser is slow to go back, close now, and do not let the late answer close whatever is open by then */
+    backTimer = setTimeout(() => { if (stack.includes(node)) { lateBack = true; doClose(node); setTimeout(() => { lateBack = false; }, 2000); } }, 350);
   } else doClose(node);
 }
-addEventListener('popstate', () => { hist = Math.max(0, hist - 1); while (stack.length > hist) doClose(stack[stack.length - 1]); });
+addEventListener('popstate', () => {
+  clearTimeout(backTimer); hist = Math.max(0, hist - 1);
+  if (lateBack) { lateBack = false; return; }
+  while (stack.length > hist) doClose(stack[stack.length - 1]);
+});
 let route = 'home';
 export const currentRoute = () => route;
 export const setRoute = r => { route = r; };

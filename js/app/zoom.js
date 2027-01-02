@@ -1,5 +1,5 @@
 // Zooming and moving the picture in the viewer: buttons, wheel, drag, pinch and double tap.
-import { $ } from './dom.js?v=b628c4a747';
+import { $ } from './dom.js?v=e7f9bc4d16';
 
 export const vImg = $('#vImg'), vWrap = $('#vWrap');
 const Z = { z: 1, x: 0, y: 0 };
