@@ -1,8 +1,8 @@
 // Pictures: where each one is saved, its frame, its credit and how it is placed on the page.
-import { esc } from './text.js?v=67bdfd1bbb';
-import { el } from './dom.js?v=67bdfd1bbb';
-import { PREVIEWS } from './previews.js?v=67bdfd1bbb';
-import { MANI } from './collection.js?v=67bdfd1bbb';
+import { esc } from './text.js?v=2e1def40d4';
+import { el } from './dom.js?v=2e1def40d4';
+import { PREVIEWS } from './previews.js?v=2e1def40d4';
+import { MANI } from './collection.js?v=2e1def40d4';
 
 /* ───────── picture records: only from the saved list (images.js). There is no live search. ───────── */
 function resolveRecord(key) {
@@ -36,7 +36,7 @@ export function loadPicture(src, done, fail = () => { }, wanted = () => true) {
   go(0);
 }
 
-export const fallbackHtml = p => `<small>IMAGE UNAVAILABLE</small><span>${esc(p.t)}</span><small>${esc(p.artist.n.toUpperCase())}</small>`;
+export const fallbackHtml = p => `<small>Image unavailable</small><span>${esc(p.t)}</span><small>${esc(p.artist.n)}</small>`;
 const fallbackNode = p => el('div', 'fallback-art', fallbackHtml(p));
 export async function paintInto(p, art, img, width) {
   const r = await resolvePainting(p);

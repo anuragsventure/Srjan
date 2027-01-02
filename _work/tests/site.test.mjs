@@ -106,6 +106,10 @@ test('the site', together, async t => { await Promise.all([
     cut = false; await p.waitForFunction(() => document.querySelector('#g3Wall .on img').naturalWidth > 100, null, { timeout: 15000 }); s.problems.splice(0, 1e3, ...s.problems.filter(x => !/ERR_FAILED|img\/w/.test(x)));
   }),
   t.test('every work has its soft picture', async () => { const p = await s.open(); assert.deepEqual(await p.evaluate(async () => { const { PREVIEWS } = await import('./js/app/previews.js'); return Object.entries(window.IMGS).filter(([k, e]) => k[0] === 'p' && !PREVIEWS[e.s.replace('img/w/', '')]).map(([k]) => k); }), []); }),
+  t.test('labels, menus and buttons are in sentence case', async () => {
+    const caps = () => [...document.querySelectorAll('body *')].filter(e => getComputedStyle(e).textTransform === 'uppercase' || [...e.childNodes].some(n => n.nodeType === 3 && e.tagName !== 'SCRIPT' && /^[A-Z ,]{6,}$/.test(n.data.trim()))).map(e => e.textContent.trim().slice(0, 40));
+    for (const f of ['index.html', 'legal.html']) { const p = await s.open(f); assert.deepEqual(await p.evaluate(caps), [], f); }
+  }),
   t.test('every work of the day has a frame of its own shape, on a phone and on a desktop', async () => {
     await Promise.all([[390, 844], [1280, 900]].map(async ([width, height]) => {
       const p = await s.open('index.html', { viewport: { width, height } }), seen = new Set();

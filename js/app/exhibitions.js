@@ -1,13 +1,13 @@
 // Exhibitions: the cards on the home page and the page of one exhibition.
-import { esc, norm, safeUrl } from './text.js?v=67bdfd1bbb';
-import { applyClosed } from './backend.js?v=67bdfd1bbb';
-import { $, $$, el } from './dom.js?v=67bdfd1bbb';
-import { FEAT, byTitle } from './collection.js?v=67bdfd1bbb';
-import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=67bdfd1bbb';
-import { lazy, reveal } from './observers.js?v=67bdfd1bbb';
-import { doClose, isOpen, openOv, setHash } from './overlays.js?v=67bdfd1bbb';
-import { makeCard } from './cards.js?v=67bdfd1bbb';
-import { startGallery } from './gallery3d.js?v=67bdfd1bbb';
+import { esc, norm, safeUrl } from './text.js?v=2e1def40d4';
+import { applyClosed } from './backend.js?v=2e1def40d4';
+import { $, $$, el } from './dom.js?v=2e1def40d4';
+import { FEAT, byTitle } from './collection.js?v=2e1def40d4';
+import { loadPicture, preview, resolvePainting, sized } from './pictures.js?v=2e1def40d4';
+import { lazy, reveal } from './observers.js?v=2e1def40d4';
+import { doClose, isOpen, openOv, setHash } from './overlays.js?v=2e1def40d4';
+import { makeCard } from './cards.js?v=2e1def40d4';
+import { startGallery } from './gallery3d.js?v=2e1def40d4';
 
 let EX = [], exFilter = 'curated', exLoadFail = false, current = null;
 export const exhibitionById = id => EX.find(x => x.id === id);
@@ -43,7 +43,7 @@ const fmtDate = d => { try { return new Date(d).toLocaleDateString(undefined, { 
 function exMeta(ex) {
   const bits = [`${ex.works.length} ${ex.works.length === 1 ? 'work' : 'works'}`];
   if (ex.category) bits.push(ex.category);
-  if (ex.start && ex.end) bits.push(`${fmtDate(ex.start)} to ${fmtDate(ex.end)}`); else if (ex.start) bits.push('From ' + fmtDate(ex.start)); else if (ex.kind === 'curated') bits.push('Permanent exhibition');
+  if (ex.start && ex.end) bits.push(`${fmtDate(ex.start)} to ${fmtDate(ex.end)}`); else if (ex.start) bits.push('From ' + fmtDate(ex.start)); else if (ex.kind === 'curated') bits.push('permanent exhibition');
   return bits.join(', ');
 }
 function renderEx() {
