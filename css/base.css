@@ -120,7 +120,8 @@ h1,h2,h3,h4{font-family:var(--f-head);font-weight:500;color:var(--ink);line-heig
 .art.ok img{opacity:1}
 .art:not(.ok):not(.fail)::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);background-size:200% 100%;animation:sk 1.7s infinite}
 @keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
-.frame-lg{width:min(100%,400px)}.frame-lg .art{max-height:60vh}
+/* the frame of the work of the day takes the shape of the painting. --r is its width divided by its height, set in hero.js */
+.frame-lg{width:min(100%,var(--maxw,520px),calc(var(--maxh,52vh)*var(--r,.8) + 2*var(--fw) + 2*var(--mw)))}.frame-lg .art{aspect-ratio:var(--r,.8)}.frame-lg .art img{object-fit:cover}
 .fallback-art{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:8px;background:#2a241b;color:#e8d9b0;font-family:var(--f-head);font-size:1.1rem;line-height:1.25}
 .fallback-art small{font-family:var(--f-ui);letter-spacing:.18em;font-size:.56rem;color:#a89d86}
 .fallback-art.in-view{position:relative;inset:auto;width:min(66vw,340px);aspect-ratio:4/5;font-size:1.4rem}

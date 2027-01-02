@@ -156,12 +156,11 @@ a.inline-link{color:var(--brass);text-decoration:underline;text-underline-offset
   #hero .eyebrow{font-size:.62rem}
   #hero .hero-feature{margin-top:0;gap:12px}
   #hero .hero-art{padding-top:22px}
-  #hero .frame-lg{width:min(48vw,210px)}
-  #hero .frame-lg .art{max-height:36svh}
+  #hero .frame-lg{--maxw:min(78vw,320px);--maxh:30svh}
   #hero .hero-feature strong{font-size:1.2rem}
   #hero .hero-feature figcaption{text-shadow:0 1px 14px rgba(40,28,16,.55);max-width:92%}
   .reel-row.r1{top:4%}
-  .reel-row.r2{bottom:31%} /* behind the frame, so the words below it stay on the plain wall */
+  .reel-row.r2{bottom:172px} /* behind the frame, so the words below it stay on the plain wall */
 }
 .sr-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
 label.btn:focus-within,.portrait-pick label:focus-within{outline:2px solid var(--brass);outline-offset:3px}
@@ -185,3 +184,5 @@ button.plaque:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
 @media (max-width:900px){.hero-credit{display:none}}
 /* the words under the work of the day stand on the plain wall colour, not on moving pictures */
 @media (min-width:641px){#hero .hero-feature figcaption{padding:4px 12px 8px;background:#70604b;box-shadow:0 0 18px 14px #70604b}}
+/* the height of the first part changes with the painting; without this the browser scrolls the page down a little after a reload */
+#page-home{overflow-anchor:none}
